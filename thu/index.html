@@ -1,292 +1,265 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Storyboard bên trong</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Liệu Ta Có Quay Lại · bản thử</title>
 <style>
-/* VOICE  occasion — album nghe trên điện thoại sau khi quét QR
-   IDEA   15 mảnh ghép: nghe bài nào, mảnh đó sáng; đủ 15 mở lời nhắn rồi vòng về bài 1
-   PICTURE video/ảnh nền của bài đang phát, phủ kín khung
-   COLOUR nền xanh rêu đen #071E21, phụ #1E373A, chữ bạc #EEF2F4, mờ #8FA3A0; nhấn bằng độ sáng
-   TYPE   NANG Panton ExtraBold (tiêu đề), Regular/Bold (nội dung)
-   LAYOUT một cột kiểu điện thoại; máy tính thì đặt giữa, rộng tối đa 430px */
-@font-face{font-family:P;src:url(pt-Regular.woff) format("woff");font-weight:400}
-@font-face{font-family:P;src:url(pt-Bold.woff) format("woff");font-weight:700}
-@font-face{font-family:P;src:url(pt-ExtraBold.woff) format("woff");font-weight:800}
-:root{--bg:#071E21;--bg2:#1E373A;--ink:#EEF2F4;--mut:#8FA3A0;--line:rgba(238,242,244,.14)}
-html,body{height:100%;margin:0;background:#031012;color:var(--ink);font-family:P,"Be Vietnam Pro",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+@font-face{font-family:P;src:url(pt-Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:P;src:url(pt-Bold.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:P;src:url(pt-ExtraBold.woff) format("woff");font-weight:800;font-display:swap}
+:root{--bg:#071E21;--bg2:#1E373A;--ink:#EEF2F4;--mut:#8FA3A0;--line:rgba(238,242,244,.16);--fw:min(100vw - 40px,390px)}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:P,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 body{overflow-x:hidden}
-#app{position:relative;isolation:isolate;z-index:0;max-width:430px;margin:0 auto;background:var(--bg);min-height:100%;box-shadow:0 0 0 1px #0d2a2e}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
-.bg{position:absolute;inset:0;background-size:cover;background-position:center;animation:kb 18s ease-in-out infinite alternate}
-@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
-.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,30,33,.55) 0%,rgba(7,30,33,0) 30%,rgba(7,30,33,.2) 55%,rgba(7,30,33,.95) 100%)}
-.tag{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:16px;font-size:11px;letter-spacing:.02em;color:var(--mut);background:rgba(7,30,33,.55);padding:5px 9px;border-radius:20px}
-/* ---- highlight ---- */
-#hl{position:relative;height:100svh;min-height:560px;overflow:hidden}
-#rail{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;transition:padding .9s cubic-bezier(.6,0,.2,1)}
+a{color:inherit}
+/* nền: video của bài đang phát, tắt tiếng, phủ kín màn hình, nằm sau hai phần đầu */
+#bgv{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--bg)}
+#bgv .im{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.5;transition:opacity .8s}
+#bgv iframe{position:absolute;left:50%;top:50%;border:0;pointer-events:none;transform:translate(-50%,-50%)}
+#bgv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,30,33,.72),rgba(7,30,33,.45) 40%,rgba(7,30,33,.9))}
+#app{position:relative;z-index:1}
+section{position:relative}
+/* ---- highlight: khung ngang 16:9 ---- */
+#hl{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:calc(64px + env(safe-area-inset-top,0px)) 0 90px;box-sizing:border-box}
+#rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 calc((100vw - var(--fw))/2)}
 #rail::-webkit-scrollbar{display:none}
-.sl{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:center;overflow:hidden;transition:flex-basis .9s cubic-bezier(.6,0,.2,1),margin .9s,border-radius .9s,height .9s,transform .9s}
-#hl.peek #rail{padding:0 9%;gap:10px}
-#hl.peek .sl{flex-basis:82%;border-radius:18px;height:84%;margin-top:9%}
-#hl.peek .sl:not(.on){transform:scale(.94);opacity:.55}
-.sl .meta{position:absolute;left:22px;right:22px;bottom:110px;z-index:16}
-.sl .tag,.sl .shade{z-index:16}
-.sl h2{margin:0;font-weight:800;font-size:clamp(40px,13vw,58px);line-height:.95;letter-spacing:-.02em}
+.sl{flex:0 0 var(--fw);scroll-snap-align:center;transition:opacity .5s,transform .5s}
+.sl:not(.on){opacity:.45;transform:scale(.94)}
+.fr{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000 center/cover;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+#mlb{position:absolute;inset:0;z-index:2;display:grid;place-items:center;pointer-events:none;font-size:13px;font-weight:700;transition:opacity .4s}
+#mlb span{border:1px solid var(--ink);padding:9px 16px;border-radius:22px;background:rgba(7,30,33,.6)}
+.unl #mlb,#mpv.small #mlb{opacity:0}
+.sl h2{margin:22px 0 0;font-weight:800;font-size:clamp(34px,10.5vw,46px);line-height:1;letter-spacing:-.02em}
 .sl .by{margin-top:8px;font-size:14px;color:var(--mut)}
-.prog{margin-top:18px;height:2px;background:var(--line);position:relative}
-.prog i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);width:0}
-.row{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
-.full{font-size:13px;border:1px solid var(--line);padding:9px 14px;border-radius:22px;background:rgba(7,30,33,.35)}
+.prog{margin-top:18px;height:2px;background:var(--line);position:relative;overflow:hidden}
+.prog i{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:14px;min-height:36px}
 .tm{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
-#swipe{position:absolute;left:0;right:0;bottom:64px;text-align:center;font-size:12px;color:var(--mut);opacity:0;transition:opacity .8s}
-#hl.peek #swipe{opacity:1}
-#down{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-size:12px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;animation:br 2.4s ease-in-out infinite}
-@keyframes br{50%{opacity:.35;transform:translate(-50%,4px)}}
+.full{font-size:13px;border:1px solid var(--line);padding:9px 14px;border-radius:22px;text-decoration:none}
+#dots{display:flex;gap:6px;justify-content:center;margin-top:22px}
+#dots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .3s,width .3s}
+#dots i.on{background:var(--ink);width:18px;border-radius:3px}
+#down{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:12px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px}
 /* ---- 15 mảnh ---- */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
-.grid i{display:block;aspect-ratio:1.5;background:#2A4245;transition:background .9s,box-shadow .9s,filter .9s;filter:blur(.4px)}
-.grid i.on{background:var(--ink);box-shadow:0 0 10px rgba(238,242,244,.55);filter:none}
-#gtop{position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top,0px));width:34px;z-index:5}
-/* ---- tracklist vòng cuộn 3D ---- */
-#tl{position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--bg)}
-#tl .bgw{position:absolute;inset:0}
-#tl .bgw .bg{opacity:0;transition:opacity 1.1s}
-#tl .bgw .bg.on{opacity:.42}
-#tl .shade{background:radial-gradient(ellipse at 50% 55%,rgba(7,30,33,.2),rgba(7,30,33,.92) 75%)}
-#clip{position:absolute;left:22px;right:22px;top:calc(56px + env(safe-area-inset-top,0px));aspect-ratio:16/9;border-radius:12px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45)}
-#clip .bg{animation-duration:9s}
-#clip span{position:absolute;left:10px;bottom:8px;font-size:11px;color:var(--mut);background:rgba(7,30,33,.6);padding:3px 8px;border-radius:12px}
-#scene{position:absolute;left:0;right:0;top:calc(56px + env(safe-area-inset-top,0px) + (min(100vw,430px) - 44px)*.5625 + 34px);height:230px;perspective:760px;touch-action:pan-y}
+.grid i{display:block;aspect-ratio:1.5;background:rgba(238,242,244,.16);transition:background .9s,box-shadow .9s}
+.grid i.on{background:var(--ink);box-shadow:0 0 8px rgba(238,242,244,.6)}
+#gtop{position:fixed;right:18px;top:calc(16px + env(safe-area-inset-top,0px));width:30px;z-index:12}
+/* ---- 15 bài: vòng 3D ---- */
+#tl{min-height:100svh;padding:calc(56px + env(safe-area-inset-top,0px)) 0 110px;box-sizing:border-box}
+#tl .hd{width:var(--fw);margin:0 auto 14px;font-size:12px;color:var(--mut)}
+#clip{width:var(--fw);margin:0 auto}
+#scene{position:relative;height:220px;margin-top:22px;perspective:760px;touch-action:pan-y}
 #ring{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
-.rc{position:absolute;left:-56px;top:-56px;width:112px;height:112px;border-radius:12px;overflow:hidden;background:#000;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 14px 26px rgba(0,0,0,.45);cursor:pointer}
-.rc i{position:absolute;inset:0;background-size:cover;background-position:center}
-.rc u{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,30,33,.05),rgba(7,30,33,.92))}
-.rc b{position:absolute;left:9px;right:6px;bottom:8px;font-size:11px;font-weight:700;line-height:1.15}
+.rc{position:absolute;left:-54px;top:-54px;width:108px;height:108px;border-radius:12px;overflow:hidden;background:#000 center/cover;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 14px 26px rgba(0,0,0,.5);cursor:pointer}
+.rc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,30,33,0),rgba(7,30,33,.92))}
+.rc b{position:absolute;z-index:1;left:9px;right:6px;bottom:8px;font-size:11px;font-weight:700;line-height:1.15}
 .rc b em{display:block;font-style:normal;color:var(--mut);font-variant-numeric:tabular-nums}
 .rc.sel{outline:1.5px solid var(--ink);outline-offset:3px}
-.rc.done b em::after{content:" ·  đã nghe";color:var(--ink)}
-#rinfo{position:absolute;left:22px;right:22px;bottom:110px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.rc.done b em::after{content:" ●";font-size:7px;color:var(--ink);vertical-align:2px}
+#rinfo{width:var(--fw);margin:14px auto 0;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 #rinfo h3{margin:0;font-weight:800;font-size:26px;line-height:1.05;letter-spacing:-.01em}
-#rinfo small{display:block;color:var(--mut);font-size:13px;margin-top:4px}
-#rinfo button{font-size:12px;color:var(--mut);border:1px solid var(--line);padding:7px 11px;border-radius:16px;flex:0 0 auto}
-#tlbgv{position:absolute;inset:-12%;opacity:.38;filter:blur(14px) saturate(.8);pointer-events:none;overflow:hidden}
-#tlbgv iframe{position:absolute;left:50%;top:50%;width:180%;height:180%;transform:translate(-50%,-50%);border:0}
-#mpv{position:fixed;z-index:15;overflow:hidden;border-radius:12px;background:#000;transition:left .45s,top .45s,width .45s,height .45s,border-radius .45s}
-#mpv iframe{position:absolute;left:50%;top:50%;border:0;transform:translate(-50%,-50%)}
-#mpv.cover{border-radius:0}
-#mpv.gate{opacity:.02;z-index:60}
-#gate{position:fixed;inset:0;z-index:55;display:none;place-items:center;background:rgba(3,16,18,.35)}
-#gate.on{display:grid}
-#gate div{font-weight:700;font-size:16px;border:1px solid var(--ink);padding:13px 22px;border-radius:26px;animation:br2 2.4s ease-in-out infinite}
-@keyframes br2{50%{opacity:.5}}
-#mthumb{width:64px;height:36px;border-radius:6px;background:#0a2023;flex:0 0 64px}
-#introF{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:70;background:#0B0F12;transition:opacity .6s}
-/* ---- tổng quan ---- */
-#ov{position:relative;padding:72px 22px 64px}
-#ov .ph{aspect-ratio:4/5;border-radius:14px;background:url(a-benki.webp) center/cover;filter:saturate(.85)}
+#rinfo small{display:block;color:var(--mut);font-size:13px;margin-top:5px}
+.pill{font-size:12px;color:var(--mut);border:1px solid var(--line);padding:7px 12px;border-radius:16px;flex:0 0 auto}
+/* ---- tổng quan + credit: nền đặc ---- */
+#ov,#cr{background:var(--bg);padding:72px 22px 64px}
+.wrap{max-width:420px;margin:0 auto}
+#ov .ph{aspect-ratio:4/5;border-radius:14px;background:url(a-benki.webp) center/cover}
 #ov h2{font-weight:800;font-size:38px;line-height:1;margin:26px 0 8px;letter-spacing:-.02em}
-#ov .sub{color:var(--mut);font-size:14px}
+.sub{color:var(--mut);font-size:14px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0}
 .stats b{display:block;font-weight:800;font-size:28px}
 .stats span{font-size:12px;color:var(--mut)}
-.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:10px}
+.note{display:inline-block;font-size:11px;color:#C8D3D0;border:1px dashed var(--line);padding:6px 10px;border-radius:8px}
+.lbl{font-size:12px;color:var(--mut);margin:34px 0 10px}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .feat button{text-align:center;font-size:11px;color:var(--mut)}
-.feat i{display:block;aspect-ratio:1;border-radius:50%;background-size:cover;background-position:center 25%;margin-bottom:6px;filter:grayscale(.3);transition:filter .3s}
-.feat button:hover i{filter:none}
-.lbl{font-size:12px;color:var(--mut);margin:34px 0 4px}
-/* ---- credit ghép mảnh ---- */
-#cr{position:relative;padding:40px 22px 150px}
-#cr h2{font-weight:800;font-size:30px;margin:0 0 6px}
-#mos{display:grid;grid-template-columns:repeat(3,1fr);aspect-ratio:3/5;margin-top:22px;position:relative}
-.mc{position:relative;overflow:hidden;background-image:url(cover.webp);background-size:300% 500%;cursor:pointer;opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.7);transition:transform 1.3s cubic-bezier(.2,.8,.2,1),opacity 1s}
+.feat i{display:block;aspect-ratio:1;border-radius:50%;background-size:cover;background-position:center 25%;margin-bottom:6px}
+#cr{padding-bottom:150px}
+#cr h2{font-weight:800;font-size:34px;margin:0 0 6px;letter-spacing:-.01em}
+#mos{display:grid;grid-template-columns:repeat(3,1fr);aspect-ratio:3/5;margin-top:22px}
+.mc{position:relative;overflow:hidden;background:url(cover.webp) 0 0/300% 500%;cursor:pointer;text-align:left;opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.7);transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity .9s}
 #mos.in .mc{opacity:1;transform:none}
-.mc::before{content:"";position:absolute;inset:0;background:rgba(7,30,33,.72);transition:background .4s}
-.mc:hover::before{background:rgba(7,30,33,.5)}
+.mc::before{content:"";position:absolute;inset:0;background:rgba(7,30,33,.74)}
 .mc div{position:absolute;inset:8px;display:flex;flex-direction:column;justify-content:flex-end}
-.mc b{font-weight:800;font-size:13px}
-.mc small{font-size:10px;color:var(--mut);line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-#mos.whole::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(238,242,244,.25)}
+.mc b{font-weight:800;font-size:12.5px;line-height:1.1}
+.mc small{margin-top:3px;font-size:10px;color:var(--mut);line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* ---- khung video có tiếng (một khung duy nhất, đặt vào chỗ đang xem) ---- */
+#mpv{position:fixed;left:0;top:0;z-index:11;overflow:hidden;border-radius:14px;background:#000;will-change:transform}
+#mpv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#mpv.small{border-radius:6px}
 /* ---- thanh nghe thu gọn ---- */
-#mini{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translate(-50%,140%);width:min(406px,calc(100% - 24px));z-index:20;background:rgba(14,42,45,.92);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:12px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+#mini{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(406px,calc(100% - 24px));z-index:10;background:#0E2A2D;border:1px solid var(--line);border-radius:16px;padding:9px 10px;display:flex;align-items:center;gap:11px;box-sizing:border-box;transform:translate(-50%,150%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 #mini.on{transform:translate(-50%,0)}
-#mini .grid{width:30px;flex:0 0 30px}
+#mthumb{width:64px;height:36px;border-radius:6px;background:#000 center/cover;flex:0 0 64px}
 #mini .tx{flex:1;min-width:0}
 #mini .tx b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #mini .tx span{font-size:11px;color:var(--mut)}
 #mini .prog{margin-top:6px}
-#mini button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line)}
-/* ---- mốc, credit bài, kết ---- */
-.ov{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(3,16,18,.78);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .9s}
+#mini .grid{width:26px;flex:0 0 26px}
+#mini button.ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);flex:0 0 34px}
+/* ---- lớp phủ ---- */
+.ov{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(3,16,18,.86);opacity:0;pointer-events:none;transition:opacity .7s}
 .ov.on{opacity:1;pointer-events:auto}
 .ov .box{text-align:center;padding:24px;max-width:320px}
 .ov .grid{width:120px;margin:0 auto 22px;gap:4px}
 .ov b.n{display:block;font-weight:800;font-size:44px}
 .ov p{color:var(--mut);font-size:14px;line-height:1.5}
-.ph-note{display:inline-block;margin-top:8px;font-size:11px;color:#C8D3D0;border:1px dashed var(--line);padding:6px 10px;border-radius:8px}
-#sheet{position:fixed;left:50%;bottom:0;width:min(430px,100%);transform:translate(-50%,105%);z-index:40;background:#0E2A2D;border-radius:18px 18px 0 0;padding:18px 22px calc(26px + env(safe-area-inset-bottom,0px));max-height:72svh;overflow:auto;transition:transform .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 -20px 50px rgba(0,0,0,.5)}
-#sheet.on{transform:translate(-50%,0)}
-#sheet h4{margin:0 0 4px;font-weight:800;font-size:22px}
-#sheet dl{margin:16px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:13px}
-#sheet dt{color:var(--mut)}
-#sheet dd{margin:0}
-#sheet .x{position:absolute;right:14px;top:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line)}
+.btn{margin-top:18px;font-size:14px;font-weight:700;border:1px solid var(--ink);padding:11px 20px;border-radius:24px}
 #fin .grid{width:170px}
 #fin .grid i{transition:transform .7s cubic-bezier(.55,0,.75,.2),opacity .7s}
 #fin.loop .grid i{transform:rotateY(90deg);opacity:0}
-.btn{margin-top:18px;font-size:14px;font-weight:700;border:1px solid var(--ink);padding:11px 20px;border-radius:24px}
-/* ---- intro rút gọn (chỉ để thấy chuyển cảnh) ---- */
-#intro{position:fixed;inset:0;z-index:50;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(5,1fr);perspective:1100px;pointer-events:none;max-width:430px;margin:0 auto}
-#intro i{background-image:url(poster-v.webp);background-size:300% 500%;transition:transform .7s cubic-bezier(.55,0,.75,.2),opacity .7s}
-#intro.go i{transform:rotateY(-92deg) scale(.9);opacity:0}
-/* ---- bảng điều khiển thử ---- */
-#dev{position:fixed;left:12px;top:50%;transform:translateY(-50%);z-index:45;display:flex;flex-direction:column;gap:6px}
-#dev button{font-size:11px;background:rgba(14,42,45,.9);border:1px solid var(--line);padding:6px 9px;border-radius:10px;color:var(--mut);text-align:left}
-@media(max-width:700px){#dev{top:calc(52px + env(safe-area-inset-top,0px));left:12px;transform:none;flex-direction:row}}
-@media(prefers-reduced-motion:reduce){.bg{animation:none}*{transition-duration:.01ms!important}}
-</style>
-
+#sheet{position:fixed;left:50%;bottom:0;width:min(430px,100%);transform:translate(-50%,105%);z-index:40;background:#0E2A2D;border-radius:18px 18px 0 0;padding:18px 22px calc(26px + env(safe-area-inset-bottom,0px));max-height:72svh;overflow:auto;transition:transform .45s cubic-bezier(.2,.8,.2,1);box-sizing:border-box;box-shadow:0 -20px 50px rgba(0,0,0,.5)}
+#sheet.on{transform:translate(-50%,0)}
+#sheet h4{margin:0 0 4px;font-weight:800;font-size:22px}
+#sheet dl{margin:16px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:13px}
+#sheet dt{color:var(--mut)}#sheet dd{margin:0}
+#sheet .x{position:absolute;right:14px;top:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line)}
+/* ---- chuyển cảnh từ intro: 15 mảnh ảnh bìa lật đi một lần ---- */
+#flip{position:fixed;inset:0;z-index:60;perspective:1200px;pointer-events:none;display:none}
+#flip i{position:absolute;background-repeat:no-repeat;backface-visibility:hidden;transform-origin:50% 50%}
+#introF{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:70;background:#0B0F12}
+#dev{position:fixed;left:12px;top:calc(14px + env(safe-area-inset-top,0px));z-index:45;display:flex;gap:6px}
+#dev button{font-size:11px;background:#0E2A2D;border:1px solid var(--line);padding:6px 9px;border-radius:10px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style></head><body>
+<div id="bgv"><div class="im" id="bgimg"></div><div id="ytb"></div></div>
 <div id="app">
  <section id="hl">
   <div id="rail"></div>
-  <div class="grid" id="gtop"></div>
-  <div id="swipe">vuốt ngang · 3 bài</div>
+  <div id="dots"><i class="on"></i><i></i><i></i></div>
   <button id="down" aria-label="Xem 15 bài">15 bài<svg width="14" height="8" viewBox="0 0 14 8" fill="none"><path d="M1 1l6 6 6-6" stroke="#8FA3A0" stroke-width="1.5"/></svg></button>
  </section>
-
- <section id="tl" aria-label="Danh sách 15 bài">
-  <div class="bgw" id="tlbg"></div><div id="tlbgv"></div><div class="shade"></div>
-  <div id="clip"><div class="bg" id="clipbg"></div><span id="cliptag">video của bài</span></div>
+ <section id="tl" aria-label="15 bài">
+  <div class="hd">15 bài · kéo vòng để chọn</div>
+  <div id="clip" class="fr"></div>
   <div id="scene"><div id="ring"></div></div>
-  <div id="rinfo"><div><h3 id="rnm">—</h3><small id="rby">—</small></div><button id="rcr">credit</button></div>
+  <div id="rinfo"><div><h3 id="rnm">—</h3><small id="rby">—</small></div><button class="pill" id="rcr">Credits</button></div>
  </section>
-
- <section id="ov">
+ <section id="ov"><div class="wrap">
   <div class="ph" role="img" aria-label="Ảnh BENKI"></div>
   <h2>Liệu Ta Có Quay Lại</h2>
   <div class="sub">BENKI · album đầu tay · 10.12.2026</div>
-  <div class="stats"><div><b>15</b><span>bài hát</span></div><div><b>7</b><span>nghệ sĩ góp giọng</span></div><div><b id="mins">—</b><span>phút</span></div></div>
-  <div class="ph-note">chỗ này: vài dòng tổng quan album (BENKI viết)</div>
+  <div class="stats"><div><b>15</b><span>bài hát</span></div><div><b>7</b><span>nghệ sĩ góp giọng</span></div><div><b>1</b><span>vòng lặp</span></div></div>
+  <span class="note">chỗ này: vài dòng tổng quan album (BENKI viết)</span>
   <div class="lbl">góp giọng · chạm để nghe bài của họ</div>
   <div class="feat" id="feat"></div>
- </section>
-
- <section id="cr">
-  <h2>Người làm album</h2>
-  <div class="sub" style="color:var(--mut);font-size:13px">15 mảnh, mỗi mảnh là một nhóm người. Chạm để xem.</div>
+ </div></section>
+ <section id="cr"><div class="wrap">
+  <h2>Credits</h2>
+  <div class="sub" style="font-size:13px">15 pieces, the people behind them. Tap a piece.</div>
   <div id="mos"></div>
- </section>
+ </div></section>
 </div>
-
-<div id="mini"><div id="mthumb"></div><div class="grid" id="gmini"></div><div class="tx"><b id="mt">—</b><span id="ma">—</span><div class="prog"><i id="mp"></i></div></div><button id="pp" aria-label="Tạm dừng">❚❚</button><button id="nx" aria-label="Bài tiếp">›</button></div>
-
-<div class="ov" id="ms"><div class="box"><div class="grid" id="gms"></div><b class="n" id="msn">5 / 15</b><p>nghe đủ 15 bài để mở lời nhắn từ BENKI</p><span class="ph-note">câu chữ gợi ý ở mốc này: BENKI viết</span></div></div>
-<div class="ov" id="fin"><div class="box"><div class="grid" id="gfin"></div><b class="n">15 / 15</b><p>lời nhắn từ BENKI · khoảng 20 giây</p><span class="ph-note">âm thanh: chờ file BENKI đang làm</span><br><button class="btn" id="play20">Nghe lời nhắn</button></div></div>
-<div id="sheet" role="dialog" aria-label="Credit bài hát"><button class="x" id="shx" aria-label="Đóng">✕</button><h4 id="sht"></h4><div id="sha" style="color:var(--mut);font-size:13px"></div><dl id="shd"></dl></div>
-<div id="intro"></div><div id="mpv"><div id="ytm"></div></div><div id="gate"><div>Chạm để nghe</div></div>
-<div id="dev"><button id="d1">+1 bài đã nghe</button><button id="d2">Tua nhanh: tắt</button><button id="d3">Xem lại intro</button></div>
-
+<div class="grid" id="gtop"></div>
+<div id="mpv"><div id="ytm"></div><div id="mlb"><span id="mlbt">Chạm để nghe</span></div></div>
+<div id="mini"><div id="mthumb"></div><div class="tx"><b id="mt">—</b><span id="ma">—</span><div class="prog"><i id="mp"></i></div></div><div class="grid" id="gmini"></div><button class="ic" id="pp" aria-label="Phát hoặc tạm dừng">❚❚</button><button class="ic" id="nx" aria-label="Bài tiếp">›</button></div>
+<div class="ov" id="ms"><div class="box"><div class="grid" id="gms"></div><b class="n" id="msn">5 / 15</b><p>nghe đủ 15 bài để mở lời nhắn từ BENKI</p><span class="note">câu chữ ở mốc này: BENKI viết</span></div></div>
+<div class="ov" id="fin"><div class="box"><div class="grid" id="gfin"></div><b class="n">15 / 15</b><p>lời nhắn từ BENKI · khoảng 20 giây</p><span class="note">âm thanh: chờ file</span><br><button class="btn" id="play20">Nghe lời nhắn</button></div></div>
+<div id="sheet" role="dialog" aria-label="Credits"><button class="x" id="shx" aria-label="Đóng">✕</button><h4 id="sht"></h4><div id="sha" style="color:var(--mut);font-size:13px"></div><dl id="shd"></dl></div>
+<div id="flip"></div>
+<div id="dev"><button id="d1">+1 bài</button><button id="d2">Tua ×20: tắt</button><button id="d3">Xem lại</button></div>
 <script>
 const T=[["Liệu Rằng",""],["Im Lặng",""],["Em Vẫn Thế","Dewie"],["U Mê","Pinny"],["Tưởng Tượng","SEANPOET"],["Anh Không Thể","Fishy"],["Còn Lại Gì","Darki"],["Ôm Mơ",""],["Quay Về",""],["U Tối",""],["Anh Phải Đi",""],["Yêu Từ Đầu","Nuilillaw"],["Liệu Ta Có Quay Lại","Pinny"],["Ai Rồi Cũng Khác","Winno"],["In Sâu Tâm Trí",""]];
 /* link YouTube nháp (bài 15 chưa có) — thay bằng link thật khi có */
 const YTID=["gJAbDSse5WM","9UcQ7ddVjoc","tuH7SM1a7dM","PM8IaqN1LFY","vLa5jvCJMGk","CjZ-958N6dk","boKJ5XDs_mY","2rvMy0Itg1E","j8U06veqxdU","psZ1g9fMfeo","okz5RIZRT0U","rIXhXaQ8tiM","lB3SRFPYf98","DGZBLX84yU8",""];
-const CR={"1": [["Music Producer", "tKay"], ["Scriptwriter", "BENKI"], ["Voice Dub", "Hoàng Khuyết, Kim Thoa"], ["Mixing & Mastering", "tKay"], ["BENKI’s Manager", "Stacy"], ["Starring", "Vinh Quang, Yến Oanh"], ["Nail Artist", "nailbyien.uanh"], ["M.U.A", "Nguyễn Thiên"], ["Hairstylist", "Thảo Trinh"], ["Stylist", "THANKPAIN"], ["Project Manager", "Bích Phượng"], ["Creative Communications", "Bích Phượng, joyyrgn, Bibibebe, Minh Nguyên"], ["A&R", "Bích Phượng"], ["Director", "nguyễn năng hải an"], ["DOP/CamOP", "Thái Đỗ"], ["Producer", "Phương Linh, Lê Duy"], ["AD", "Tuấn Khang"], ["Grip/AC", "Hải Đăng"], ["Gaffer", "Dương Trí Hưng"], ["Set Design", "An Hòa, Hanni Cao, Lê Ngọc Trinh"], ["BTS", "Duy Béo"], ["Stylist", "THANKPAIN"], ["Editor", "Tuấn Khang"], ["Typo", "aintnowayback"], ["Distribution & Social Media Support", "MMusic Records"], ["YouTube Channel Optimisation", "METUB"]], "2": [["Artist", "BENKI"], ["Music Producer", "tKay"], ["Songwriters", "BENKI, tKay"], ["Vocal Producers (BENKI)", "MKM, tKay"], ["Mixing & Mastering", "MKM"], ["Vocal Arranger", "MKM"], ["BENKI’s Manager", "Stacy"], ["Starring", "Vinh Quang, Yến Oanh"], ["Nail Artist", "nailbyien.uanh"], ["M.U.A", "Nguyễn Thiên"], ["Hairstylist", "Thảo Trinh"], ["Stylist", "THANKPAIN"], ["Project Manager", "Bích Phượng"], ["Creative Communications", "Bích Phượng, joyyrgn, Bibibebe, Minh Nguyên"], ["A&R", "Bích Phượng"], ["Director", "nguyễn năng hải an"], ["DOP/CamOP", "Thái Đỗ"], ["Producer", "Phương Linh, Lê Duy"], ["AD", "Tuấn Khang"], ["Grip/AC", "Hải Đăng"], ["Gaffer", "Dương Trí Hưng"], ["Set Design", "An Hòa, Hanni Cao, Lê Ngọc Trinh"], ["BTS", "Duy Béo"], ["Stylist", "THANKPAIN"], ["Editor", "Tuấn Khang"], ["Typo", "aintnowayback"], ["Distribution & Social Media Support", "MMusic Records"], ["YouTube Channel Optimisation", "METUB"]], "3": [["Artist", "BENKI, Dewie"], ["Music Producer", "tKay"], ["Songwriters", "BENKI, tKay, Dewie"], ["Vocal Producers (BENKI)", "MKM, tKay"], ["Mixing & Mastering", "MKM"], ["Vocal Arranger", "MKM"], ["BENKI’s Manager", "Stacy"], ["Starring", "Vinh Quang, Yến Oanh"], ["Nail Artist", "nailbyien.uanh"], ["M.U.A", "Nguyễn Thiên"], ["Hairstylist", "Thảo Trinh"], ["Stylist", "THANKPAIN"], ["Project Manager", "Bích Phượng"], ["Creative Communications", "Bích Phượng, joyyrgn, Bibibebe, Minh Nguyên"], ["A&R", "Bích Phượng"], ["Director", "nguyễn năng hải an"], ["DOP/CamOP", "Thái Đỗ"], ["Producer", "Phương Linh, Lê Duy"], ["AD", "Tuấn Khang"], ["Grip/AC", "Hải Đăng"], ["Gaffer", "Dương Trí Hưng"], ["Set Design", "An Hòa, Hanni Cao, Lê Ngọc Trinh"], ["BTS", "Duy Béo"], ["Stylist", "THANKPAIN"], ["Editor", "Tuấn Khang"], ["Typo", "aintnowayback"], ["Distribution & Social Media Support", "MMusic Records"], ["YouTube Channel Optimisation", "METUB"]], "4": [["Artist", "BENKI, Pinny"], ["Music Producer", "tKay"], ["Songwriters", "BENKI, tKay, Pinny"], ["Vocal Producers (BENKI)", "MKM, tKay"], ["Mixing & Mastering", "MKM"], ["Vocal Arranger", "MKM"], ["BENKI’s Manager", "Stacy"], ["Starring", "Vinh Quang, Yến Oanh"], ["Nail Artist", "nailbyien.uanh"], ["M.U.A", "Nguyễn Thiên"], ["Hairstylist", "Thảo Trinh"], ["Stylist", "THANKPAIN"], ["Pinny’s Manager", "Anna Ngo"], ["Pinny’s Social Media", "Miran"], ["Project Manager", "Bích Phượng"], ["Creative Communications", "Bích Phượng, joyyrgn, Bibibebe, Minh Nguyên"], ["A&R", "Bích Phượng"], ["Director", "nguyễn năng hải an"], ["DOP/CamOP", "Thái Đỗ"], ["Producer", "Phương Linh, Lê Duy"], ["AD", "Tuấn Khang"], ["Grip/AC", "Hải Đăng"], ["Gaffer", "Dương Trí Hưng"], ["Set Design", "An Hòa, Hanni Cao, Lê Ngọc Trinh"], ["BTS", "Duy Béo"], ["Stylist", "THANKPAIN"], ["Editor", "Tuấn Khang"], ["Typo", "aintnowayback"], ["Distribution & Social Media Support", "MMusic Records"], ["YouTube Channel Optimisation", "METUB"]], "5": [["Artist", "BENKI, SEANPOET"], ["Music Producer", "tKay"], ["Songwriters", "BENKI, tKay, SEANPOET"], ["Vocal Producers (BENKI)", "MKM, tKay"], ["Mixing & Mastering", "MKM"], ["Vocal Arranger", "MKM"], ["BENKI’s Manager", "Stacy"], ["Starring", "Vinh Quang, Yến Oanh"], ["Nail Artist", "nailbyien.uanh"], ["M.U.A", "Nguyễn Thiên"], ["Hairstylist", "Thảo Trinh"], ["Stylist", "THANKPAIN"], ["Project Manager", "Bích Phượng"], ["Creative Communications", "Bích Phượng, joyyrgn, Bibibebe, Minh Nguyên"], ["A&R", "Bích Phượng"], ["Director", "nguyễn năng hải an"], ["DOP/CamOP", "Thái Đỗ"], ["Producer", "Phương Linh, Lê Duy"], ["AD", "Tuấn Khang"], ["Grip/AC", "Hải Đăng"], ["Gaffer", "Dương Trí Hưng"], ["Set Design", "An Hòa, Hanni Cao, Lê Ngọc Trinh"], ["BTS", "Duy Béo"], ["Stylist", "THANKPAIN"], ["Editor", "Tuấn Khang"], ["Typo", "aintnowayback"], ["Distribution & Social Media Support", "MMusic Records"], ["YouTube Channel Optimisation", "METUB"]], "6": [["Artist", "BENKI, Fishy"], ["Music Producer", "tKay"], ["Songwriters", "BENKI, Fishy"], ["Vocal Producers (BENKI)", "MKM, tKay, Mai Xuân Thứ"], ["Mixing & Mastering", "MKM"], ["Vocal Arranger", "Mai Xuân Thứ"], ["BENKI’s Manager", "Stacy"], ["Starring", "Vinh Quang, Yến Oanh"], ["Nail Artist", "nailbyien.uanh"], ["M.U.A", "Nguyễn Thiên"], ["Hairstylist", "Thảo Trinh"], ["Stylist", "THANKPAIN"], ["Project Manager", "Bích Phượng"], ["Creative Communications", "Bích Phượng, joyyrgn, Bibibebe, Minh Nguyên"], ["A&R", "Bích Phượng"], ["Director", "nguyễn năng hải an"], ["DOP/CamOP", "Thái Đỗ"], ["Producer", "Phương Linh, Lê Duy"], ["AD", "Tuấn Khang"], ["Grip/AC", "Hải Đăng"], ["Gaffer", "Dương Trí Hưng"], ["Set Design", "An Hòa, Hanni Cao, Lê Ngọc Trinh"], ["BTS", "Duy Béo"], ["Stylist", "THANKPAIN"], ["Editor", "Tuấn Khang"], ["Typo", "aintnowayback"], ["Distribution & Social Media Support", "MMusic Records"], ["YouTube Channel Optimisation", "METUB"]], "7": [["Artist", "BENKI, Darki"], ["Music Producer", "tKay"], ["Songwriters", "BENKI, tKay, Darki"], ["Vocal Producers (BENKI)", "MKM, tKay"], ["Mixing & Mastering", "MKM"], ["Vocal Arranger", "MKM"], ["BENKI’s Manager", "Stacy"], ["Starring", "Vinh Quang, Yến Oanh"], ["Nail Artist", "nailbyien.uanh"], ["M.U.A", "Nguyễn Thiên"], ["Hairstylist", "Thảo Trinh"], ["Stylist", "THANKPAIN"], ["Project Manager", "Bích Phượng"], ["Creative Communications", "Bích Phượng, joyyrgn, Bibibebe, Minh Nguyên"], ["A&R", "Bích Phượng"], ["Director", "nguyễn năng hải an"], ["DOP/CamOP", "Thái Đỗ"], ["Producer", "Phương Linh, Lê Duy"], ["AD", "Tuấn Khang"], ["Grip/AC", "Hải Đăng"], ["Gaffer", "Dương Trí Hưng"], ["Set Design", "An Hòa, Hanni Cao, Lê Ngọc Trinh"], ["BTS", "Duy Béo"], ["Stylist", "THANKPAIN"], ["Editor", "Tuấn Khang"], ["Typo", "aintnowayback"], ["Distribution & Social Media Support", "MMusic Records"], ["YouTube Channel Optimisation", "METUB"]], "8": [["Music Producer", "tKay"], ["Scriptwriter", "BENKI"], ["Voice Dub", "Hoàng Khuyết, Kim Thoa"], ["Mixing & Mastering", "tKay"], ["BENKI’s Manager", "Stacy"], ["Starring", "Vinh Quang, Yến Oanh"], ["Nail Artist", "nailbyien.uanh"], ["M.U.A", "Nguyễn Thiên"], ["Hairstylist", "Thảo Trinh"], ["Stylist", "THANKPAIN"], ["Project Manager", "Bích Phượng"], ["Creative Communications", "Bích Phượng, joyyrgn, Bibibebe, Minh Nguyên"], ["A&R", "Bích Phượng"], ["Director", "nguyễn năng hải an"], ["DOP/CamOP", "Thái Đỗ"], ["Producer", "Phương Linh, Lê Duy"], ["AD", "Tuấn Khang"], ["Grip/AC", "Hải Đăng"], ["Gaffer", "Dương Trí Hưng"], ["Set Design", "An Hòa, Hanni Cao, Lê Ngọc Trinh"], ["BTS", "Duy Béo"], ["Stylist", "THANKPAIN"], ["Editor", "Tuấn Khang"], ["Typo", "aintnowayback"], ["Distribution & Social Media Support", "MMusic Records"], ["YouTube Channel Optimisation", "METUB"]], "9": [["Artist", "BENKI"], ["Music Producer", "tKay"], ["Songwriters", "BENKI, tKay"], ["Vocal Producers (BENKI)", "MKM, tKay"], ["Mixing & Mastering", "MKM"], ["Vocal Arranger", "MKM"], ["BENKI’s Manager", "Stacy"], ["Starring", "Vinh Quang, Yến Oanh"], ["Nail Artist", "nailbyien.uanh"], ["M.U.A", "Nguyễn Thiên"], ["Hairstylist", "Thảo Trinh"], ["Stylist", "THANKPAIN"], ["Project Manager", "Bích Phượng"], ["Creative Communications", "Bích Phượng, joyyrgn, Bibibebe, Minh Nguyên"], ["A&R", "Bích Phượng"], ["Director", "nguyễn năng hải an"], ["DOP/CamOP", "Thái Đỗ"], ["Producer", "Phương Linh, Lê Duy"], ["AD", "Tuấn Khang"], ["Grip/AC", "Hải Đăng"], ["Gaffer", "Dương Trí Hưng"], ["Set Design", "An Hòa, Hanni Cao, Lê Ngọc Trinh"], ["BTS", "Duy Béo"], ["Stylist", "THANKPAIN"], ["Editor", "Tuấn Khang"], ["Typo", "aintnowayback"], ["Distribution & Social Media Support", "MMusic Records"], ["YouTube Channel Optimisation", "METUB"]], "10": [["Artist", "BENKI"], ["Music Producer", "tKay"], ["Songwriter", "BENKI"], ["Vocal Producers (BENKI)", "MKM, tKay"], ["Mixing & Mastering", "MKM"], ["Vocal Arranger", "MKM"], ["BENKI’s Manager", "Stacy"], ["Starring", "Vinh Quang, Yến Oanh"], ["Nail Artist", "nailbyien.uanh"], ["M.U.A", "Nguyễn Thiên"], ["Hairstylist", "Thảo Trinh"], ["Stylist", "THANKPAIN"], ["Project Manager", "Bích Phượng"], ["Creative Communications", "Bích Phượng, joyyrgn, Bibibebe, Minh Nguyên"], ["A&R", "Bích Phượng"], ["Director", "nguyễn năng hải an"], ["DOP/CamOP", "Thái Đỗ"], ["Producer", "Phương Linh, Lê Duy"], ["AD", "Tuấn Khang"], ["Grip/AC", "Hải Đăng"], ["Gaffer", "Dương Trí Hưng"], ["Set Design", "An Hòa, Hanni Cao, Lê Ngọc Trinh"], ["BTS", "Duy Béo"], ["Stylist", "THANKPAIN"], ["Editor", "Tuấn Khang"], ["Typo", "aintnowayback"], ["Distribution & Social Media Support", "MMusic Records"], ["YouTube Channel Optimisation", "METUB"]], "11": [["Artist", "BENKI"], ["Music Producer", "tKay"], ["Songwriter", "BENKI"], ["Vocal Producers (BENKI)", "MKM, tKay"], ["Mixing & Mastering", "MKM"], ["Vocal Arranger", "MKM"], ["BENKI’s Manager", "Stacy"], ["Starring", "Vinh Quang, Yến Oanh"], ["Nail Artist", "nailbyien.uanh"], ["M.U.A", "Nguyễn Thiên"], ["Hairstylist", "Thảo Trinh"], ["Stylist", "THANKPAIN"], ["Project Manager", "Bích Phượng"], ["Creative Communications", "Bích Phượng, joyyrgn, Bibibebe, Minh Nguyên"], ["A&R", "Bích Phượng"], ["Director", "nguyễn năng hải an"], ["DOP/CamOP", "Thái Đỗ"], ["Producer", "Phương Linh, Lê Duy"], ["AD", "Tuấn Khang"], ["Grip/AC", "Hải Đăng"], ["Gaffer", "Dương Trí Hưng"], ["Set Design", "An Hòa, Hanni Cao, Lê Ngọc Trinh"], ["BTS", "Duy Béo"], ["Stylist", "THANKPAIN"], ["Editor", "Tuấn Khang"], ["Typo", "aintnowayback"], ["Distribution & Social Media Support", "MMusic Records"], ["YouTube Channel Optimisation", "METUB"]], "12": [["Artist", "BENKI, Nuilillaw"], ["Music Producer", "tKay"], ["Songwriters", "BENKI, tKay, Nuilillaw"], ["Vocal Producers (BENKI)", "MKM, tKay"], ["Mixing & Mastering", "MKM"], ["Vocal Arranger", "MKM"], ["BENKI’s Manager", "Stacy"], ["Starring", "Vinh Quang, Yến Oanh"], ["Nail Artist", "nailbyien.uanh"], ["M.U.A", "Nguyễn Thiên"], ["Hairstylist", "Thảo Trinh"], ["Stylist", "THANKPAIN"], ["Project Manager", "Bích Phượng"], ["Creative Communications", "Bích Phượng, joyyrgn, Bibibebe, Minh Nguyên"], ["A&R", "Bích Phượng"], ["Director", "nguyễn năng hải an"], ["DOP/CamOP", "Thái Đỗ"], ["Producer", "Phương Linh, Lê Duy"], ["AD", "Tuấn Khang"], ["Grip/AC", "Hải Đăng"], ["Gaffer", "Dương Trí Hưng"], ["Set Design", "An Hòa, Hanni Cao, Lê Ngọc Trinh"], ["BTS", "Duy Béo"], ["Stylist", "THANKPAIN"], ["Editor", "Tuấn Khang"], ["Typo", "aintnowayback"], ["Distribution & Social Media Support", "MMusic Records"], ["YouTube Channel Optimisation", "METUB"]], "13": [["Artist", "BENKI, Pinny"], ["Music Producer", "tKay"], ["Songwriters", "BENKI, tKay, Pinny"], ["Vocal Producers (BENKI)", "MKM, tKay"], ["Mixing & Mastering", "MKM"], ["Vocal Arranger", "MKM"], ["BENKI’s Manager", "Stacy"], ["Starring", "Vinh Quang, Yến Oanh"], ["Nail Artist", "nailbyien.uanh"], ["M.U.A", "Nguyễn Thiên"], ["Hairstylist", "Thảo Trinh"], ["Stylist", "THANKPAIN"], ["Pinny’s Manager", "Anna Ngo"], ["Pinny’s Social Media", "Miran"], ["Project Manager", "Bích Phượng"], ["Creative Communications", "Bích Phượng, joyyrgn, Bibibebe, Minh Nguyên"], ["A&R", "Bích Phượng"], ["Director", "nguyễn năng hải an"], ["DOP/CamOP", "Thái Đỗ"], ["Producer", "Phương Linh, Lê Duy"], ["AD", "Tuấn Khang"], ["Grip/AC", "Hải Đăng"], ["Gaffer", "Dương Trí Hưng"], ["Set Design", "An Hòa, Hanni Cao, Lê Ngọc Trinh"], ["BTS", "Duy Béo"], ["Stylist", "THANKPAIN"], ["Editor", "Tuấn Khang"], ["Typo", "aintnowayback"], ["Distribution & Social Media Support", "MMusic Records"], ["YouTube Channel Optimisation", "METUB"]], "14": [["Artist", "BENKI, Winno"], ["Music Producer", "tKay"], ["Songwriters", "BENKI, tKay, Winno"], ["Vocal Producers (BENKI)", "MKM, tKay"], ["Mixing & Mastering", "MKM"], ["Vocal Arranger", "MKM"], ["BENKI’s Manager", "Stacy"], ["Starring", "Vinh Quang, Yến Oanh"], ["Nail Artist", "nailbyien.uanh"], ["M.U.A", "Nguyễn Thiên"], ["Hairstylist", "Thảo Trinh"], ["Stylist", "THANKPAIN"], ["Project Manager", "Bích Phượng"], ["Creative Communications", "Bích Phượng, joyyrgn, Bibibebe, Minh Nguyên"], ["A&R", "Bích Phượng"], ["Director", "nguyễn năng hải an"], ["DOP/CamOP", "Thái Đỗ"], ["Producer", "Phương Linh, Lê Duy"], ["AD", "Tuấn Khang"], ["Grip/AC", "Hải Đăng"], ["Gaffer", "Dương Trí Hưng"], ["Set Design", "An Hòa, Hanni Cao, Lê Ngọc Trinh"], ["BTS", "Duy Béo"], ["Stylist", "THANKPAIN"], ["Editor", "Tuấn Khang"], ["Typo", "aintnowayback"], ["Distribution & Social Media Support", "MMusic Records"], ["YouTube Channel Optimisation", "METUB"]], "15": [["Music Producer", "tKay"], ["Scriptwriter", "BENKI"], ["Voice Dub", "Hoàng Khuyết, Kim Thoa"], ["Mixing & Mastering", "tKay"], ["BENKI’s Manager", "Stacy"], ["Starring", "Vinh Quang, Yến Oanh"], ["Nail Artist", "nailbyien.uanh"], ["M.U.A", "Nguyễn Thiên"], ["Hairstylist", "Thảo Trinh"], ["Stylist", "THANKPAIN"], ["Project Manager", "Bích Phượng"], ["Creative Communications", "Bích Phượng, joyyrgn, Bibibebe, Minh Nguyên"], ["A&R", "Bích Phượng"], ["Director", "nguyễn năng hải an"], ["DOP/CamOP", "Thái Đỗ"], ["Producer", "Phương Linh, Lê Duy"], ["AD", "Tuấn Khang"], ["Grip/AC", "Hải Đăng"], ["Gaffer", "Dương Trí Hưng"], ["Set Design", "An Hòa, Hanni Cao, Lê Ngọc Trinh"], ["BTS", "Duy Béo"], ["Stylist", "THANKPAIN"], ["Editor", "Tuấn Khang"], ["Typo", "aintnowayback"], ["Distribution & Social Media Support", "MMusic Records"], ["YouTube Channel Optimisation", "METUB"]]}, MOS=[{"t": "Âm nhạc", "r": [["Music Producer", ["tKay"]], ["Songwriters", ["BENKI", "tKay", "Dewie", "Pinny", "SEANPOET", "Fishy", "Darki", "Nuilillaw", "Winno"]]]}, {"t": "Giọng", "r": [["Vocal Producers (BENKI)", ["MKM", "tKay", "Mai Xuân Thứ"]], ["Vocal Arranger", ["MKM", "Mai Xuân Thứ"]]]}, {"t": "Hoà âm", "r": [["Mixing & Mastering", ["tKay", "MKM"]]]}, {"t": "Quản lý", "r": [["BENKI’s Manager", ["Stacy"]], ["Pinny’s Manager", ["Anna Ngo"]], ["Project Manager", ["Bích Phượng"]], ["A&R", ["Bích Phượng"]]]}, {"t": "Diễn viên", "r": [["Starring", ["Vinh Quang", "Yến Oanh"]]]}, {"t": "Đạo diễn", "r": [["Director", ["nguyễn năng hải an"]], ["AD", ["Tuấn Khang"]]]}, {"t": "Quay phim", "r": [["DOP/CamOP", ["Thái Đỗ"]], ["Grip/AC", ["Hải Đăng"]], ["Gaffer", ["Dương Trí Hưng"]]]}, {"t": "Sản xuất MV", "r": [["Producer", ["Phương Linh", "Lê Duy"]]]}, {"t": "Bối cảnh", "r": [["Set Design", ["An Hòa", "Hanni Cao", "Lê Ngọc Trinh"]]]}, {"t": "Tạo hình", "r": [["Stylist", ["THANKPAIN"]], ["Hairstylist", ["Thảo Trinh"]], ["M.U.A", ["Nguyễn Thiên"]], ["Nail Artist", ["nailbyien.uanh"]]]}, {"t": "Hậu kỳ", "r": [["Editor", ["Tuấn Khang"]], ["Typo", ["aintnowayback"]]]}, {"t": "Hậu trường", "r": [["BTS", ["Duy Béo"]]]}, {"t": "Truyền thông", "r": [["Creative Communications", ["Bích Phượng", "joyyrgn", "Bibibebe", "Minh Nguyên"]], ["Pinny’s Social Media", ["Miran"]]]}, {"t": "Kịch bản", "r": [["Scriptwriter", ["BENKI"]], ["Voice Dub", ["Hoàng Khuyết", "Kim Thoa"]]]}, {"t": "Phát hành", "r": [["Distribution & Social Media Support", ["MMusic Records"]], ["YouTube Channel Optimisation", ["METUB"]]]}];
-const HL=[8,11,6], NEED=60;
+const CR={"1": [["Music Producer", "tKay"], ["Scriptwriter", "BENKI"], ["Voice Dub", "Hoàng Khuyết, Kim Thoa"], ["Mixing & Mastering", "tKay"], ["BENKI’s Manager", "Stacy"], ["Starring", "Vinh Quang, Yến Oanh"], ["Nail Artist", "nailbyien.uanh"], ["M.U.A", "Nguyễn Thiên"], ["Hairstylist", "Thảo Trinh"], ["Stylist", "THANKPAIN"], ["Project Manager", "Bích Phượng"], ["Creative Communications", "Bích Phượng, joyyrgn, Bibibebe, Minh Nguyên"], ["A&R", "Bích Phượng"], ["Director", "nguyễn năng hải an"], ["DOP/CamOP", "Thái Đỗ"], ["Producer", "Phương Linh, Lê Duy"], ["AD", "Tuấn Khang"], ["Grip/AC", "Hải Đăng"], ["Gaffer", "Dương Trí Hưng"], ["Set Design", "An Hòa, Hanni Cao, Lê Ngọc Trinh"], ["BTS", "Duy Béo"], ["Stylist", "THANKPAIN"], ["Editor", "Tuấn Khang"], ["Typo", "aintnowayback"], ["Distribution & Social Media Support", "MMusic Records"], ["YouTube Channel Optimisation", "METUB"]], "2": [["Artist", "BENKI"], ["Music Producer", "tKay"], ["Songwriters", "BENKI, tKay"], ["Vocal Producers (BENKI)", "MKM, tKay"], ["Mixing & Mastering", "MKM"], ["Vocal Arranger", "MKM"], ["BENKI’s Manager", "Stacy"], ["Starring", "Vinh Quang, Yến Oanh"], ["Nail Artist", "nailbyien.uanh"], ["M.U.A", "Nguyễn Thiên"], ["Hairstylist", "Thảo Trinh"], ["Stylist", "THANKPAIN"], ["Project Manager", "Bích Phượng"], ["Creative Communications", "Bích Phượng, joyyrgn, Bibibebe, Minh Nguyên"], ["A&R", "Bích Phượng"], ["Director", "nguyễn năng hải an"], ["DOP/CamOP", "Thái Đỗ"], ["Producer", "Phương Linh, Lê Duy"], ["AD", "Tuấn Khang"], ["Grip/AC", "Hải Đăng"], ["Gaffer", "Dương Trí Hưng"], ["Set Design", "An Hòa, Hanni Cao, Lê Ngọc Trinh"], ["BTS", "Duy Béo"], ["Stylist", "THANKPAIN"], ["Editor", "Tuấn Khang"], ["Typo", "aintnowayback"], ["Distribution & Social Media Support", "MMusic Records"], ["YouTube Channel Optimisation", "METUB"]], "3": [["Artist", "BENKI, Dewie"], ["Music Producer", "tKay"], ["Songwriters", "BENKI, tKay, Dewie"], ["Vocal Producers (BENKI)", "MKM, tKay"], ["Mixing & Mastering", "MKM"], ["Vocal Arranger", "MKM"], ["BENKI’s Manager", "Stacy"], ["Starring", "Vinh Quang, Yến Oanh"], ["Nail Artist", "nailbyien.uanh"], ["M.U.A", "Nguyễn Thiên"], ["Hairstylist", "Thảo Trinh"], ["Stylist", "THANKPAIN"], ["Project Manager", "Bích Phượng"], ["Creative Communications", "Bích Phượng, joyyrgn, Bibibebe, Minh Nguyên"], ["A&R", "Bích Phượng"], ["Director", "nguyễn năng hải an"], ["DOP/CamOP", "Thái Đỗ"], ["Producer", "Phương Linh, Lê Duy"], ["AD", "Tuấn Khang"], ["Grip/AC", "Hải Đăng"], ["Gaffer", "Dương Trí Hưng"], ["Set Design", "An Hòa, Hanni Cao, Lê Ngọc Trinh"], ["BTS", "Duy Béo"], ["Stylist", "THANKPAIN"], ["Editor", "Tuấn Khang"], ["Typo", "aintnowayback"], ["Distribution & Social Media Support", "MMusic Records"], ["YouTube Channel Optimisation", "METUB"]], "4": [["Artist", "BENKI, Pinny"], ["Music Producer", "tKay"], ["Songwriters", "BENKI, tKay, Pinny"], ["Vocal Producers (BENKI)", "MKM, tKay"], ["Mixing & Mastering", "MKM"], ["Vocal Arranger", "MKM"], ["BENKI’s Manager", "Stacy"], ["Starring", "Vinh Quang, Yến Oanh"], ["Nail Artist", "nailbyien.uanh"], ["M.U.A", "Nguyễn Thiên"], ["Hairstylist", "Thảo Trinh"], ["Stylist", "THANKPAIN"], ["Pinny’s Manager", "Anna Ngo"], ["Pinny’s Social Media", "Miran"], ["Project Manager", "Bích Phượng"], ["Creative Communications", "Bích Phượng, joyyrgn, Bibibebe, Minh Nguyên"], ["A&R", "Bích Phượng"], ["Director", "nguyễn năng hải an"], ["DOP/CamOP", "Thái Đỗ"], ["Producer", "Phương Linh, Lê Duy"], ["AD", "Tuấn Khang"], ["Grip/AC", "Hải Đăng"], ["Gaffer", "Dương Trí Hưng"], ["Set Design", "An Hòa, Hanni Cao, Lê Ngọc Trinh"], ["BTS", "Duy Béo"], ["Stylist", "THANKPAIN"], ["Editor", "Tuấn Khang"], ["Typo", "aintnowayback"], ["Distribution & Social Media Support", "MMusic Records"], ["YouTube Channel Optimisation", "METUB"]], "5": [["Artist", "BENKI, SEANPOET"], ["Music Producer", "tKay"], ["Songwriters", "BENKI, tKay, SEANPOET"], ["Vocal Producers (BENKI)", "MKM, tKay"], ["Mixing & Mastering", "MKM"], ["Vocal Arranger", "MKM"], ["BENKI’s Manager", "Stacy"], ["Starring", "Vinh Quang, Yến Oanh"], ["Nail Artist", "nailbyien.uanh"], ["M.U.A", "Nguyễn Thiên"], ["Hairstylist", "Thảo Trinh"], ["Stylist", "THANKPAIN"], ["Project Manager", "Bích Phượng"], ["Creative Communications", "Bích Phượng, joyyrgn, Bibibebe, Minh Nguyên"], ["A&R", "Bích Phượng"], ["Director", "nguyễn năng hải an"], ["DOP/CamOP", "Thái Đỗ"], ["Producer", "Phương Linh, Lê Duy"], ["AD", "Tuấn Khang"], ["Grip/AC", "Hải Đăng"], ["Gaffer", "Dương Trí Hưng"], ["Set Design", "An Hòa, Hanni Cao, Lê Ngọc Trinh"], ["BTS", "Duy Béo"], ["Stylist", "THANKPAIN"], ["Editor", "Tuấn Khang"], ["Typo", "aintnowayback"], ["Distribution & Social Media Support", "MMusic Records"], ["YouTube Channel Optimisation", "METUB"]], "6": [["Artist", "BENKI, Fishy"], ["Music Producer", "tKay"], ["Songwriters", "BENKI, Fishy"], ["Vocal Producers (BENKI)", "MKM, tKay, Mai Xuân Thứ"], ["Mixing & Mastering", "MKM"], ["Vocal Arranger", "Mai Xuân Thứ"], ["BENKI’s Manager", "Stacy"], ["Starring", "Vinh Quang, Yến Oanh"], ["Nail Artist", "nailbyien.uanh"], ["M.U.A", "Nguyễn Thiên"], ["Hairstylist", "Thảo Trinh"], ["Stylist", "THANKPAIN"], ["Project Manager", "Bích Phượng"], ["Creative Communications", "Bích Phượng, joyyrgn, Bibibebe, Minh Nguyên"], ["A&R", "Bích Phượng"], ["Director", "nguyễn năng hải an"], ["DOP/CamOP", "Thái Đỗ"], ["Producer", "Phương Linh, Lê Duy"], ["AD", "Tuấn Khang"], ["Grip/AC", "Hải Đăng"], ["Gaffer", "Dương Trí Hưng"], ["Set Design", "An Hòa, Hanni Cao, Lê Ngọc Trinh"], ["BTS", "Duy Béo"], ["Stylist", "THANKPAIN"], ["Editor", "Tuấn Khang"], ["Typo", "aintnowayback"], ["Distribution & Social Media Support", "MMusic Records"], ["YouTube Channel Optimisation", "METUB"]], "7": [["Artist", "BENKI, Darki"], ["Music Producer", "tKay"], ["Songwriters", "BENKI, tKay, Darki"], ["Vocal Producers (BENKI)", "MKM, tKay"], ["Mixing & Mastering", "MKM"], ["Vocal Arranger", "MKM"], ["BENKI’s Manager", "Stacy"], ["Starring", "Vinh Quang, Yến Oanh"], ["Nail Artist", "nailbyien.uanh"], ["M.U.A", "Nguyễn Thiên"], ["Hairstylist", "Thảo Trinh"], ["Stylist", "THANKPAIN"], ["Project Manager", "Bích Phượng"], ["Creative Communications", "Bích Phượng, joyyrgn, Bibibebe, Minh Nguyên"], ["A&R", "Bích Phượng"], ["Director", "nguyễn năng hải an"], ["DOP/CamOP", "Thái Đỗ"], ["Producer", "Phương Linh, Lê Duy"], ["AD", "Tuấn Khang"], ["Grip/AC", "Hải Đăng"], ["Gaffer", "Dương Trí Hưng"], ["Set Design", "An Hòa, Hanni Cao, Lê Ngọc Trinh"], ["BTS", "Duy Béo"], ["Stylist", "THANKPAIN"], ["Editor", "Tuấn Khang"], ["Typo", "aintnowayback"], ["Distribution & Social Media Support", "MMusic Records"], ["YouTube Channel Optimisation", "METUB"]], "8": [["Music Producer", "tKay"], ["Scriptwriter", "BENKI"], ["Voice Dub", "Hoàng Khuyết, Kim Thoa"], ["Mixing & Mastering", "tKay"], ["BENKI’s Manager", "Stacy"], ["Starring", "Vinh Quang, Yến Oanh"], ["Nail Artist", "nailbyien.uanh"], ["M.U.A", "Nguyễn Thiên"], ["Hairstylist", "Thảo Trinh"], ["Stylist", "THANKPAIN"], ["Project Manager", "Bích Phượng"], ["Creative Communications", "Bích Phượng, joyyrgn, Bibibebe, Minh Nguyên"], ["A&R", "Bích Phượng"], ["Director", "nguyễn năng hải an"], ["DOP/CamOP", "Thái Đỗ"], ["Producer", "Phương Linh, Lê Duy"], ["AD", "Tuấn Khang"], ["Grip/AC", "Hải Đăng"], ["Gaffer", "Dương Trí Hưng"], ["Set Design", "An Hòa, Hanni Cao, Lê Ngọc Trinh"], ["BTS", "Duy Béo"], ["Stylist", "THANKPAIN"], ["Editor", "Tuấn Khang"], ["Typo", "aintnowayback"], ["Distribution & Social Media Support", "MMusic Records"], ["YouTube Channel Optimisation", "METUB"]], "9": [["Artist", "BENKI"], ["Music Producer", "tKay"], ["Songwriters", "BENKI, tKay"], ["Vocal Producers (BENKI)", "MKM, tKay"], ["Mixing & Mastering", "MKM"], ["Vocal Arranger", "MKM"], ["BENKI’s Manager", "Stacy"], ["Starring", "Vinh Quang, Yến Oanh"], ["Nail Artist", "nailbyien.uanh"], ["M.U.A", "Nguyễn Thiên"], ["Hairstylist", "Thảo Trinh"], ["Stylist", "THANKPAIN"], ["Project Manager", "Bích Phượng"], ["Creative Communications", "Bích Phượng, joyyrgn, Bibibebe, Minh Nguyên"], ["A&R", "Bích Phượng"], ["Director", "nguyễn năng hải an"], ["DOP/CamOP", "Thái Đỗ"], ["Producer", "Phương Linh, Lê Duy"], ["AD", "Tuấn Khang"], ["Grip/AC", "Hải Đăng"], ["Gaffer", "Dương Trí Hưng"], ["Set Design", "An Hòa, Hanni Cao, Lê Ngọc Trinh"], ["BTS", "Duy Béo"], ["Stylist", "THANKPAIN"], ["Editor", "Tuấn Khang"], ["Typo", "aintnowayback"], ["Distribution & Social Media Support", "MMusic Records"], ["YouTube Channel Optimisation", "METUB"]], "10": [["Artist", "BENKI"], ["Music Producer", "tKay"], ["Songwriter", "BENKI"], ["Vocal Producers (BENKI)", "MKM, tKay"], ["Mixing & Mastering", "MKM"], ["Vocal Arranger", "MKM"], ["BENKI’s Manager", "Stacy"], ["Starring", "Vinh Quang, Yến Oanh"], ["Nail Artist", "nailbyien.uanh"], ["M.U.A", "Nguyễn Thiên"], ["Hairstylist", "Thảo Trinh"], ["Stylist", "THANKPAIN"], ["Project Manager", "Bích Phượng"], ["Creative Communications", "Bích Phượng, joyyrgn, Bibibebe, Minh Nguyên"], ["A&R", "Bích Phượng"], ["Director", "nguyễn năng hải an"], ["DOP/CamOP", "Thái Đỗ"], ["Producer", "Phương Linh, Lê Duy"], ["AD", "Tuấn Khang"], ["Grip/AC", "Hải Đăng"], ["Gaffer", "Dương Trí Hưng"], ["Set Design", "An Hòa, Hanni Cao, Lê Ngọc Trinh"], ["BTS", "Duy Béo"], ["Stylist", "THANKPAIN"], ["Editor", "Tuấn Khang"], ["Typo", "aintnowayback"], ["Distribution & Social Media Support", "MMusic Records"], ["YouTube Channel Optimisation", "METUB"]], "11": [["Artist", "BENKI"], ["Music Producer", "tKay"], ["Songwriter", "BENKI"], ["Vocal Producers (BENKI)", "MKM, tKay"], ["Mixing & Mastering", "MKM"], ["Vocal Arranger", "MKM"], ["BENKI’s Manager", "Stacy"], ["Starring", "Vinh Quang, Yến Oanh"], ["Nail Artist", "nailbyien.uanh"], ["M.U.A", "Nguyễn Thiên"], ["Hairstylist", "Thảo Trinh"], ["Stylist", "THANKPAIN"], ["Project Manager", "Bích Phượng"], ["Creative Communications", "Bích Phượng, joyyrgn, Bibibebe, Minh Nguyên"], ["A&R", "Bích Phượng"], ["Director", "nguyễn năng hải an"], ["DOP/CamOP", "Thái Đỗ"], ["Producer", "Phương Linh, Lê Duy"], ["AD", "Tuấn Khang"], ["Grip/AC", "Hải Đăng"], ["Gaffer", "Dương Trí Hưng"], ["Set Design", "An Hòa, Hanni Cao, Lê Ngọc Trinh"], ["BTS", "Duy Béo"], ["Stylist", "THANKPAIN"], ["Editor", "Tuấn Khang"], ["Typo", "aintnowayback"], ["Distribution & Social Media Support", "MMusic Records"], ["YouTube Channel Optimisation", "METUB"]], "12": [["Artist", "BENKI, Nuilillaw"], ["Music Producer", "tKay"], ["Songwriters", "BENKI, tKay, Nuilillaw"], ["Vocal Producers (BENKI)", "MKM, tKay"], ["Mixing & Mastering", "MKM"], ["Vocal Arranger", "MKM"], ["BENKI’s Manager", "Stacy"], ["Starring", "Vinh Quang, Yến Oanh"], ["Nail Artist", "nailbyien.uanh"], ["M.U.A", "Nguyễn Thiên"], ["Hairstylist", "Thảo Trinh"], ["Stylist", "THANKPAIN"], ["Project Manager", "Bích Phượng"], ["Creative Communications", "Bích Phượng, joyyrgn, Bibibebe, Minh Nguyên"], ["A&R", "Bích Phượng"], ["Director", "nguyễn năng hải an"], ["DOP/CamOP", "Thái Đỗ"], ["Producer", "Phương Linh, Lê Duy"], ["AD", "Tuấn Khang"], ["Grip/AC", "Hải Đăng"], ["Gaffer", "Dương Trí Hưng"], ["Set Design", "An Hòa, Hanni Cao, Lê Ngọc Trinh"], ["BTS", "Duy Béo"], ["Stylist", "THANKPAIN"], ["Editor", "Tuấn Khang"], ["Typo", "aintnowayback"], ["Distribution & Social Media Support", "MMusic Records"], ["YouTube Channel Optimisation", "METUB"]], "13": [["Artist", "BENKI, Pinny"], ["Music Producer", "tKay"], ["Songwriters", "BENKI, tKay, Pinny"], ["Vocal Producers (BENKI)", "MKM, tKay"], ["Mixing & Mastering", "MKM"], ["Vocal Arranger", "MKM"], ["BENKI’s Manager", "Stacy"], ["Starring", "Vinh Quang, Yến Oanh"], ["Nail Artist", "nailbyien.uanh"], ["M.U.A", "Nguyễn Thiên"], ["Hairstylist", "Thảo Trinh"], ["Stylist", "THANKPAIN"], ["Pinny’s Manager", "Anna Ngo"], ["Pinny’s Social Media", "Miran"], ["Project Manager", "Bích Phượng"], ["Creative Communications", "Bích Phượng, joyyrgn, Bibibebe, Minh Nguyên"], ["A&R", "Bích Phượng"], ["Director", "nguyễn năng hải an"], ["DOP/CamOP", "Thái Đỗ"], ["Producer", "Phương Linh, Lê Duy"], ["AD", "Tuấn Khang"], ["Grip/AC", "Hải Đăng"], ["Gaffer", "Dương Trí Hưng"], ["Set Design", "An Hòa, Hanni Cao, Lê Ngọc Trinh"], ["BTS", "Duy Béo"], ["Stylist", "THANKPAIN"], ["Editor", "Tuấn Khang"], ["Typo", "aintnowayback"], ["Distribution & Social Media Support", "MMusic Records"], ["YouTube Channel Optimisation", "METUB"]], "14": [["Artist", "BENKI, Winno"], ["Music Producer", "tKay"], ["Songwriters", "BENKI, tKay, Winno"], ["Vocal Producers (BENKI)", "MKM, tKay"], ["Mixing & Mastering", "MKM"], ["Vocal Arranger", "MKM"], ["BENKI’s Manager", "Stacy"], ["Starring", "Vinh Quang, Yến Oanh"], ["Nail Artist", "nailbyien.uanh"], ["M.U.A", "Nguyễn Thiên"], ["Hairstylist", "Thảo Trinh"], ["Stylist", "THANKPAIN"], ["Project Manager", "Bích Phượng"], ["Creative Communications", "Bích Phượng, joyyrgn, Bibibebe, Minh Nguyên"], ["A&R", "Bích Phượng"], ["Director", "nguyễn năng hải an"], ["DOP/CamOP", "Thái Đỗ"], ["Producer", "Phương Linh, Lê Duy"], ["AD", "Tuấn Khang"], ["Grip/AC", "Hải Đăng"], ["Gaffer", "Dương Trí Hưng"], ["Set Design", "An Hòa, Hanni Cao, Lê Ngọc Trinh"], ["BTS", "Duy Béo"], ["Stylist", "THANKPAIN"], ["Editor", "Tuấn Khang"], ["Typo", "aintnowayback"], ["Distribution & Social Media Support", "MMusic Records"], ["YouTube Channel Optimisation", "METUB"]], "15": [["Music Producer", "tKay"], ["Scriptwriter", "BENKI"], ["Voice Dub", "Hoàng Khuyết, Kim Thoa"], ["Mixing & Mastering", "tKay"], ["BENKI’s Manager", "Stacy"], ["Starring", "Vinh Quang, Yến Oanh"], ["Nail Artist", "nailbyien.uanh"], ["M.U.A", "Nguyễn Thiên"], ["Hairstylist", "Thảo Trinh"], ["Stylist", "THANKPAIN"], ["Project Manager", "Bích Phượng"], ["Creative Communications", "Bích Phượng, joyyrgn, Bibibebe, Minh Nguyên"], ["A&R", "Bích Phượng"], ["Director", "nguyễn năng hải an"], ["DOP/CamOP", "Thái Đỗ"], ["Producer", "Phương Linh, Lê Duy"], ["AD", "Tuấn Khang"], ["Grip/AC", "Hải Đăng"], ["Gaffer", "Dương Trí Hưng"], ["Set Design", "An Hòa, Hanni Cao, Lê Ngọc Trinh"], ["BTS", "Duy Béo"], ["Stylist", "THANKPAIN"], ["Editor", "Tuấn Khang"], ["Typo", "aintnowayback"], ["Distribution & Social Media Support", "MMusic Records"], ["YouTube Channel Optimisation", "METUB"]]},MOS=[{"t": "Music", "r": [["Music Producer", ["tKay"]], ["Songwriters", ["BENKI", "tKay", "Dewie", "Pinny", "SEANPOET", "Fishy", "Darki", "Nuilillaw", "Winno"]]]}, {"t": "Vocals", "r": [["Vocal Producers (BENKI)", ["MKM", "tKay", "Mai Xuân Thứ"]], ["Vocal Arranger", ["MKM", "Mai Xuân Thứ"]]]}, {"t": "Mix & Master", "r": [["Mixing & Mastering", ["tKay", "MKM"]]]}, {"t": "Management", "r": [["BENKI’s Manager", ["Stacy"]], ["Pinny’s Manager", ["Anna Ngo"]], ["Project Manager", ["Bích Phượng"]], ["A&R", ["Bích Phượng"]]]}, {"t": "Cast", "r": [["Starring", ["Vinh Quang", "Yến Oanh"]]]}, {"t": "Direction", "r": [["Director", ["nguyễn năng hải an"]], ["AD", ["Tuấn Khang"]]]}, {"t": "Camera", "r": [["DOP/CamOP", ["Thái Đỗ"]], ["Grip/AC", ["Hải Đăng"]], ["Gaffer", ["Dương Trí Hưng"]]]}, {"t": "MV Production", "r": [["Producer", ["Phương Linh", "Lê Duy"]]]}, {"t": "Set Design", "r": [["Set Design", ["An Hòa", "Hanni Cao", "Lê Ngọc Trinh"]]]}, {"t": "Styling", "r": [["Stylist", ["THANKPAIN"]], ["Hairstylist", ["Thảo Trinh"]], ["M.U.A", ["Nguyễn Thiên"]], ["Nail Artist", ["nailbyien.uanh"]]]}, {"t": "Post-production", "r": [["Editor", ["Tuấn Khang"]], ["Typo", ["aintnowayback"]]]}, {"t": "Behind the Scenes", "r": [["BTS", ["Duy Béo"]]]}, {"t": "Communications", "r": [["Creative Communications", ["Bích Phượng", "joyyrgn", "Bibibebe", "Minh Nguyên"]], ["Pinny’s Social Media", ["Miran"]]]}, {"t": "Script & Voice", "r": [["Scriptwriter", ["BENKI"]], ["Voice Dub", ["Hoàng Khuyết", "Kim Thoa"]]]}, {"t": "Distribution", "r": [["Distribution & Social Media Support", ["MMusic Records"]], ["YouTube Channel Optimisation", ["METUB"]]]}],HL=[8,11,6],NEED=60;
 const IOS=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-const img=i=>T[i][1]?"a-"+T[i][1].toLowerCase()+".webp":"p"+(i%6)+".webp";
-const thumb=i=>YTID[i]?`url(https://i.ytimg.com/vi/${YTID[i]}/hqdefault.jpg),url(${img(i)})`:`url(${img(i)})`;
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const by=i=>"BENKI"+(T[i][1]?" ft "+T[i][1]:""),pad=k=>String(k).padStart(2,"0");
-let cur=8,t=0,dur=210,playing=false,speed=1,done=new Set(),shown5=false,shown10=false,finDone=false,started=false;
+const pad=k=>String(k).padStart(2,"0"),by=i=>"BENKI"+(T[i][1]?" ft "+T[i][1]:""),fmt=s=>Math.floor(s/60)+":"+pad(Math.floor(s%60));
+const loc=i=>T[i][1]?"a-"+T[i][1].toLowerCase()+".webp":"p"+(i%6)+".webp";
+const th=i=>YTID[i]?`url(https://i.ytimg.com/vi/${YTID[i]}/hqdefault.jpg),url(${loc(i)})`:`url(${loc(i)})`;
+let cur=8,t=0,dur=0,playing=false,speed=1,acc=0,unlocked=false,ytReady=false,YP=null,YB=null,started=false;
+const done=new Set();let m5=false,m10=false,m15=false;
 /* ---------- 15 mảnh ---------- */
 const grids=["gtop","gmini","gms","gfin"].map(id=>{const g=$(id);g.className="grid";for(let k=0;k<15;k++)g.appendChild(document.createElement("i"));return g});
-function paintGrids(){grids.forEach(g=>[...g.children].forEach((e,k)=>e.classList.toggle("on",done.has(k))));rcs.forEach((c,k)=>c.classList.toggle("done",done.has(k)))}
+function paint(){grids.forEach(g=>[...g.children].forEach((e,k)=>e.classList.toggle("on",done.has(k))));rcs.forEach((c,k)=>c.classList.toggle("done",done.has(k)))}
 /* ---------- highlight ---------- */
 const rail=$("rail");
 HL.forEach((i,k)=>{const s=document.createElement("article");s.className="sl"+(k?"":" on");s.dataset.i=i;
- s.innerHTML=`<div class="bg" style="background-image:${thumb(i)}"></div><div class="shade"></div><span class="tag">bài ${i+1}</span>
- <div class="meta"><h2>${esc(T[i][0])}</h2><div class="by">${esc(by(i))}</div><div class="prog"><i></i></div><div class="row"><span class="tm">0:00</span>${YTID[i]?`<a class="full" href="https://www.youtube.com/watch?v=${YTID[i]}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">Xem đầy đủ</a>`:""}</div></div>`;rail.appendChild(s)});
-let hlIdx=0,hlPeek=false;
-rail.addEventListener("scroll",()=>{clearTimeout(rail._t);rail._t=setTimeout(()=>{const w=rail.children[0].getBoundingClientRect().width+(hlPeek?10:0);const k=Math.max(0,Math.min(2,Math.round(rail.scrollLeft/w)));
- if(k!==hlIdx){hlIdx=k;[...rail.children].forEach((e,j)=>e.classList.toggle("on",j===k));if(started)play(HL[k])}},140)},{passive:true});
-/* ---------- vòng 3D (như web cũ) ---------- */
-const RING=$("ring"),N=15,STEP=360/N,R=Math.round(56/Math.tan(Math.PI/N)*1.06),rcs=[];let ang=-8*STEP,sel=-1;
-T.forEach((x,i)=>{const c=document.createElement("div");c.className="rc";c.dataset.i=i;c.innerHTML=`<i style="background-image:${thumb(i)}"></i><u></u><b><em>${pad(i+1)}</em>${esc(x[0])}</b>`;RING.appendChild(c);rcs.push(c);
- const b=document.createElement("div");b.className="bg";b.style.backgroundImage=`url(${img(i)})`;$("tlbg").appendChild(b)});
-function layRing(){RING.style.transform=`translateZ(${-R}px) rotateY(${ang}deg)`;const s=((Math.round(-ang/STEP)%N)+N)%N;
- rcs.forEach((c,k)=>{const a=k*STEP,rel=((a+ang)%360+540)%360-180;c.style.opacity=Math.max(0,1-Math.abs(rel)/110).toFixed(3);c.style.transform=`rotateY(${a}deg) translateZ(${R}px)`;c.classList.toggle("sel",k===s)});
- if(s!==sel){sel=s;$("rnm").textContent=T[s][0];$("rby").textContent=by(s);[...$("tlbg").children].forEach((e,k)=>e.classList.toggle("on",k===s));$("clipbg").style.backgroundImage=thumb(s);
-  clearTimeout(layRing.t);layRing.t=setTimeout(()=>{if(sel!==cur&&inView($("tl")))play(sel)},900)}}
-let anim=0;function spinTo(target){cancelAnimationFrame(anim);const from=ang,t0=performance.now(),D=650;const f=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);ang=from+(target-from)*e;layRing();if(k<1)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)}
-function ringTo(i){spinTo(-i*STEP+360*Math.round((ang+i*STEP)/360))}
+ s.innerHTML=`<div class="fr" style="background-image:${th(i)}"></div><h2>${esc(T[i][0])}</h2><div class="by">${esc(by(i))}</div><div class="prog"><i></i></div>
+ <div class="row"><span class="tm">0:00</span>${YTID[i]?`<a class="full" href="https://www.youtube.com/watch?v=${YTID[i]}" target="_blank" rel="noopener">Xem đầy đủ</a>`:""}</div>`;rail.appendChild(s)});
+let hk=0;
+rail.addEventListener("scroll",()=>{clearTimeout(rail._t);rail._t=setTimeout(()=>{const w=rail.children[0].offsetWidth+14,k=Math.max(0,Math.min(2,Math.round(rail.scrollLeft/w)));
+ if(k!==hk){hk=k;[...rail.children].forEach((e,j)=>e.classList.toggle("on",j===k));[...$("dots").children].forEach((e,j)=>e.classList.toggle("on",j===k));if(started)play(HL[k])}},120);need()},{passive:true});
+$("down").onclick=()=>$("tl").scrollIntoView({behavior:"smooth"});
+/* ---------- vòng 3D ---------- */
+const RING=$("ring"),N=15,STEP=360/N,R=Math.round(54/Math.tan(Math.PI/N)*1.06),rcs=[];let ang=-8*STEP,sel=-1;
+T.forEach((x,i)=>{const c=document.createElement("div");c.className="rc";c.dataset.i=i;c.style.backgroundImage=th(i);c.innerHTML=`<b><em>${pad(i+1)}</em>${esc(x[0])}</b>`;RING.appendChild(c);rcs.push(c)});
+function lay(){RING.style.transform=`translateZ(${-R}px) rotateY(${ang}deg)`;const s=((Math.round(-ang/STEP)%N)+N)%N;
+ rcs.forEach((c,k)=>{const a=k*STEP,rel=((a+ang)%360+540)%360-180;c.style.opacity=Math.max(0,1-Math.abs(rel)/110).toFixed(2);c.style.transform=`rotateY(${a}deg) translateZ(${R}px)`;c.classList.toggle("sel",k===s)});
+ if(s!==sel){sel=s;$("rnm").textContent=T[s][0];$("rby").textContent=by(s);$("clip").style.backgroundImage=th(s);clearTimeout(lay.t);lay.t=setTimeout(()=>{if(sel!==cur&&vis($("tl")))play(sel)},800)}}
+let an=0;function spin(to){cancelAnimationFrame(an);const f0=ang,t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/600),e=1-Math.pow(1-k,3);ang=f0+(to-f0)*e;lay();if(k<1)an=requestAnimationFrame(f)};an=requestAnimationFrame(f)}
+const ringTo=i=>spin(-i*STEP+360*Math.round((ang+i*STEP)/360));
 (()=>{const sc=$("scene");let sx=null,sy=0,a0=0,lx=0,lt=0,v=0,drag=false,tap=null;
- sc.addEventListener("pointerdown",e=>{sx=e.clientX;sy=e.clientY;a0=ang;lx=sx;lt=performance.now();v=0;drag=false;tap=e.target.closest(".rc");cancelAnimationFrame(anim)});
+ sc.addEventListener("pointerdown",e=>{sx=e.clientX;sy=e.clientY;a0=ang;lx=sx;lt=performance.now();v=0;drag=false;tap=e.target.closest(".rc");cancelAnimationFrame(an)});
  sc.addEventListener("pointermove",e=>{if(sx==null)return;const dx=e.clientX-sx;if(!drag&&Math.abs(dx)>6&&Math.abs(dx)>Math.abs(e.clientY-sy)){drag=true;try{sc.setPointerCapture(e.pointerId)}catch(_){}}
-  if(!drag)return;ang=a0+dx*.35;const now=performance.now();v=(e.clientX-lx)*.35/Math.max(1,now-lt)*1000;lx=e.clientX;lt=now;layRing()});
- const up=()=>{if(sx==null)return;sx=null;if(!drag){if(tap){const i=+tap.dataset.i;if(i===sel)play(i);else ringTo(i)}return}
-  drag=false;spinTo(Math.round((ang+v*.25)/STEP)*STEP)};
+  if(!drag)return;ang=a0+dx*.35;const n=performance.now();v=(e.clientX-lx)*.35/Math.max(1,n-lt)*1000;lx=e.clientX;lt=n;lay()});
+ const up=()=>{if(sx==null)return;sx=null;if(!drag){if(tap){const i=+tap.dataset.i;i===sel?play(i):ringTo(i)}return}drag=false;spin(Math.round((ang+v*.25)/STEP)*STEP)};
  sc.addEventListener("pointerup",up);sc.addEventListener("pointercancel",up)})();
 $("rcr").onclick=()=>sheet(sel);
-/* ---------- tổng quan ---------- */
-$("mins").textContent="~50";
+/* ---------- tổng quan, credits ---------- */
 [...new Set(T.map(x=>x[1]).filter(Boolean))].forEach(n=>{const b=document.createElement("button");b.innerHTML=`<i style="background-image:url(a-${n.toLowerCase()}.webp)"></i>${esc(n)}`;
- b.onclick=()=>{const i=T.findIndex(x=>x[1]===n);$("tl").scrollIntoView({behavior:"smooth"});ringTo(i);setTimeout(()=>play(i),700)};$("feat").appendChild(b)});
-/* ---------- credit ghép mảnh ---------- */
+ b.onclick=()=>{const i=T.findIndex(x=>x[1]===n);$("tl").scrollIntoView({behavior:"smooth"});ringTo(i);setTimeout(()=>play(i),650)};$("feat").appendChild(b)});
 const mos=$("mos");
 MOS.forEach((c,k)=>{const d=document.createElement("button");d.className="mc";d.style.backgroundPosition=`${(k%3)*50}% ${((k/3)|0)*25}%`;
- d.style.setProperty("--x",(Math.random()-.5)*260+"px");d.style.setProperty("--y",(Math.random()-.5)*320+"px");d.style.setProperty("--r",(Math.random()-.5)*40+"deg");d.style.transitionDelay=(Math.random()*.5)+"s";
+ d.style.setProperty("--x",(Math.random()-.5)*240+"px");d.style.setProperty("--y",(Math.random()-.5)*300+"px");d.style.setProperty("--r",(Math.random()-.5)*36+"deg");d.style.transitionDelay=(Math.random()*.45).toFixed(2)+"s";
  d.innerHTML=`<div><b>${esc(c.t)}</b><small>${esc(c.r.map(r=>r[1].join(", ")).join(" · "))}</small></div>`;
- d.onclick=()=>{$("sht").textContent=c.t;$("sha").textContent="credit chung của album";$("shd").innerHTML=c.r.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1].join(", "))}</dd>`).join("");$("sheet").classList.add("on")};mos.appendChild(d)});
-new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)mos.classList.add("in")}),{threshold:.3}).observe(mos);
+ d.onclick=()=>{$("sht").textContent=c.t;$("sha").textContent="Album credits";$("shd").innerHTML=c.r.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1].join(", "))}</dd>`).join("");$("sheet").classList.add("on")};mos.appendChild(d)});
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)mos.classList.add("in")}),{threshold:.25}).observe(mos);
 function sheet(i){$("sht").textContent=T[i][0];$("sha").textContent=by(i);$("shd").innerHTML=(CR[i+1]||[]).filter(r=>r[0]!=="Artist").map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("");$("sheet").classList.add("on")}
 $("shx").onclick=()=>$("sheet").classList.remove("on");
-/* ---------- YouTube: một khung có tiếng (đặt vào chỗ đang xem) + một khung nền tắt tiếng ---------- */
-let YP=null,YB=null,ytReady=false,unlocked=false;
-function inView(el){const r=el.getBoundingClientRect();return r.top<innerHeight*.5&&r.bottom>innerHeight*.5}
-function place(){const M=$("mpv");let tg,cover=false;
- if(M.classList.contains("gate")){Object.assign(M.style,{left:0,top:0,width:innerWidth+"px",height:innerHeight+"px"});return fit(innerWidth,innerHeight,true)}
- if(inView($("hl"))){tg=rail.children[hlIdx].getBoundingClientRect();cover=true}else if(inView($("tl"))){tg=$("clip").getBoundingClientRect()}else tg=$("mthumb").getBoundingClientRect();
- M.classList.toggle("cover",cover&&!hlPeek);Object.assign(M.style,{left:tg.left+"px",top:tg.top+"px",width:tg.width+"px",height:tg.height+"px"});fit(tg.width,tg.height,cover)}
-function fit(w,h,cover){const f=$("mpv").querySelector("iframe");if(!f)return;let fw=w,fh=w*9/16;if(cover&&fh<h){fh=h;fw=h*16/9}if(!cover&&fh>h){fh=h;fw=h*16/9}f.style.width=fw+"px";f.style.height=fh+"px"}
-window.onYouTubeIframeAPIReady=()=>{
- const pv={playsinline:1,controls:0,rel:0,modestbranding:1,iv_load_policy:3,fs:0,disablekb:1};
- YP=new YT.Player("ytm",{videoId:YTID[8],playerVars:{...pv,autoplay:IOS?0:1,mute:IOS?0:1},events:{onReady:()=>{ytReady=true;place()},
-  onStateChange:e=>{if(e.data===1){playing=true;if($("mpv").classList.contains("gate")){$("mpv").classList.remove("gate");$("gate").classList.remove("on");unlocked=true;place()}}
-   if(e.data===2)playing=false;if(e.data===0)next()}}});
- YB=new YT.Player("tlbgv",{videoId:YTID[8],playerVars:{...pv,autoplay:1,mute:1,loop:1,playlist:YTID[8]},events:{onReady:e=>{e.target.mute();e.target.playVideo()}}});};
-(()=>{const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";s.onerror=()=>{};document.head.appendChild(s)})();
-/* chạm đầu tiên (máy không phải iPhone): bật tiếng */
-addEventListener("pointerdown",()=>{if(!unlocked&&ytReady&&!IOS){unlocked=true;try{YP.unMute();YP.playVideo()}catch(_){}$("gate").classList.remove("on")}},{capture:true});
-function play(i){cur=i;t=0;$("mt").textContent=T[i][0];$("ma").textContent=by(i);
- if(ytReady&&YTID[i]){try{YP.loadVideoById(YTID[i]);if(!unlocked&&!IOS)YP.mute()}catch(_){}try{YB.loadVideoById({videoId:YTID[i]});YB.mute()}catch(_){}}else playing=true}
-function next(){play((cur+1)%15)}
-$("pp").onclick=()=>{if(ytReady&&YTID[cur]){playing?YP.pauseVideo():YP.playVideo()}else playing=!playing};
+/* ---------- đặt khung video có tiếng vào đúng chỗ (chỉ khi cuộn/đổi cỡ, không mỗi khung hình) ---------- */
+function vis(el){const r=el.getBoundingClientRect();return r.top<innerHeight*.55&&r.bottom>innerHeight*.45}
+let lastKey="";
+function placeNow(){const M=$("mpv");let el;
+ if(vis($("hl")))el=rail.children[hk].querySelector(".fr");else if(vis($("tl")))el=$("clip");else el=$("mthumb");
+ const r=el.getBoundingClientRect(),key=[r.left,r.top,r.width,r.height].map(Math.round).join();if(key===lastKey)return;lastKey=key;
+ M.style.width=r.width+"px";M.style.height=r.height+"px";M.style.transform=`translate(${r.left}px,${r.top}px)`;M.classList.toggle("small",el.id==="mthumb");
+ $("mini").classList.toggle("on",!vis($("hl"))&&!vis($("tl")))}
+let rq=0;function need(){if(!rq)rq=requestAnimationFrame(()=>{rq=0;placeNow()})}
+addEventListener("scroll",need,{passive:true});addEventListener("resize",()=>{lastKey="";need();fitBg()});
+/* ---------- YouTube: khung có tiếng + khung nền tắt tiếng ---------- */
+function fitBg(){const f=$("bgv").querySelector("iframe");if(!f)return;const w=innerWidth,h=innerHeight;let fw=w,fh=w*9/16;if(fh<h){fh=h;fw=h*16/9}f.style.width=fw*1.06+"px";f.style.height=fh*1.06+"px"}
+function setBg(i){$("bgimg").style.backgroundImage=th(i)}
+window.onYouTubeIframeAPIReady=()=>{const pv={playsinline:1,controls:0,rel:0,modestbranding:1,iv_load_policy:3,fs:0,disablekb:1};
+ YP=new YT.Player("ytm",{videoId:YTID[cur],playerVars:{...pv,autoplay:0,mute:IOS?0:1},events:{onReady:()=>{ytReady=true;if(started&&!IOS){try{YP.mute();YP.playVideo()}catch(_){}}},
+  onStateChange:e=>{if(e.data===1){playing=true;if(IOS&&!unlocked)unlock()}if(e.data===2)playing=false;if(e.data===0)next()}}});
+ YB=new YT.Player("ytb",{videoId:YTID[cur],playerVars:{...pv,autoplay:1,mute:1,loop:1,playlist:YTID[cur]},events:{onReady:e=>{e.target.mute();e.target.playVideo();fitBg()}}})};
+function loadYT(){if(window.YT||loadYT.d)return;loadYT.d=1;const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";document.head.appendChild(s)}
+function unlock(){if(unlocked)return;unlocked=true;document.body.classList.add("unl");if(!IOS&&ytReady){try{YP.unMute();YP.playVideo()}catch(_){}}if(!ytReady)playing=true}
+addEventListener("pointerdown",e=>{if(started&&!IOS&&!e.target.closest("#dev"))unlock()},{capture:true});
+function play(i){cur=i;t=0;acc=0;$("mt").textContent=T[i][0];$("ma").textContent=by(i);$("mthumb").style.backgroundImage=th(i);setBg(i);
+ if(ytReady&&YTID[i]){try{YP.loadVideoById(YTID[i]);if(!unlocked)YP.mute()}catch(_){}try{YB.loadVideoById(YTID[i]);YB.mute()}catch(_){}}}
+const next=()=>play((cur+1)%15);
+$("pp").onclick=()=>{const go=!playing;if(ytReady&&YTID[cur]){go?YP.playVideo():YP.pauseVideo()}else playing=go;$("pp").textContent=go?"❚❚":"▶"};
 $("nx").onclick=next;
 $("d1").onclick=()=>{for(let k=0;k<15;k++)if(!done.has(k)){done.add(k);break}check()};
-$("d2").onclick=()=>{speed=speed===1?20:1;$("d2").textContent="Tua nhanh: "+(speed===1?"tắt":"×20")};
+$("d2").onclick=()=>{speed=speed===1?20:1;$("d2").textContent="Tua ×20: "+(speed===1?"tắt":"bật")};
 $("d3").onclick=()=>location.reload();
-const fmt=s=>Math.floor(s/60)+":"+pad(Math.floor(s%60));
-function check(){paintGrids();const n=done.size,show=k=>{$("msn").textContent=k+" / 15";$("ms").classList.add("on");setTimeout(()=>$("ms").classList.remove("on"),3200)};
- if(n>=5&&!shown5){shown5=true;show(5)}else if(n>=10&&!shown10){shown10=true;show(10)}
- if(n>=15&&!finDone){finDone=true;setTimeout(()=>$("fin").classList.add("on"),600)}}
-$("play20").onclick=()=>{$("play20").textContent="đang phát lời nhắn…";setTimeout(()=>{$("fin").classList.add("loop");setTimeout(()=>{done.clear();shown5=shown10=finDone=false;paintGrids();
- $("fin").classList.remove("on","loop");$("play20").textContent="Nghe lời nhắn";$("tl").scrollIntoView({behavior:"smooth"});ringTo(0);play(0)},1300)},2500)};
+function check(){paint();const n=done.size,show=k=>{$("msn").textContent=k+" / 15";$("ms").classList.add("on");setTimeout(()=>$("ms").classList.remove("on"),3000)};
+ if(n>=5&&!m5){m5=true;show(5)}else if(n>=10&&!m10){m10=true;show(10)}if(n>=15&&!m15){m15=true;setTimeout(()=>$("fin").classList.add("on"),500)}}
+$("play20").onclick=()=>{$("play20").textContent="đang phát lời nhắn…";setTimeout(()=>{$("fin").classList.add("loop");setTimeout(()=>{done.clear();m5=m10=m15=false;paint();
+ $("fin").classList.remove("on","loop");$("play20").textContent="Nghe lời nhắn";$("tl").scrollIntoView({behavior:"smooth"});ringTo(0);play(0)},1200)},2500)};
+/* tiến độ: cập nhật 4 lần mỗi giây, không mỗi khung hình */
 let last=performance.now();
-function tick(now){const dt=Math.min(.25,(now-last)/1000);last=now;
- if(ytReady&&YTID[cur]&&YP.getCurrentTime){try{t=YP.getCurrentTime()||0;dur=YP.getDuration()||dur}catch(_){} if(speed>1&&playing)t+=0}
- else if(playing){t+=dt*speed;if(t>=dur)next()}
- if(speed>1&&playing&&(t>=NEED||true)&&!done.has(cur)){tick.acc=(tick.acc||0)+dt*speed;if(tick.acc>=NEED){tick.acc=0;done.add(cur);check()}}
- else if(t>=NEED&&!done.has(cur)){done.add(cur);check()}
- const p=Math.min(1,t/dur);$("mp").style.width=p*100+"%";
- [...rail.children].forEach(s=>{const on=+s.dataset.i===cur;s.querySelector(".prog i").style.width=(on?p*100:0)+"%";s.querySelector(".tm").textContent=on?fmt(t)+" / "+fmt(dur):"0:00"});
- place();requestAnimationFrame(tick)}
-new IntersectionObserver(es=>es.forEach(e=>$("mini").classList.toggle("on",!e.isIntersecting||e.intersectionRatio<.5)),{threshold:[.5]}).observe($("hl"));
-/* ---------- intro bản chốt (khung riêng), xong thì lật 15 mảnh vào Quay Về ---------- */
-function afterIntro(){const F=$("introF");if(F){F.style.opacity=0;setTimeout(()=>F.remove(),650)}
- const I=$("intro");I.innerHTML="";for(let k=0;k<15;k++){const e=document.createElement("i");e.style.backgroundPosition=`${(k%3)*50}% ${((k/3)|0)*25}%`;e.style.transitionDelay=((k%3)+((k/3)|0))*.07+"s";I.appendChild(e)}
- started=true;play(8);setTimeout(()=>I.classList.add("go"),300);
- if(!unlocked){$("gate").classList.add("on");if(IOS&&ytReady)$("mpv").classList.add("gate")}
- setTimeout(()=>{$("hl").classList.add("peek");hlPeek=true},9000)}
-addEventListener("message",e=>{if(e.data==="introDone")afterIntro()});
-$("gate").onclick=()=>{if(!ytReady){unlocked=true;playing=true;$("gate").classList.remove("on");$("mpv").classList.remove("gate");return}if(!IOS){unlocked=true;try{YP.unMute();YP.playVideo()}catch(_){}$("gate").classList.remove("on")}};
-(()=>{const F=document.createElement("iframe");F.id="introF";F.src="intro.html";F.title="Intro";F.allow="autoplay";document.body.appendChild(F)})();
-requestAnimationFrame(tick);layRing();paintGrids();
-</script>
-</html>
+setInterval(()=>{const n=performance.now(),dt=(n-last)/1000;last=n;
+ if(ytReady&&YTID[cur]&&YP&&YP.getCurrentTime){try{t=YP.getCurrentTime()||0;dur=YP.getDuration()||0}catch(_){}}else if(playing&&started){t+=dt;dur=dur||210;if(t>=dur)next()}
+ if(playing)acc+=dt*speed;if(acc>=NEED&&!done.has(cur)){done.add(cur);check()}
+ const p=dur?Math.min(1,t/dur):0;$("mp").style.transform=`scaleX(${p})`;
+ [...rail.children].forEach(s=>{const on=+s.dataset.i===cur;s.querySelector(".prog i").style.transform=`scaleX(${on?p:0})`;s.querySelector(".tm").textContent=on&&dur?fmt(t)+" / "+fmt(dur):"0:00"})},250);
+/* ---------- từ intro sang: đúng lúc intro lật mảnh, trang này hiện cùng ảnh bìa (đúng vị trí) rồi lật một lần lộ ra highlight ---------- */
+const PV={v:["poster-v.webp",1290/2796,[.14,.70]],h:["poster-h.webp",16/9,[.035,.965]],w:["poster-w.webp",2400/1100,[.035,.965]],x:["poster-x.webp",2400/880,[.035,.965]]};
+const pick=()=>{const a=innerWidth/innerHeight;return a>=2.45?PV.x:a>=1.95?PV.w:a>1?PV.h:PV.v};
+(()=>{const m=new Image();m.src=pick()[0]})();
+function flip(){const F=$("flip"),W=innerWidth,H=innerHeight,[src,ir,b]=pick();let Pw,Ph;if(W/H>ir){Pw=W;Ph=W/ir}else{Ph=H;Pw=H*ir}
+ {const nd=H/(b[1]-b[0]+.02);if(Ph>nd&&nd*ir>=W){Ph=nd;Pw=nd*ir}}const lo=H-Ph;let py=Math.min(0,Math.max(lo,H/2-(b[0]+b[1])/2*Ph));if((b[1]-b[0])*Ph>H)py=Math.min(0,Math.max(lo,H-b[1]*Ph-6));const px=(W-Pw)/2,w=W/3,h=H/5;
+ F.innerHTML="";for(let k=0;k<15;k++){const c=k%3,r=(k/3)|0,e=document.createElement("i");
+  Object.assign(e.style,{left:c*w+"px",top:r*h+"px",width:w+.6+"px",height:h+.6+"px",backgroundImage:`url(${src})`,backgroundSize:`${Pw}px ${Ph}px`,backgroundPosition:`${px-c*w}px ${py-r*h}px`});F.appendChild(e)}
+ F.style.display="block";
+ requestAnimationFrame(()=>[...F.children].forEach((e,k)=>{const c=k%3,r=(k/3)|0;e.animate([{transform:"none",opacity:1},{transform:"rotateY(-90deg) scale(.9)",opacity:0}],{duration:600,delay:(c+r)*70,easing:"cubic-bezier(.55,0,.75,.2)",fill:"forwards"})}));
+ setTimeout(()=>{F.style.display="none";F.innerHTML=""},1500)}
+function enter(){if(started)return;started=true;const I=$("introF");if(I){I.style.visibility="hidden";setTimeout(()=>I.remove(),3000)}
+ play(8);flip();need();if(ytReady&&!IOS){try{YP.mute();YP.playVideo()}catch(_){}}}
+addEventListener("message",e=>{if(e.data==="reveal")enter();if(e.data==="introDone")enter()});
+/* intro chạy trong khung riêng; YouTube chỉ tải khi intro gần xong để intro không bị giật */
+(()=>{const F=document.createElement("iframe");F.id="introF";F.src="intro.html";F.title="Intro";F.allow="autoplay";document.body.appendChild(F);setTimeout(loadYT,9000)})();
+if(!IOS)$("mlbt").textContent="Chạm để bật tiếng";lay();paint();placeNow();
+</script></body></html>

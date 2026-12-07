@@ -391,7 +391,7 @@ addEventListener("resize",()=>{clearTimeout(relay);relay=setTimeout(()=>{if(drop
 /* 15 mảnh: bắt đầu bay vào cùng lúc câu hỏi tụ, mỗi nửa phách đáp một mảnh, mảnh cuối đáp nửa phách trước khi ảnh bìa liền (giây 9,6) */
 const P0=BAR(1.75),LANDS=[];
 for(let k=0;k<15;k++)LANDS.push(WHOLE-BT/2*(15-k));
-at(P0,()=>PIECES.run(()=>introDrop(),{lands:LANDS.map(x=>x-P0),whole:WHOLE-P0,hold:5.5,fly:.9,expandAt:.6,fast:true,onReveal:()=>{const v=$("vid");v.style.clipPath="none";v.style.zIndex=22;v.style.opacity=1}}));
+at(P0,()=>PIECES.run(()=>introDrop(),{lands:LANDS.map(x=>x-P0),whole:WHOLE-P0,hold:5.5,fly:.9,expandAt:.6,fast:true,onReveal:()=>{try{parent.postMessage("reveal","*")}catch(_){};const v=$("vid");v.style.clipPath="none";v.style.zIndex=22;v.style.opacity=1}}));
 function clock(){if(dropped)return;const t=DUST.now();while(Q.length&&Q[0][0]<=t)Q.shift()[1]();requestAnimationFrame(clock)}
 /* âm thanh chữ: 2 tiếng thật (CC0, Freesound qua Openverse), làm mềm và để nhỏ hơn nhạc nền.
    Chỉ phát sau cú chạm đầu tiên (trình duyệt chặn tiếng trước đó); tiếng nào đã qua lúc chạm thì bỏ. */

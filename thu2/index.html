@@ -479,8 +479,10 @@ h1,h2,.loop h2{font-family:var(--fc);font-weight:800}
 .ly.in{animation:lyin .55s ease}@keyframes lyin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 img.tl{display:block;height:auto;margin:0 auto;filter:brightness(1.25) drop-shadow(0 4px 24px rgba(0,0,0,.55))}
 #title img.tl{width:min(84vw,560px)}#title{line-height:0;margin-bottom:10px}
-.alk b img.tl{width:auto;height:clamp(76px,15svh,150px);max-width:94vw;object-fit:contain}
+.alk b img.tl{width:min(96vw,640px);height:auto;max-height:23svh;object-fit:contain}
 #alkA{display:none!important}
+.hs .alk{z-index:26}
+.hs .sc{justify-content:flex-start;justify-content:safe center}
 #mloop{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;display:none;overflow:visible}
 #mloop path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 #mloop .lb{stroke:rgba(238,242,244,.14);stroke-width:1.5}
@@ -509,16 +511,16 @@ img.tl{display:block;height:auto;margin:0 auto;filter:brightness(1.25) drop-shad
 .hln{position:absolute;z-index:8;left:0;right:0;margin:0;text-align:center;bottom:calc(100px + env(safe-area-inset-bottom,0px));font:500 13px/1 var(--fb);letter-spacing:.02em;color:var(--mute);pointer-events:none}
 .hs .sw{bottom:calc(146px + env(safe-area-inset-bottom,0px))}
 .hs .sc .lcd{display:none}.hs .sc .ly:not(.sync){display:none}.hs .sc{gap:14px}.hs .sc .ht{margin-top:4px}
-.alk{top:calc(58px + env(safe-area-inset-top,0px))}
-.hs .sc{padding-top:calc(var(--alkB,190px) + 16px)!important}
-.hs .sc .c3,.hs .sc:has(.ly) .c3{width:min(92vw,820px,calc((100svh - var(--alkB,190px) - 330px)*16/9))!important}.alk b{line-height:0!important}
+.alk{top:calc(50px + env(safe-area-inset-top,0px));left:2vw;right:2vw}
+.hs .sc{padding-top:calc(var(--alkB,190px) - var(--alkO,0px) + 8px)!important}
+.hs .sc .c3,.hs .sc:has(.ly) .c3{width:min(92vw,820px,calc((100svh - var(--alkB,190px) + var(--alkO,0px) - 330px)*16/9))!important}.alk b{line-height:0!important}
 @media (orientation:landscape) and (max-height:560px),(min-width:900px) and (min-aspect-ratio:13/10){
 #igate{top:46%;bottom:auto;transform:translateY(-50%);flex-direction:row-reverse;justify-content:center;gap:12px}#igate .disc{width:52px;height:52px}
 .hs{min-height:0}
 .hs .sc{flex-direction:row;gap:4vw;text-align:left;padding:calc(var(--alkB,58px) + 14px) max(5vw,16px,env(safe-area-inset-right,0px)) 64px max(5vw,16px,env(safe-area-inset-left,0px))}
 .hs .sc .c3,.hs .sc:has(.ly) .c3{width:min(52vw,1000px,calc((100svh - var(--alkB,58px) - 90px)*16/9))!important;flex:0 0 auto}
 .hs .sc .t{flex:0 1 36vw;min-width:0}.hs .sc .ly{display:block;max-width:none}.hs .sc .acts{justify-content:flex-start}
-.alk{top:calc(14px + env(safe-area-inset-top,0px));left:max(5vw,16px,env(safe-area-inset-left,0px));right:auto;text-align:left}.alk b img.tl{width:auto;height:clamp(46px,11svh,110px);margin:0}.alk{z-index:45}.alk b img.tl{filter:brightness(1.7) drop-shadow(0 2px 12px rgba(0,0,0,.6))}.alk span{display:none!important}#title img.tl{width:auto;height:min(34vh,150px)}.hs .sc{padding-top:calc(var(--alkB,58px) + 14px)!important}
+.alk{top:calc(14px + env(safe-area-inset-top,0px));left:max(5vw,16px,env(safe-area-inset-left,0px));right:auto;text-align:left}.alk b img.tl{width:auto;height:clamp(60px,16svh,140px);max-height:none;margin:0}.alk{z-index:45}.alk b img.tl{filter:brightness(1.7) drop-shadow(0 2px 12px rgba(0,0,0,.6))}.alk span{display:none!important}#title img.tl{width:auto;height:min(34vh,150px)}.hs .sc{padding-top:calc(var(--alkB,58px) + 14px)!important}
 .hs .sw,.hs .cue{left:61vw;right:max(5vw,16px);text-align:left}.hs .sw{bottom:calc(46px + env(safe-area-inset-bottom,0px))}.hs .cue{bottom:calc(14px + env(safe-area-inset-bottom,0px))}.hs .dots{left:61vw;transform:none;bottom:calc(36px + env(safe-area-inset-bottom,0px))}.hln{left:61vw;right:auto;justify-content:flex-start;bottom:calc(52px + env(safe-area-inset-bottom,0px))}.hs .sw{bottom:calc(100px + env(safe-area-inset-bottom,0px))}}
 </style>
 </head>
@@ -665,7 +667,7 @@ track("album_open");
 let listenS=0,listenSent=0;
 addEventListener("visibilitychange",()=>{if(document.hidden&&listenS-listenSent>=1){track("listen_time",{seconds:Math.round(listenS-listenSent)});listenSent=listenS}});
 document.title=ALBUM.title+" – "+ALBUM.artist;
-{const fit=()=>{const a=$("alk");document.documentElement.style.setProperty("--alkB",(a.offsetTop+a.offsetHeight)+"px");try{render()}catch(_){}};addEventListener("resize",fit);setTimeout(fit,0);const L='<img onload="this.closest(\'.alk\')&&dispatchEvent(new Event(\'resize\'))" class="tl" src="title.webp" alt="'+ALBUM.title.replace(/[<>&"]/g,"")+'" decoding="async">';$("title").innerHTML=L;$("alkT").innerHTML=L}$("alkA").textContent="Album của "+ALBUM.artist;$("artist").textContent=ALBUM.artist;$("ameta").textContent=n+" bài"+(relD?". Phát hành "+relD:"");
+{const fit=()=>{const a=$("alk");const im=a.querySelector("img");document.documentElement.style.setProperty("--alkB",(a.offsetTop+a.offsetHeight)+"px");document.documentElement.style.setProperty("--alkO",Math.round((im?im.offsetHeight:0)*.24)+"px");try{render()}catch(_){}};addEventListener("resize",fit);setTimeout(fit,0);const L='<img onload="this.closest(\'.alk\')&&dispatchEvent(new Event(\'resize\'))" class="tl" src="title.webp" alt="'+ALBUM.title.replace(/[<>&"]/g,"")+'" decoding="async">';$("title").innerHTML=L;$("alkT").innerHTML=L}$("alkA").textContent="Album của "+ALBUM.artist;$("artist").textContent=ALBUM.artist;$("ameta").textContent=n+" bài"+(relD?". Phát hành "+relD:"");
 {const T=ALBUM.title.toUpperCase().split(" "),h=Math.ceil(T.length/2);$("wmT").innerHTML="<span>"+esc(T.slice(0,h).join(" "))+"</span> <span>"+esc(T.slice(h).join(" "))+"</span>";$("wmA").textContent=ALBUM.artist;$("wm").setAttribute("aria-label","Album "+ALBUM.title+" của "+ALBUM.artist)}$("progT").textContent=n;
 $("desc").textContent=ALBUM.desc;$("an").textContent=ALBUM.artist;$("bio").textContent=ALBUM.bio;$("thanks").textContent=ALBUM.thanks;
 (()=>{const A=ALBUM.credits||[],dl=$("credA"),ol=$("credT");if(!A.length&&!TRACKS.some(t=>t.credit)){$("cred").hidden=true;return}

@@ -474,22 +474,23 @@ h1,h2,.loop h2{font-family:var(--fc);font-weight:800}
 #igate .disc{width:64px;height:64px;padding:2px;background:rgba(238,242,244,.5)}
 #igate .disc i{background:radial-gradient(circle at 50% 35%,#1E373A,#071E21 72%);color:var(--ink)}
 #iflash{display:none}
-#mp.bloom #mph{animation:bloom 2s cubic-bezier(.2,.7,.2,1)}
-@keyframes bloom{from{filter:brightness(1.9) saturate(.6) blur(8px);transform:scale(1.12)}to{filter:none;transform:none}}
+#mp.bloom #mph{animation:bloom 3s cubic-bezier(.25,.6,.3,1)}
+@keyframes bloom{from{filter:brightness(1.8) saturate(.5) blur(14px);transform:scale(1.12)}45%{filter:brightness(1.15) saturate(.85) blur(3px)}to{filter:none;transform:none}}
 .ly.in{animation:lyin .55s ease}@keyframes lyin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 img.tl{display:block;height:auto;margin:0 auto;filter:brightness(1.25) drop-shadow(0 4px 24px rgba(0,0,0,.55))}
 #title img.tl{width:min(84vw,560px)}#title{line-height:0;margin-bottom:10px}
-.alk b img.tl{width:auto;height:clamp(52px,11svh,104px);max-width:84vw;object-fit:contain}
+.alk b img.tl{width:auto;height:clamp(62px,12.5svh,120px);max-width:90vw;object-fit:contain}
+.hs .sc .lcd{display:none}.hs .sc .ly:not(.sync){display:none}.hs .sc{gap:14px}.hs .sc .ht{margin-top:4px}
 .alk{top:calc(58px + env(safe-area-inset-top,0px))}
 .hs .sc{padding-top:calc(var(--alkB,190px) + 16px)!important}
-.hs .sc .c3,.hs .sc:has(.ly) .c3{width:min(88vw,820px,calc((100svh - var(--alkB,190px) - 390px)*16/9))!important}.alk b{line-height:0!important}
+.hs .sc .c3,.hs .sc:has(.ly) .c3{width:min(92vw,820px,calc((100svh - var(--alkB,190px) - 290px)*16/9))!important}.alk b{line-height:0!important}
 @media (orientation:landscape) and (max-height:560px),(min-width:900px) and (min-aspect-ratio:13/10){
 #igate{top:46%;bottom:auto;transform:translateY(-50%);flex-direction:row-reverse;justify-content:center;gap:12px}#igate .disc{width:52px;height:52px}
 .hs{min-height:0}
 .hs .sc{flex-direction:row;gap:4vw;text-align:left;padding:calc(var(--alkB,58px) + 14px) max(5vw,16px,env(safe-area-inset-right,0px)) 64px max(5vw,16px,env(safe-area-inset-left,0px))}
 .hs .sc .c3,.hs .sc:has(.ly) .c3{width:min(52vw,1000px,calc((100svh - var(--alkB,58px) - 90px)*16/9))!important;flex:0 0 auto}
 .hs .sc .t{flex:0 1 36vw;min-width:0}.hs .sc .ly{display:block;max-width:none}.hs .sc .acts{justify-content:flex-start}
-.alk{top:calc(14px + env(safe-area-inset-top,0px));left:max(5vw,16px,env(safe-area-inset-left,0px));right:auto;text-align:left}.alk b img.tl{width:auto;height:clamp(44px,9svh,84px);margin:0}.alk{z-index:45}.alk b img.tl{filter:brightness(1.7) drop-shadow(0 2px 12px rgba(0,0,0,.6))}.alk span{display:none!important}#title img.tl{width:auto;height:min(34vh,150px)}.hs .sc{padding-top:calc(var(--alkB,58px) + 14px)!important}
+.alk{top:calc(14px + env(safe-area-inset-top,0px));left:max(5vw,16px,env(safe-area-inset-left,0px));right:auto;text-align:left}.alk b img.tl{width:auto;height:clamp(46px,11svh,110px);margin:0}.alk{z-index:45}.alk b img.tl{filter:brightness(1.7) drop-shadow(0 2px 12px rgba(0,0,0,.6))}.alk span{display:none!important}#title img.tl{width:auto;height:min(34vh,150px)}.hs .sc{padding-top:calc(var(--alkB,58px) + 14px)!important}
 .hs .sw,.hs .cue{left:61vw;right:max(5vw,16px);text-align:left}.hs .sw{bottom:calc(46px + env(safe-area-inset-bottom,0px))}.hs .cue{bottom:calc(14px + env(safe-area-inset-bottom,0px))}.hs .dots{left:61vw;transform:none;bottom:calc(36px + env(safe-area-inset-bottom,0px))}}
 </style>
 </head>
@@ -829,7 +830,7 @@ function srtParse(t){const o=[];String(t||"").replace(/\r/g,"").split(/\n\s*\n/)
 TRACKS.forEach(t=>{t.lrc=t.srt?srtParse(t.srt):null});
 function lyTick(t){const T=TRACKS[M.cur];if(!T||!T.lrc||owner!=="hl")return;const sc=scs[hc],el=sc&&sc.querySelector(".ly");if(!el)return;
  let k=-1;for(let j=0;j<T.lrc.length;j++){if(T.lrc[j][0]<=t&&t<T.lrc[j][1]+1.2)k=j}
- if(k===M.lyK)return;M.lyK=k;el.classList.remove("in");void el.offsetWidth;el.textContent=k>=0?T.lrc[k][2]:"";el.classList.add("in")}
+ if(k===M.lyK)return;M.lyK=k;el.classList.add("sync");el.classList.remove("in");void el.offsetWidth;el.textContent=k>=0?T.lrc[k][2]:"";el.classList.add("in")}
 function settle(){played.add(hc);lyLight(scs[hc]);scs[hc].classList.add("seen");scs.forEach((e,k)=>e.classList.toggle("on",k===hc));dots.forEach((e,k)=>e.classList.toggle("on",k===hc));pos=hc;render();hlPlay()}
 function reveal(){if(rev)return;rev=true;imgsGo();kick(120);if(wbP)wbShow();$("rest").classList.add("on");HST.classList.add("ro","rv2");render();pos=LQ.matches?.035:.16;render();setTimeout(()=>{pos=hc;render()},550)}
 HST.classList.add("go");scs[0].classList.add("on","seen");dots[0].classList.add("on");render();
@@ -1025,9 +1026,9 @@ const INTRO_MOD=!INTRO?null:(()=>{
 function introSnd(){if(INTRO_MOD&&!M.dropped)setMut(!(want!==false&&INTRO_MOD.audioOn))}
 function introReady(){const go=()=>{M.introWait=true;if(YT)setInv(true);fontsRest();imgsGo();INTRO_MOD.gateOpen()};if(YT&&!M.got){ytGo();const w=setInterval(()=>{if(M.got){clearInterval(w);go()}},150)}else go()}
 function ytGo(){if(M.ytGo)return;M.ytGo=true;mpLoad(PK[0],$("introFrame"),()=>hlNext())}
-function volIn(){if(!YT||!M.f)return;clearInterval(M.vr);let k=0;const n=28;M.vr=setInterval(()=>{k++;ytPost(M.f,"setVolume",[Math.round(100*Math.pow(k/n,1.8))]);if(k>=n)clearInterval(M.vr)},100)}
+function volIn(){if(!YT||!M.f)return;clearInterval(M.vr);let k=0;const n=30;M.vr=setInterval(()=>{k++;ytPost(M.f,"setVolume",[Math.round(100*Math.pow(k/n,1.8))]);if(k>=n)clearInterval(M.vr)},100)}
 function introDrop(){if(!M.introWait)return;M.introWait=false;M.introCued=false;M.dropped=true;setMut(want===false);INTRO_MOD.burst();track("intro_tap");
-  MPE.classList.remove("introwait");MPE.style.clipPath="";MPE.classList.add("bloom");setTimeout(()=>MPE.classList.remove("bloom"),2200);volIn();
+  MPE.classList.remove("introwait");MPE.style.clipPath="";MPE.classList.add("bloom");setTimeout(()=>MPE.classList.remove("bloom"),3100);volIn();
   if(!YT){M.introCue=false;const v=M.v;v.muted=want===false;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})}
   introOpen(performance.now())}
 function introOpen(t0){const el=performance.now()-t0,ready=YT?M.state===1:(M.v.readyState>=2&&!M.v.paused);

@@ -332,6 +332,12 @@ const PIECES=(()=>{const X=$("pcX"),GR=$("pcGrid"),SG=$("pcStage"),NN=TRACKS.len
  function reveal(){revealing=true;plate(false);FT.forEach(({e,c,r})=>{
   const an=e.animate([{transform:"translate(0px,0px) scale(1,1) rotateY(180deg) rotateZ(0deg)"},{transform:"translate(0px,0px) scale(.9,.9) rotateY(270deg) rotateZ(0deg)"}],{duration:FAST?560:720,delay:(c+r)*(FAST?60:85),easing:"cubic-bezier(.55,0,.75,.2)",fill:"forwards"});
   an.onfinish=()=>{e.style.visibility="hidden"}})}
+ function burst(){revealing=true;plate(false);const g=FG||{w:120,h:120};FT.forEach(({e,c,r})=>{
+  const dx=c-1,dy=r-2,d=Math.hypot(dx,dy*.75),tx=dx*g.w*1.1+(Math.random()-.5)*g.w*.4,ty=dy*g.h*.9+(Math.random()-.5)*g.h*.4,
+   ry=(Math.random()<.5?-1:1)*(12+Math.random()*22),rz=(Math.random()-.5)*30;const ff=e.querySelector(".ff");if(ff)ff.style.visibility="hidden";
+  const tm={duration:950,delay:d*85,easing:"cubic-bezier(.5,0,.85,.35)",fill:"forwards"},bk=e.querySelector(".fb");
+  if(bk)bk.animate([{opacity:1,filter:"brightness(1)"},{opacity:1,filter:"brightness(1.5)",offset:.35},{opacity:0,filter:"brightness(2)"}],tm);
+  const an=e.animate([{transform:"translate(0px,0px) scale(1,1) rotateY(180deg) rotateZ(0deg)"},{transform:"translate("+tx+"px,"+ty+"px) scale(1.7,1.7) rotateY("+(180+ry)+"deg) rotateZ("+rz+"deg)"}],tm);an.onfinish=()=>{e.style.visibility="hidden"}})}
  function end(){if(ended)return;ended=true;Q=[];fin&&fin();setTimeout(()=>X.classList.add("out"),RMq?0:1500);setTimeout(()=>{$("pcFull").innerHTML="";GR.querySelector(".pcs").innerHTML="";FT=[];X.style.display="none"},2600)}
  function tick(){if(ended)return;const t=now();while(Q.length&&Q[0][0]<=t)Q.shift()[1]();if(!full)draw(t);requestAnimationFrame(tick)}
  /* cfg: orbit = giây bay vòng trước mảnh đầu; d0, decay = khoảng cách giữa hai mảnh và độ nhanh dần; hold = giây giữ ảnh bìa trọn vẹn */
@@ -340,7 +346,7 @@ const PIECES=(()=>{const X=$("pcX"),GR=$("pcGrid"),SG=$("pcStage"),NN=TRACKS.len
   oA=0;
   /* cfg.lands: giây (tính từ lúc bắt đầu) mà từng mảnh đáp xuống, đặt đúng phách nhạc; cfg.whole: lúc ảnh bìa liền một tấm */
   if(cfg.lands){const fd=cfg.fly||1.7;cfg.lands.forEach((L,i)=>{at(L-fd,()=>launch(i,fd))});
-   at(cfg.whole,whole);at(cfg.whole+(cfg.expandAt||1.2),expand);if(cfg.gate)at(cfg.whole+(cfg.expandAt||1.2)+1.1,()=>cfg.gate(()=>{reveal();setTimeout(end,1300)}));else{at(cfg.whole+cfg.hold-1.3,()=>{cfg.onReveal&&cfg.onReveal();reveal()});at(cfg.whole+cfg.hold,end)}}
+   at(cfg.whole,whole);at(cfg.whole+(cfg.expandAt||1.2),expand);if(cfg.gate)at(cfg.whole+(cfg.expandAt||1.2)+1.1,()=>cfg.gate(()=>{SFX.hit("s",.9);burst();setTimeout(end,1400)}));else{at(cfg.whole+cfg.hold-1.3,()=>{cfg.onReveal&&cfg.onReveal();reveal()});at(cfg.whole+cfg.hold,end)}}
   else{let tt=cfg.orbit,d=cfg.d0;
   for(let i=0;i<NN;i++){const dd=Math.max(.2,d);at(tt,()=>{launch(i,Math.min(.95,Math.max(.45,dd*1.5)));cap(i,Math.min(.3,dd*.5))});tt+=dd;d*=cfg.decay}
   const W1=tt+.5;at(W1,whole);at(W1+cfg.hold,end)}
@@ -414,7 +420,7 @@ const SFX=(()=>{let ctx=null,out=null;const buf={},list=[],src=[];
  function unlock(){if(ctx)return;try{ctx=new(window.AudioContext||window.webkitAudioContext)();ctx.resume&&ctx.resume();out=room();Promise.all([load("g","gather.mp3"),load("s","scatter.mp3")]).then(sched).catch(()=>{})}catch(_){}}
  function plan(n,t,v){list.push([n,t,v])}
  function stop(){if(!ctx)return;const T=ctx.currentTime;src.forEach(([s,g])=>{try{g.gain.setTargetAtTime(0,T,.25);s.stop(T+1.2)}catch(_){}})}
- return{unlock,plan,stop,pause(){ctx&&ctx.suspend&&ctx.suspend().catch(()=>{})},play(){ctx&&ctx.resume&&ctx.resume().catch(()=>{})}}})();
+ return{hit(n,v){if(!ctx||!buf[n])return;try{const x=ctx.createBufferSource(),g=ctx.createGain();x.buffer=buf[n];g.gain.value=v;x.connect(g).connect(out);x.start()}catch(_){}},unlock,plan,stop,pause(){ctx&&ctx.suspend&&ctx.suspend().catch(()=>{})},play(){ctx&&ctx.resume&&ctx.resume().catch(()=>{})}}})();
 {const GP=2.99,SP=.16;SAYS.forEach(([t,tb,lines,opt,gp],i)=>{let last=0,k=opt.spd||SPD_;lines.forEach(l=>l.words.forEach(w=>{last=Math.max(last,w.at)}));
  const first=lines[0].words[0].at;SFX.plan("g",(i===0?first:last)+2.3*k-GP,.6);if(tb<=WHOLE)SFX.plan("s",tb-SP,.55)})}
 /* nhạc nền: bật ở cú chạm đầu tiên, nhảy đúng tới chỗ intro đang chạy */

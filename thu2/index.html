@@ -1674,7 +1674,7 @@ function fmBar(t,d){const b=$("fbar");if(!b||b.classList.contains("on"))return;c
   if(ppl.children.length)p.appendChild(ppl);add("Behind The Album",p)}
  // 3. credit: chia nhóm, từng bài gập lại
  {const A=ALBUM.credits||[];if(A.length||TRACKS.some(t=>t.credit)){const p=document.createElement("div");p.innerHTML='<h3>Credits</h3>';
-  const G=[["Music",/music producer|vocal producer|songwrit|mix|master|arrang/i],["Voice & Cast",/voice|starring/i],["XUANVE CREATIVE · Full album",/^director|^dop|^producer$|editor|grip|gaffer|set design|^bts|^typo|stylist/i],["Zoo Production House",/^photo$|^lighting/i],["BENKI Team",/m\.u\.a|hair|nail/i],["MV",/^mv\b/i],["Release",/distribution|youtube/i],["Project",/./]];
+  const G=[["Music",/music producer|vocal producer|songwrit|mix|master|arrang/i],["Voice & Cast",/voice|starring/i],["XUANVE CREATIVE · Full album",/^director|^dop|^producer$|editor|grip|gaffer|set design|^bts|^typo|^stylist$/i],["Zoo Production House",/^photo$|^lighting/i],["BENKI Team",/m\.u\.a|hair|nail/i],["MV",/^mv\b/i],["Release",/distribution|youtube/i],["Project",/./]];
   const grp=G.map(g=>[g[0],[]]);A.forEach(c=>{const k=G.findIndex(g=>g[1].test(c[0]));grp[k][1].push(c)});
   grp.forEach(([gn,list])=>{if(!list.length)return;const d=document.createElement("div");d.className="cgrp";const h=document.createElement("h4");h.textContent=gn==="MV"?list[0][0]:gn;d.appendChild(h);const dl=document.createElement("dl");
    list.forEach(([k,v])=>{const w=document.createElement("div"),t=document.createElement("dt"),dd=document.createElement("dd");t.textContent=gn==="MV"?"":k;dd.textContent=v;if(t.textContent)w.appendChild(t);w.appendChild(dd);dl.appendChild(w)});d.appendChild(dl);p.appendChild(d)});

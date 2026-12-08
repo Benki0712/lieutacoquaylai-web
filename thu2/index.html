@@ -653,6 +653,55 @@ html.c3f .hs .sc{padding-top:calc(var(--alkB,190px) - var(--alkO,0px) + 14px)!im
  html .hs .sc{padding-bottom:12px!important}}
 @media(prefers-reduced-motion:reduce){.hla.go .ar1,.hln .nuL{animation:none}}
 </style>
+<style>
+/* ===== v14: bộ nút cho toàn trang (storyboard 14) ===== */
+html body .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;min-height:44px!important;padding:0 20px!important;border:0!important;border-radius:999px!important;background:var(--k-ink)!important;color:var(--k-base)!important;font:700 15px/1 var(--fb)!important;box-shadow:none!important;text-shadow:none!important;text-decoration:none!important;transition:transform .4s var(--k-spring),background .2s!important}
+html body .btn .i{width:18px;height:18px;color:var(--k-base)}
+html body .btn:hover{background:#fff!important}
+html body .btn[aria-disabled=true]{background:rgba(241,244,242,.1)!important;color:rgba(241,244,242,.62)!important}
+html body .ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;min-height:44px!important;padding:0 18px!important;border:0!important;border-radius:999px!important;background:rgba(241,244,242,.1)!important;color:var(--k-ink)!important;font:700 15px/1 var(--fb)!important;box-shadow:none!important;text-decoration:none!important;transition:transform .4s var(--k-spring),background .2s!important}
+html body .ghost:hover{background:rgba(241,244,242,.18)!important}
+html body .ghost .i{width:18px;height:18px}
+html body .btn:active,html body .ghost:active,html body .lnk:active{transform:scale(.95)!important;transition:transform .1s ease-out!important}
+html body .x,html body .ar{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0!important;border-radius:50%;background:rgba(241,244,242,.1)!important;box-shadow:none!important;color:var(--k-ink)!important;transition:transform .4s var(--k-spring),background .2s}
+html body .x:hover,html body .ar:hover{background:rgba(241,244,242,.18)!important}html body .x:active,html body .ar:active{transform:scale(.9);transition:transform .1s}
+html body .lnk{display:inline-flex;align-items:center;gap:7px;height:36px;min-height:36px;padding:0 14px;border-radius:999px;background:rgba(241,244,242,.1);color:var(--k-ink)!important;font:600 13px/1 var(--fb);text-decoration:none!important;position:relative;transition:transform .4s var(--k-spring),background .2s}
+html body .lnk::after{content:"";position:absolute;inset:-4px}html body .lnk:hover{background:rgba(241,244,242,.18)}html body .lnk .i{width:14px;height:14px}
+html body .more{color:rgba(241,244,242,.62)!important;font:400 15px/1 var(--fb)!important}html body .more:hover{color:var(--k-ink)!important}
+/* thanh trên cùng */
+html body .wm{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0 2px!important;height:48px;border-radius:10px}
+html body .wm #wmT{display:block;line-height:0}html body .wm #wmT img{height:42px;width:auto;display:block;filter:drop-shadow(0 2px 10px rgba(0,0,0,.6))}html body .wm #wmA{display:none}
+html body .cons{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;gap:6px;height:40px}
+html body .cons #prog{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 12px 0 6px;border-radius:999px;background:rgba(7,30,32,.78)!important;box-shadow:none!important;border:0!important;color:var(--k-ink)!important}
+html body .top::before{background:linear-gradient(rgba(7,30,32,.94) 38%,rgba(7,30,32,0))!important;height:calc(84px + env(safe-area-inset-top,0px))!important}
+html body .cons #prog .cled,html body .cons #progSvg{display:none!important}
+#prog .pring{width:28px;height:28px;transform:rotate(-90deg);flex:none}#prog .pring .bg{fill:none;stroke:rgba(241,244,242,.24);stroke-width:3}#prog .pring .fg{fill:none;stroke:var(--k-ink);stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset .8s var(--k-spring)}
+html body .cons #snd{height:40px;padding:0 14px 0 10px;border-radius:999px;background:var(--k-ink)!important;color:var(--k-base)!important;box-shadow:none!important;transition:background .3s,color .3s,transform .4s var(--k-spring)}
+html body.sndon .cons #snd{background:rgba(7,30,32,.72)!important;color:var(--k-ink)!important}
+html body .cons #snd:active,html body .cons #prog:active{transform:scale(.95);transition:transform .1s}
+/* lời nhắn: vòng đầy dần theo số bài còn thiếu */
+html body .memo .mic{position:relative;width:48px;height:48px;border:0;background:rgba(241,244,242,.1)!important;box-shadow:none!important;color:var(--k-ink)}
+html body .memo:not(.lock) .mic{background:var(--k-ink)!important;color:var(--k-base)}
+.memo .mic .mring{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);transform:rotate(-90deg);overflow:visible;pointer-events:none}
+.memo .mring .bg{fill:none;stroke:rgba(241,244,242,.22);stroke-width:2}.memo .mring .fg{fill:none;stroke:var(--k-ink);stroke-width:2.6;stroke-linecap:round;transition:stroke-dashoffset .9s var(--k-spring)}
+.memo:not(.lock) .mring{opacity:0;transition:opacity .4s}
+/* credit */
+html body .cred{background:rgba(7,30,32,.5)!important;box-shadow:none!important;border:0!important;border-radius:16px!important;padding:0 10px 0 16px!important}
+html body .cred summary::after{content:""!important;width:32px;height:32px;flex:none;border-radius:50%;background:rgba(241,244,242,.1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5v14M5 12h14' stroke='%23F1F4F2' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .45s var(--k-spring),background-color .2s}
+html body .cred[open] summary::after{transform:rotate(135deg);background-color:rgba(241,244,242,.18)}
+html body .cred[open]>:not(summary){animation:credin .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes credin{from{opacity:0;transform:translateY(-6px)}}
+/* kết: vòng 15 đoạn cùng kiểu vòng thời gian; nút canh giữa trên điện thoại */
+html body #end .seg{stroke:rgba(241,244,242,.2)}html body #end .seg.h{stroke:var(--k-ink)}
+html body .endr b{background:none!important;color:var(--k-ink)!important;-webkit-text-fill-color:var(--k-ink)!important;animation:none!important}
+html body .endc{background:rgba(7,30,32,.5)!important;border:0!important;box-shadow:none!important;border-radius:24px!important}
+html body .endc .acts{flex-direction:column;align-items:center;gap:10px}
+@media(min-width:760px){html body .endc .acts{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:center}}
+#loopH img{width:min(320px,78vw);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 4px 24px rgba(0,0,0,.5))}
+/* quay lại từ đầu */
+#loopGo .i{transition:transform .7s cubic-bezier(.6,0,.2,1)}#loopGo.spin .i{transform:rotate(-360deg)}
+@media(prefers-reduced-motion:reduce){html body .cred[open]>:not(summary){animation:none}#loopGo .i{transition:none}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -672,7 +721,7 @@ html.c3f .hs .sc{padding-top:calc(var(--alkB,190px) - var(--alkO,0px) + 14px)!im
 <div class="top">
   <a class="wm" id="wm" href="#tracks"><b id="wmT"></b><span id="wmA"></span></a>
   <div class="cons">
-    <button id="prog" type="button" aria-label="Đã nghe 0 trên 15 bài. Xem danh sách bài"><i class="cled"></i><span class="cnum"><b id="progN">0</b><span>/<i id="progT" style="font-style:normal">15</i></span></span><span class="meter" id="progSvg" aria-hidden="true"></span></button>
+    <button id="prog" type="button" aria-label="Đã nghe 0 trên 15 bài. Xem danh sách bài"><svg class="pring" viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="14"/><circle class="fg" id="pfg" cx="18" cy="18" r="14" pathLength="15" stroke-dasharray="15" stroke-dashoffset="15"/></svg><i class="cled"></i><span class="cnum"><b id="progN">0</b><span>/<i id="progT" style="font-style:normal">15</i></span></span><span class="meter" id="progSvg" aria-hidden="true"></span></button>
     <button class="pill" id="pz" type="button" aria-label="Tạm dừng" hidden><svg class="i" aria-hidden="true"><use href="#i-pause"/></svg></button>
     <button class="snd" id="snd" type="button" aria-pressed="false"><span class="von"><svg class="i" aria-hidden="true"><use href="#i-vol"/></svg></span><span class="off"><svg class="i" aria-hidden="true"><use href="#i-mute"/></svg></span><b id="sndt">Bật tiếng</b></button>
   </div>
@@ -695,7 +744,7 @@ html.c3f .hs .sc{padding-top:calc(var(--alkB,190px) - var(--alkO,0px) + 14px)!im
     <div class="nav"><button class="ar" id="pv" aria-label="Bài trước"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg></button><button class="btn" id="sb"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Xem đầy đủ</span></button><button class="ar" id="nx" aria-label="Bài sau"><svg class="i" aria-hidden="true"><use href="#i-right"/></svg></button></div>
     <p class="heard" id="heard"></p>
     <p class="hint" id="rhint">Vuốt hoặc chạm vào một bài để nghe. Mỗi bài phát đoạn hay nhất rồi tự sang bài kế.</p>
-    <div class="memo lock" id="memo"><div class="mhd"><span class="mic"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg></span><div><b id="mT">Lời nhắn của BENKI</b><p id="mP"></p></div><span class="mdur" id="mD">0:00</span></div><div class="wave" id="mW" aria-hidden="true"></div><div class="macts"><button class="btn" id="mGo" type="button" hidden><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Nghe lời nhắn</span></button><button class="ghost" id="mSh" type="button" hidden><svg class="i" aria-hidden="true"><use href="#i-share"/></svg>Tạo ảnh story</button></div></div>
+    <div class="memo lock" id="memo"><div class="mhd"><span class="mic"><svg class="mring" viewBox="0 0 60 60" aria-hidden="true"><circle class="bg" cx="30" cy="30" r="28"/><circle class="fg" id="mfg" cx="30" cy="30" r="28" pathLength="5" stroke-dasharray="5" stroke-dashoffset="5"/></svg><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg></span><div><b id="mT">Lời nhắn của BENKI</b><p id="mP"></p></div><span class="mdur" id="mD">0:00</span></div><div class="wave" id="mW" aria-hidden="true"></div><div class="macts"><button class="btn" id="mGo" type="button" hidden><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Nghe lời nhắn</span></button><button class="ghost" id="mSh" type="button" hidden><svg class="i" aria-hidden="true"><use href="#i-share"/></svg>Tạo ảnh story</button></div></div>
   </div>
 </section>
 <section class="wrap" id="artist-sec"><h2>Người đứng sau album</h2>
@@ -709,7 +758,7 @@ html.c3f .hs .sc{padding-top:calc(var(--alkB,190px) - var(--alkO,0px) + 14px)!im
   <div class="endr"><svg viewBox="0 0 200 200" id="endSvg"></svg><div><b id="endN">0</b><span id="endT">/ 15 bài</span></div></div>
   <div><h2 id="endH"></h2><p class="eleft" id="eleft" hidden></p><p id="thanks"></p><div class="acts" id="endActs"></div></div>
 </div></section>
-<section class="wrap loop" id="loop"><h2 id="loopH"></h2><p>Bài cuối khép lại nơi bài đầu mở ra.</p><button class="ghost" id="loopGo" type="button"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Quay lại từ đầu</button></section>
+<section class="wrap loop" id="loop"><h2 id="loopH"></h2><p>Bài cuối khép lại nơi bài đầu mở ra.</p><button class="ghost" id="loopGo" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4"/></svg>Quay lại từ đầu</button></section>
 <footer id="foot"></footer>
 </div>
 <div id="introBg"></div><div id="introFrame"></div>
@@ -900,7 +949,7 @@ addEventListener("visibilitychange",()=>{if(document.hidden&&listenS-listenSent>
 document.title=ALBUM.title+" – "+ALBUM.artist;
 {const gap=()=>{const sc=scs[hc],b=sc&&sc.querySelector(".acts"),h=document.querySelector(".hs .hln");if(!b||!h||LQ.matches)return;const d=b.getBoundingClientRect().bottom-(h.getBoundingClientRect().top-18);if(d>1){const x=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--xr"))||0;if(x<400){document.documentElement.style.setProperty("--xr",(x+d)+"px");requestAnimationFrame(gap)}}};
 const fit=()=>{const a=$("alk");const im=a.querySelector("img");document.documentElement.style.setProperty("--alkB",(a.offsetTop+a.offsetHeight)+"px");document.documentElement.style.setProperty("--alkO","0px");try{v13fit();render()}catch(_){}};addEventListener("resize",fit);setTimeout(fit,0);try{new ResizeObserver(fit).observe($("alk"))}catch(_){};const L='<img class="tl" src="title.webp" srcset="title-s.webp 600w, title.webp 1000w" sizes="(max-width:700px) 82vw, 440px" width="1000" height="366" alt="'+ALBUM.title.replace(/[<>&"]/g,"")+'" decoding="async">';$("title").innerHTML=L;$("alkT").innerHTML=L}$("alkA").textContent="Album của "+ALBUM.artist;$("artist").textContent=ALBUM.artist;$("ameta").textContent=n+" bài"+(relD?". Phát hành "+relD:"");
-{const T=ALBUM.title.toUpperCase().split(" "),h=Math.ceil(T.length/2);$("wmT").innerHTML="<span>"+esc(T.slice(0,h).join(" "))+"</span> <span>"+esc(T.slice(h).join(" "))+"</span>";$("wmA").textContent=ALBUM.artist;$("wm").setAttribute("aria-label","Album "+ALBUM.title+" của "+ALBUM.artist)}$("progT").textContent=n;
+{const T=ALBUM.title.toUpperCase().split(" "),h=Math.ceil(T.length/2);$("wmT").innerHTML='<img src="title-s.webp" width="600" height="220" alt="'+esc(ALBUM.title)+'" decoding="async">';$("wmA").textContent=ALBUM.artist;$("wm").setAttribute("aria-label","Album "+ALBUM.title+" của "+ALBUM.artist)}$("progT").textContent=n;
 $("desc").textContent=ALBUM.desc;$("an").textContent=ALBUM.artist;$("bio").textContent=ALBUM.bio;$("thanks").textContent=ALBUM.thanks;
 (()=>{const A=ALBUM.credits||[],dl=$("credA"),ol=$("credT");if(!A.length&&!TRACKS.some(t=>t.credit)){$("cred").hidden=true;return}
  A.forEach(([k,v])=>{const t=document.createElement("dt"),d=document.createElement("dd");t.textContent=k;d.textContent=v;dl.append(t,d)});
@@ -1225,23 +1274,23 @@ const minsLeft=l=>Math.max(1,Math.round(l*PREV/60));
 function flipNum(el,txt,anim){const old=el.querySelectorAll(".dg");if(old.length!==txt.length||!anim||matchMedia("(prefers-reduced-motion: reduce)").matches){el.innerHTML=[...txt].map(c=>'<span class="dg"><span>'+c+'</span></span>').join("");return}
  [...txt].forEach((c,i)=>{const box=old[i],o=box.lastElementChild;if(!o||o.textContent===c)return;const nn=document.createElement("span");nn.textContent=c;nn.style.cssText="position:absolute;left:0;top:0";box.appendChild(nn);const E={duration:420,easing:"cubic-bezier(.3,.7,.3,1)"};
   try{nn.animate([{transform:"translateY(-100%)"},{transform:"none"}],E);o.animate([{transform:"none",opacity:1},{transform:"translateY(100%)",opacity:0}],E).onfinish=()=>{o.remove();nn.style.cssText=""}}catch(_){o.remove();nn.style.cssText=""}})}
-function updProg(fresh){const k=heard.size,left=n-k;
+function updProg(fresh){const k=heard.size,left=n-k;{const f=$("pfg");if(f){f.setAttribute("pathLength",n);f.setAttribute("stroke-dasharray",n);f.style.strokeDashoffset=n-k}}
  $("progSvg").innerHTML=TRACKS.map((_,i)=>heard.has(i)?'<i class="on"></i>':"<i></i>").join("");flipNum($("progN"),String(k).padStart(2,"0"),fresh);$("prog").setAttribute("aria-label","Đã nghe "+k+" trên "+n+" bài. Xem danh sách bài");
  $("cueN").textContent=left>0?left:n;items.forEach((e,j)=>e.classList.toggle("h",heard.has(j)));
  $("heard").innerHTML=left>0?"Bạn đã nghe <b>"+k+"/"+n+"</b> bài · còn "+left+" bài, khoảng "+minsLeft(left)+" phút":"Bạn đã nghe trọn <b>"+k+"/"+n+"</b> bài 🎉";
  $("eleft").hidden=!(left>0&&k>0);$("eleft").textContent="Còn "+left+" bài, khoảng "+minsLeft(left)+" phút nữa là nghe trọn album.";
- $("endSvg").innerHTML=segs(100,88,9,heard);$("endN").textContent=k;$("endT").textContent="/ "+n+" bài";
+ $("endSvg").innerHTML=segs(100,88,5,heard);$("endN").textContent=k;$("endT").textContent="/ "+n+" bài";
  $("endc").classList.toggle("full",left<=0);
  $("endH").textContent=left<=0?"Bạn đã nghe trọn album":(k?"Bạn đã nghe "+k+"/"+n+" bài":"Album đang chờ bạn");
  endActs();secretUpd(fresh)}
 $("prog").onclick=()=>{reveal();$("tracks").scrollIntoView({behavior:"smooth",block:"start"})};
-$("loopH").textContent=ALBUM.loopQ||ALBUM.title;
-$("loopGo").onclick=()=>{track("loop_restart");reveal();$("tracks").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>goTo(0),600)};
+$("loopH").innerHTML='<img src="title-s.webp" width="600" height="220" alt="'+esc(ALBUM.loopQ||ALBUM.title)+'" decoding="async" loading="lazy">';
+$("loopGo").onclick=()=>{const b=$("loopGo");track("loop_restart");b.classList.remove("spin");void b.offsetWidth;b.classList.add("spin");setTimeout(()=>{b.classList.remove("spin");reveal();$("tracks").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>goTo(0),600)},V13RM.matches?0:650)};
 function endActs(){const a=$("endActs");a.innerHTML="";const nu=nextUnheard();
  const mk=(cls,txt,fn,href)=>{const el=document.createElement(href?"a":"button");el.className=cls;el.innerHTML=txt;if(href){el.href=href;el.target="_blank";el.rel="noopener"}else{el.type="button";el.onclick=fn}a.appendChild(el);return el};
  if(nu>=0)mk("btn",ic("play")+"Nghe tiếp bài "+(nu+1),()=>{$("tracks").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>goTo(nu),500)});
  if(heard.size)mk(nu>=0?"ghost":"btn",ic("share")+"Tạo ảnh story",makeCard);
- mk("lnk","Nghe trọn album trên YouTube"+ic("out"),null,ALBUM.playlist||ytUrl(TRACKS[0]));
+ mk("lnk",YTG+"Nghe trọn album trên YouTube",null,ALBUM.playlist||ytUrl(TRACKS[0]));
  ALBUM.listen.filter(l=>l.url).forEach(l=>mk("lnk",esc(l.name)+ic("out"),null,l.url))}
 const MEMO=ALBUM.memo||{},NEED=MEMO.need||5,SKEY="album-memo:"+ALBUM.title,WB=46;let mAu=null,mVidPaused=false,mPk=false;
 const mfmt=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
@@ -1252,7 +1301,7 @@ async function memoPeaks(){if(mPk||!MEMO.src)return;mPk=true;try{const OC=window
   buf=await new Promise((ok,no)=>fetch(MEMO.src).then(r=>r.arrayBuffer()).then(ab=>ac.decodeAudioData(ab,ok,no)).catch(no)),d=buf.getChannelData(0),n=Math.floor(d.length/WB),pk=[];
   for(let i=0;i<WB;i++){let mx=0;for(let j=i*n;j<(i+1)*n;j+=32)mx=Math.max(mx,Math.abs(d[j]));pk.push(mx)}const top=Math.max(...pk)||1;
   [...$("mW").children].forEach((b,i)=>b.style.setProperty("--h",Math.max(10,Math.round(pk[i]/top*100))+"%"));$("mD").textContent=mfmt(buf.duration)}catch(_){}}
-function secretUpd(fresh){const k=heard.size,left=Math.max(0,NEED-k),el=$("memo");memoWave(mAu&&mAu.duration?mAu.currentTime/mAu.duration:0);
+function secretUpd(fresh){const k=heard.size,left=Math.max(0,NEED-k),el=$("memo");{const f=$("mfg");if(f){f.setAttribute("pathLength",NEED);f.setAttribute("stroke-dasharray",NEED);f.style.strokeDashoffset=left}}memoWave(mAu&&mAu.duration?mAu.currentTime/mAu.duration:0);
  if(left>0){el.classList.add("lock");$("mP").innerHTML="Nghe thêm <b>"+left+" bài</b> để mở";$("mGo").hidden=true;$("mSh").hidden=true;$("mD").hidden=true;return}
  const was=el.dataset.open==="1";el.classList.remove("lock");el.dataset.open="1";$("mT").textContent=MEMO.title||"Lời nhắn của nghệ sĩ";
  if(MEMO.src){$("mP").textContent=MEMO.note||"";$("mGo").hidden=false;memoPeaks()}else{$("mP").textContent="Lời nhắn đang được thu. Quay lại sau nhé.";$("mGo").hidden=true}$("mD").hidden=!MEMO.src;

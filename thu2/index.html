@@ -755,6 +755,10 @@ html body .dlg .fmk[hidden]{display:none}
  html body .dlg.fm .fmn .fma>*{flex:1!important}html body .dlg.fm .fmn:not([hidden])+.ct{display:grid!important}}
 html body .hs .hsub .hfull{background:var(--k-ink)!important;color:var(--k-base)!important;font-weight:700!important;height:40px;min-height:40px!important;padding:0 18px 0 14px!important}
 html body .hs .hsub .hfull:hover{background:#fff!important}@media (max-height:740px) and (orientation:portrait){html body .hs .hsub .hfull{height:36px;min-height:36px!important}}html body .hs .hsub .hfull .i{width:16px!important;height:16px!important;color:var(--k-base)}
+/* cổng "Chạm để nghe": xuống vùng tối dưới ảnh, có lớp nền mờ để chữ đọc rõ, không đè lên bàn tay */
+@media (orientation:portrait){html body #igate{bottom:calc(env(safe-area-inset-bottom,0px) + 6svh)!important;isolation:isolate}
+ html body #igate::before{content:"";position:absolute;left:0;right:0;bottom:calc(-6svh - env(safe-area-inset-bottom,0px));height:calc(100% + 20svh);z-index:-1;pointer-events:none;background:linear-gradient(rgba(7,30,32,0),rgba(7,30,32,.78) 45%,rgba(7,30,32,.92))}}
+html body #iglab{font-size:17px!important}
 /* quay lại từ đầu */
 #loopGo .i{transition:transform .7s cubic-bezier(.6,0,.2,1)}#loopGo.spin .i{transform:rotate(-360deg)}
 @media(prefers-reduced-motion:reduce){html body .cred[open]>:not(summary){animation:none}#loopGo .i{transition:none}}

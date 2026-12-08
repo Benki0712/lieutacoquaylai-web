@@ -759,6 +759,51 @@ html body .hs .hsub .hfull:hover{background:#fff!important}@media (max-height:74
 @media (orientation:portrait){html body #igate{bottom:calc(env(safe-area-inset-bottom,0px) + 6svh)!important;isolation:isolate}
  html body #igate::before{content:"";position:absolute;left:0;right:0;bottom:calc(-6svh - env(safe-area-inset-bottom,0px));height:calc(100% + 20svh);z-index:-1;pointer-events:none;background:linear-gradient(rgba(7,30,32,0),rgba(7,30,32,.78) 45%,rgba(7,30,32,.92))}}
 html body #iglab{font-size:17px!important}
+/* Album này bắt đầu từ đâu? */
+.teaser{display:block;width:100%;text-align:left;border:0;border-radius:24px;padding:clamp(24px,4vw,40px);background:#0E2A2C;color:var(--k-ink);cursor:pointer;position:relative;overflow:hidden;transition:transform .45s var(--k-spring),background .2s}
+.teaser:hover{background:#12312F}.teaser:active{transform:scale(.98);transition:transform .1s}
+.teaser .tq{display:block;font:800 clamp(26px,6vw,40px)/1.12 var(--fb);letter-spacing:-.01em;margin:0 0 20px;max-width:16ch}
+.teaser .tqb{pointer-events:none}
+.story{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;background:#081D1F;opacity:0;transform:scale(.97);transition:opacity .3s,transform .45s var(--k-spring);isolation:isolate;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.story::before{content:"";position:absolute;inset:-40px;z-index:-1;background:url(cover.webp) center/cover;filter:blur(50px) saturate(.25) brightness(.28)}
+.story.on{opacity:1;transform:none}
+html body .story{max-width:none;width:auto;margin:0}
+.sbars{display:flex;gap:4px;padding:14px 16px 0;max-width:760px;width:100%;margin:0 auto}.sbars i{flex:1;height:3px;border-radius:2px;background:rgba(241,244,242,.24);overflow:hidden}.sbars b{display:block;height:100%;width:0;background:var(--k-ink);transition:width .35s}
+.shead{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 0;max-width:760px;width:100%;margin:0 auto;font:700 13px/1 var(--fb);color:rgba(241,244,242,.62)}
+.spages{position:relative;flex:1;min-height:0;max-width:760px;width:100%;margin:0 auto}
+.spg{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 22px 110px;opacity:0;transform:translateX(24px);transition:opacity .3s,transform .45s var(--k-spring);pointer-events:none;scrollbar-width:none}
+.spg::-webkit-scrollbar{display:none}.spg.on{opacity:1;transform:none;pointer-events:auto}.spg.prev{transform:translateX(-24px)}
+.spg h3{font:800 clamp(26px,5vw,34px)/1.12 var(--fb);letter-spacing:-.01em;margin:8px 0 16px;color:var(--k-ink)}
+.spg .sint{font-size:18px;line-height:1.6;color:#D4DEDA;white-space:pre-line;max-width:38ch}
+.spg .art2{margin:0!important}
+.ppl{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.ppl .pp{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:6px 6px 6px 14px;border:0;border-radius:14px;background:rgba(7,30,32,.55);color:var(--k-ink);text-align:left;font:inherit}
+.ppl button.pp{cursor:pointer;transition:background .2s,transform .35s var(--k-spring)}.ppl button.pp:hover{background:rgba(7,30,32,.75)}.ppl button.pp:active{transform:scale(.98)}
+.ppl b{display:block;font-size:15px}.ppl span{font-size:12px;color:rgba(241,244,242,.62)}
+.ppl em{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(241,244,242,.1);flex:none}.ppl em .i{width:16px;height:16px}
+.cgrp{margin:0 0 20px}.cgrp h4{font:800 13px/1 var(--fb);color:rgba(241,244,242,.62);margin:0 0 10px;letter-spacing:.01em}
+.cgrp dl{margin:0;display:grid;gap:10px}.cgrp dt{font-size:12px;color:rgba(241,244,242,.62)}.cgrp dd{margin:0;font-size:15px;white-space:pre-line;color:var(--k-ink)}
+.cacc{border-radius:14px;background:rgba(7,30,32,.55);margin:0 0 6px}
+.cacc>button{width:100%;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 8px 0 14px;border:0;background:none;color:var(--k-ink);font:700 14px/1.25 var(--fb);text-align:left;cursor:pointer}
+.cacc i{width:28px;height:28px;flex:none;border-radius:50%;background:rgba(241,244,242,.1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5v14M5 12h14' stroke='%23F1F4F2' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat;transition:transform .45s var(--k-spring)}
+.cacc.on i{transform:rotate(135deg)}
+.cbd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}.cacc.on .cbd{grid-template-rows:1fr}.cbd>div{overflow:hidden}
+.cbd p{margin:0;padding:0 14px 14px;font-size:13px;line-height:1.55;color:#C3CFCA;white-space:pre-line}
+.snav{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px max(20px,env(safe-area-inset-left,0px)) calc(18px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(8,29,31,0),rgba(8,29,31,.95) 45%);max-width:760px;margin:0 auto}
+html body .snav #sPrev{background:#1A3638}
+html body #artist-sec{padding-top:clamp(40px,8vw,72px);padding-bottom:clamp(40px,8vw,72px)}
+/* kết */
+html body #end .eleft{color:#C3CFCA}html body #thanks[hidden]{display:none}
+html body #loop{margin-top:0!important;padding-top:8px!important}
+html body #loop.done #loopGo{display:none}
+/* highlight: mời nghe tiếp */
+.hlmore{position:absolute;z-index:47;left:var(--hmL,50%);top:var(--hmT,auto);bottom:var(--hmB,auto);width:var(--hmW,min(92vw,420px));min-height:var(--hmH,64px);transform:translateY(14px);opacity:0;pointer-events:none;border-radius:20px;background:#0E2A2C;box-shadow:0 8px 30px rgba(0,0,0,.4);padding:8px 8px 8px 16px;display:flex;align-items:center;gap:10px;transition:opacity .3s,transform .5s var(--k-spring)}
+.hlmore.on{opacity:1;transform:none;pointer-events:auto}
+html.hmon #hlB{opacity:0;pointer-events:none}
+.hlmore .hmt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.hlmore .hm1{font-size:13px;line-height:1.2;color:rgba(241,244,242,.62)}.hlmore .hm2{font:800 18px/1.15 var(--fb);color:var(--k-ink)}
+.hlmore .hmgo{flex:none;min-height:46px;padding:0 18px}.hlmore .hmx{flex:none;width:40px;height:40px}
+@media(prefers-reduced-motion:reduce){.story,.spg,.hlmore{transition:none}}
 /* quay lại từ đầu */
 #loopGo .i{transition:transform .7s cubic-bezier(.6,0,.2,1)}#loopGo.spin .i{transform:rotate(-360deg)}
 @media(prefers-reduced-motion:reduce){html body .cred[open]>:not(summary){animation:none}#loopGo .i{transition:none}}
@@ -1210,7 +1255,7 @@ function hlNext(){if(owner!=="hl")return;if(!rev)reveal();
  if(!hlDone){if(played.size>=PK.length)return finishHL();for(let k=1;k<=PK.length;k++){const j=(hc+k)%PK.length;if(!played.has(j)){hc=j;break}}}
  else hc=(hc+1)%PK.length;settle()}
 let lastIn=0;["pointerdown","keydown","wheel","touchstart"].forEach(ev=>addEventListener(ev,()=>{lastIn=Date.now()},{passive:true,capture:true}));
-function finishHL(){if(hlDone)return;hlDone=true;const go=()=>{if(owner!=="hl")return;if(Date.now()-lastIn<5000){setTimeout(go,2500);return}$("tracks").scrollIntoView({behavior:"smooth",block:"start"})};go()}
+function finishHL(){if(hlDone)return;hlDone=true;/* không tự cuộn trang: hiện thẻ mời nghe tiếp, nhạc vẫn chạy vòng bài nổi bật */hlMore(true);hc=(hc+1)%PK.length;settle()}
 let lyT=[];function lyLight(sc){lyT.forEach(clearTimeout);lyT=[];document.querySelectorAll(".sc .ly span.lit").forEach(x=>x.classList.remove("lit"));if(!sc)return;
  const sp=[...sc.querySelectorAll(".ly span")];lyT.push(setTimeout(()=>sp.forEach(x=>x.classList.add("lit")),500))}
 /* lời theo thời gian thật: chỉ chạy khi bài có file .srt (TRACKS[i].srt = nội dung file). Chưa có thì đứng yên một câu hook. */
@@ -1348,13 +1393,14 @@ function updProg(fresh){const k=heard.size,left=n-k;{const f=$("pfg");if(f){f.se
  $("endSvg").innerHTML=segs(100,88,5,heard);$("endN").textContent=k;$("endT").textContent="/ "+n+" bài";
  $("endc").classList.toggle("full",left<=0);
  $("endH").textContent=left<=0?"Bạn đã nghe trọn album":(k?"Bạn đã nghe "+k+"/"+n+" bài":"Album đang chờ bạn");
- endActs();secretUpd(fresh)}
+ endText(k,left);document.getElementById("loop").classList.toggle("done",left<=0);endActs();secretUpd(fresh)}
 $("prog").onclick=()=>{reveal();$("tracks").scrollIntoView({behavior:"smooth",block:"start"})};
 $("loopH").innerHTML='<img src="title-s.webp" width="600" height="220" alt="'+esc(ALBUM.loopQ||ALBUM.title)+'" decoding="async" loading="lazy">';
 $("loopGo").onclick=()=>{const b=$("loopGo");track("loop_restart");b.classList.remove("spin");void b.offsetWidth;b.classList.add("spin");setTimeout(()=>{b.classList.remove("spin");reveal();$("tracks").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>goTo(0),600)},V13RM.matches?0:650)};
 function endActs(){const a=$("endActs");a.innerHTML="";const nu=nextUnheard();
  const mk=(cls,txt,fn,href)=>{const el=document.createElement(href?"a":"button");el.className=cls;el.innerHTML=txt;if(href){el.href=href;el.target="_blank";el.rel="noopener"}else{el.type="button";el.onclick=fn}a.appendChild(el);return el};
  if(nu>=0)mk("btn",ic("play")+"Nghe tiếp bài "+(nu+1),()=>{$("tracks").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>goTo(nu),500)});
+ else mk("btn lpb",'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4"/></svg>Quay lại từ đầu',function(){$("loopGo").onclick.call($("loopGo"))});
  if(heard.size)mk(nu>=0?"ghost":"btn",ic("share")+"Tạo ảnh story",makeCard);
  mk("lnk",YTG+"Nghe trọn album trên YouTube",null,ALBUM.playlist||ytUrl(TRACKS[0]));
  ALBUM.listen.filter(l=>l.url).forEach(l=>mk("lnk",esc(l.name)+ic("out"),null,l.url))}
@@ -1582,6 +1628,69 @@ function fmBar(t,d){const b=$("fbar");if(!b||b.classList.contains("on"))return;c
    const t=Math.max(0,Math.min(M.dur-1,f*M.dur));if(uPause)togglePause();if(YT&&M.f)ytPost(M.f,"seekTo",[t,true]);else if(M.v)M.v.currentTime=t;
    fmNext(false);setTimeout(()=>{b.classList.remove("on");pluck(k)},180);track("fm_seek")};
   bar.addEventListener("pointermove",mv);bar.addEventListener("pointerup",up);bar.addEventListener("pointercancel",up)})}
+
+/* ===== Album này bắt đầu từ đâu? — câu chuyện mở theo từng màn; ảnh, người cùng làm và credit nằm bên trong ===== */
+(()=>{const sec=$("artist-sec");if(!sec)return;
+ const tz=document.createElement("button");tz.type="button";tz.className="teaser rv";tz.id="storyOpen";
+ tz.innerHTML='<span class="tq">'+esc(ALBUM.storyQ||"Album này bắt đầu từ đâu?")+'</span><span class="ghost tqb">Mở câu chuyện<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h13M13 6l6 6-6 6"/></svg></span>';
+ sec.prepend(tz);
+ const D=document.createElement("div");D.className="story";D.id="story";D.hidden=true;D.setAttribute("role","dialog");D.setAttribute("aria-modal","true");D.setAttribute("aria-label",ALBUM.storyQ||"Album này bắt đầu từ đâu?");
+ D.innerHTML='<div class="sbars" id="sbars"></div><div class="shead"><span id="sNo"></span><button class="x" id="sX" type="button" aria-label="Đóng"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div><div class="spages" id="spages"></div><div class="snav"><button class="ghost" id="sPrev" type="button">Trước</button><button class="btn" id="sNext" type="button">Tiếp</button></div>';
+ document.body.appendChild(D);
+ const pages=[],names=[];const add=(name,el)=>{el.classList.add("spg");$("spages").appendChild(el);pages.push(el);names.push(name)};
+ // 1. câu hỏi bắt đầu (chỉ hiện khi đã có chữ)
+ if(ALBUM.storyIntro){const p=document.createElement("div");p.innerHTML='<h3>'+esc(ALBUM.storyQ||"Album này bắt đầu từ đâu?")+'</h3><p class="sint"></p>';p.querySelector(".sint").textContent=ALBUM.storyIntro;add("Câu hỏi bắt đầu",p)}
+ // 2. những người cùng làm: ảnh lật, BENKI, giới thiệu, người góp giọng (chạm là xem trọn bài của họ)
+ {const p=document.createElement("div");p.innerHTML='<h3>Những người cùng làm</h3>';const a2=sec.querySelector(".art2");if(a2)p.appendChild(a2);
+  const ppl=document.createElement("div");ppl.className="ppl";const mp=new Map();
+  TRACKS.forEach((t,i)=>{const m=/ft\.\s*(.+)$/i.exec(t.artist||"");if(!m)return;m[1].split(/,|&| x /).map(x=>x.trim()).filter(Boolean).forEach(nm=>{if(!mp.has(nm))mp.set(nm,[]);mp.get(nm).push(i)})});
+  const prod=(ALBUM.credits||[]).find(c=>/^music producer$/i.test(c[0]));
+  if(prod){const b=document.createElement("div");b.className="pp";b.innerHTML='<div><b></b><span>Producer cả album</span></div>';b.querySelector("b").textContent=prod[1];ppl.appendChild(b)}
+  mp.forEach((idx,nm)=>{const b=document.createElement("button");b.type="button";b.className="pp";b.innerHTML='<div><b></b><span></span></div><em aria-hidden="true"><svg class="i"><use href="#i-play"/></svg></em>';b.querySelector("b").textContent=nm;b.querySelector("span").textContent=idx.map(i=>TRACKS[i].title).join(" · ");
+   b.setAttribute("aria-label","Xem trọn bài "+TRACKS[idx[0]].title+" cùng "+nm);b.onclick=()=>{track("story_person",{name:nm});closeStory(true);setTimeout(()=>openFM(idx[0]),60)};ppl.appendChild(b)});
+  if(ppl.children.length)p.appendChild(ppl);add("Những người cùng làm",p)}
+ // 3. credit: chia nhóm, từng bài gập lại
+ {const A=ALBUM.credits||[];if(A.length||TRACKS.some(t=>t.credit)){const p=document.createElement("div");p.innerHTML='<h3>Credit</h3>';
+  const G=[["Âm nhạc",/producer|mix|master|arrang/i],["Lồng tiếng và diễn",/voice|starring/i],["Hình ảnh",/stylist|m\.u\.a|hair|nail|^creative$/i],["MV",/^mv\b/i],["Phát hành",/distribution|youtube/i],["Dự án",/./]];
+  const grp=G.map(g=>[g[0],[]]);A.forEach(c=>{const k=G.findIndex(g=>g[1].test(c[0]));grp[k][1].push(c)});
+  grp.forEach(([gn,list])=>{if(!list.length)return;const d=document.createElement("div");d.className="cgrp";const h=document.createElement("h4");h.textContent=gn==="MV"?list[0][0]:gn;d.appendChild(h);const dl=document.createElement("dl");
+   list.forEach(([k,v])=>{const w=document.createElement("div"),t=document.createElement("dt"),dd=document.createElement("dd");t.textContent=gn==="MV"?"":k;dd.textContent=v;if(t.textContent)w.appendChild(t);w.appendChild(dd);dl.appendChild(w)});d.appendChild(dl);p.appendChild(d)});
+  if(TRACKS.some(t=>t.credit)){const d=document.createElement("div");d.className="cgrp";d.innerHTML='<h4>Từng bài</h4>';
+   TRACKS.forEach((t,i)=>{if(!t.credit)return;const a=document.createElement("div");a.className="cacc";a.innerHTML='<button type="button" aria-expanded="false"><span></span><i aria-hidden="true"></i></button><div class="cbd"><div><p></p></div></div>';a.querySelector("span").textContent=pad(i+1)+" · "+t.title;a.querySelector("p").textContent=t.credit;
+    a.querySelector("button").onclick=e=>{const on=!a.classList.contains("on");a.classList.toggle("on",on);e.currentTarget.setAttribute("aria-expanded",on)};d.appendChild(a)});p.appendChild(d)}
+  add("Credit",p)}}
+ const old=sec.querySelector("h2");if(old)old.hidden=true;const oc=$("cred");if(oc)oc.hidden=true;
+ $("sbars").innerHTML=pages.map(()=>"<i><b></b></i>").join("");
+ let at=0,pushed=false;
+ function go(i){at=Math.max(0,Math.min(pages.length-1,i));pages.forEach((p,j)=>{p.classList.toggle("on",j===at);p.classList.toggle("prev",j<at);p.setAttribute("aria-hidden",j!==at)});
+  [...$("sbars").children].forEach((b,j)=>b.firstChild.style.width=j<=at?"100%":"0");$("sNo").textContent=(at+1)+"/"+pages.length+" · "+names[at];
+  $("sPrev").style.visibility=at?"visible":"hidden";$("sNext").textContent=at<pages.length-1?"Tiếp":"Về nghe nhạc";pages[at].scrollTop=0}
+ function openStory(){D.hidden=false;document.body.style.overflow="hidden";requestAnimationFrame(()=>D.classList.add("on"));go(0);try{history.pushState({story:1},"");pushed=true}catch(_){}$("sX").focus({preventScroll:true});track("story_open")}
+ window.closeStory=function(silent){if(D.hidden)return;D.classList.remove("on");document.body.style.overflow="";setTimeout(()=>{D.hidden=true},V13RM.matches?0:320);if(pushed){pushed=false;if(!silent&&history.state&&history.state.story)history.back();else if(silent&&history.state&&history.state.story)try{history.replaceState(null,"")}catch(_){}}tz.focus({preventScroll:true})};
+ addEventListener("popstate",()=>{if(!D.hidden){pushed=false;closeStory(true)}});
+ tz.onclick=openStory;$("sX").onclick=()=>closeStory();$("sPrev").onclick=()=>go(at-1);$("sNext").onclick=()=>at<pages.length-1?go(at+1):closeStory();
+ D.addEventListener("keydown",e=>{if(e.key==="Escape")closeStory();else if(e.key==="ArrowRight")go(at+1);else if(e.key==="ArrowLeft")go(at-1)});
+ let x0=null,y0=0;$("spages").addEventListener("pointerdown",e=>{x0=e.clientX;y0=e.clientY});$("spages").addEventListener("pointerup",e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(at+(dx<0?1:-1))});
+})();
+
+/* ===== Kết: một cái kết, chữ và nút chính đổi theo số bài đã nghe ===== */
+function endText(k,left){const p=$("eleft");if(!p)return;
+ if(left<=0){p.hidden=true;$("thanks").hidden=false;$("endH").textContent=ALBUM.fullText||"Bạn đã nghe trọn album";return}
+ $("thanks").hidden=true;p.hidden=false;
+ p.textContent=k<NEED?"Nghe thêm "+(NEED-k)+" bài để mở "+(MEMO.title||"lời nhắn")+".":"Còn "+left+" bài, khoảng "+minsLeft(left)+" phút nữa là nghe trọn album."}
+
+/* ===== Highlight: hết bài nổi bật cuối thì mời nghe tiếp phần còn lại thay vì quay lại bài 1 ===== */
+function hlMore(show){let c=$("hlMore");const left=n-heard.size;if(!show||left<=0||INTRO){if(c)c.classList.remove("on");document.documentElement.classList.remove("hmon");return}
+ if(!c){c=document.createElement("div");c.id="hlMore";c.className="hlmore";c.setAttribute("role","status");
+  c.innerHTML='<button class="x hmx" type="button" aria-label="Đóng"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button><span class="hmt"><span class="hm1">Hết '+PK.length+' bài nổi bật</span><b class="hm2"></b></span><button class="btn hmgo" type="button">'+ic("play")+'Nghe tiếp</button>';c.appendChild(c.firstChild);
+  document.querySelector(".hs").appendChild(c);
+  c.querySelector(".hmx").onclick=()=>{hlMore(false);track("hl_more_close")};
+  c.querySelector(".hmgo").onclick=()=>{hlMore(false);track("hl_more_go");const nu=nextUnheard();reveal();$("tracks").scrollIntoView({behavior:"smooth",block:"start"});if(nu>=0)setTimeout(()=>goTo(nu),600)}}
+ c.querySelector(".hm2").textContent="Còn "+left+" bài nữa";
+ /* đặt đúng chỗ thẻ "Đã nghe x/15" bên dưới, không che nút */
+ const hs=document.querySelector(".hs").getBoundingClientRect(),r=$("hlB").getBoundingClientRect();
+ if(r.width){c.style.setProperty("--hmL",(r.left-hs.left)+"px");c.style.setProperty("--hmT",(r.top-hs.top+r.height/2)+"px");c.style.setProperty("--hmW",Math.max(r.width,Math.min(420,innerWidth-32))+"px");c.style.marginTop="-32px";if(r.width<Math.min(420,innerWidth-32))c.style.setProperty("--hmL",(r.left-hs.left-(Math.min(420,innerWidth-32)-r.width)/2)+"px")}
+ document.documentElement.classList.add("hmon");requestAnimationFrame(()=>c.classList.add("on"))}
 
 startSite();
 (()=>{const RMq=matchMedia("(prefers-reduced-motion: reduce)");let cv=null,cx=null,P=[],raf=0;

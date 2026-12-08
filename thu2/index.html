@@ -839,6 +839,7 @@ html body .hs .hsub .hfull:hover{background:#fff!important}@media (max-height:74
 <script>
 /* ===== v13: bộ nút (storyboard 13) ===== */
 let NU=false,FM=false;
+const IV="20261209a"; /* đổi số này mỗi lần sửa intro.html để trình duyệt không dùng bản cũ */
 const V13RM=matchMedia("(prefers-reduced-motion: reduce)");
 const PLAY_S=[[[6.5,3.5],[12.5,7.2],[12.5,16.8],[6.5,20.5]],[[12.5,7.2],[19.5,12],[19.5,12],[12.5,16.8]]];
 const PAUSE_S=[[[5.5,3.8],[10,3.8],[10,20.2],[5.5,20.2]],[[14,3.8],[18.5,3.8],[18.5,20.2],[14,20.2]]];
@@ -1434,7 +1435,7 @@ const INTRO_MOD=!INTRO?null:(()=>{
  const FX=$("introFx"),IF=$("introIf"),GATE=$("igate");let onReadyCb=null,posted=false,done=false,onAud=null;
  addEventListener("message",e=>{if(e.source!==IF.contentWindow)return;
   if(e.data==="poster"&&!posted){posted=true;onReadyCb&&onReadyCb();setTimeout(()=>{if(!M.got&&!done)fail()},4500)}});
- function start(onReady){onReadyCb=onReady;IF.src="intro.html"+(location.search.includes("ios=1")?"?ios=1":"")}
+ function start(onReady){onReadyCb=onReady;IF.src="intro.html?v="+IV+(location.search.includes("ios=1")?"&ios=1":"")}
  function showGate(){GATE.classList.add("on");const d=GATE.querySelector(".disc");if(d&&d.querySelector(".rg")){const r=ringOf(d);r.jump(0);setTimeout(()=>r.tween(0,1,1400),350)}}
  /* tới ảnh bìa: nhường lớp chạm cho khung YouTube nằm ngay dưới. Android/máy tính đã chạm trong intro thì phát luôn, iPhone chạm một lần */
  function gateOpen(){IF.style.pointerEvents="none";if(YT&&M.f)ytPost(M.f,"setVolume",[0]);

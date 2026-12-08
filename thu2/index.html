@@ -957,6 +957,7 @@ const ALBUM={
   revealAfter:8,          
   loopQ:"Liệu ta có quay lại?",   
   credits:[["Music Producer","tKay"],["Mixing & Mastering","MKM\ntKay (Liệu Rằng, Ôm Mơ, In Sâu Tâm Trí)"],["Vocal Arranger","MKM, Mai Xuân Thứ (Anh Không Thể)"],["Voice Dub","Hoàng Khuyết, Kim Thoa"],["Starring","Vinh Quang, Yến Oanh"],["BENKI's Manager","Stacy"],["Stylist","THANKPAIN"],["M.U.A","Nguyễn Thiên"],["Hairstylist","Thảo Trinh"],["Nail Artist","nailbyien.uanh"],["Project Manager, A&R","Bích Phượng"],["Creative Communications","Bích Phượng, joyyrgn, Bibibebe, Minh Nguyên"],["Creative","@xuanve.creative"],["Pinny's Manager","Anna Ngo"],["Pinny's Social Media","Miran"],["MV Ai Rồi Cũng Khác","Director: nguyễn năng hải an\nDOP/CamOP: Thái Đỗ\nProducer: Phương Linh, Lê Duy\nAD & Editor: Tuấn Khang\nGrip/AC: Hải Đăng\nGaffer: Dương Trí Hưng\nSet Design: An Hòa, Hanni Cao, Lê Ngọc Trinh\nBTS: Duy Béo\nTypo: aintnowayback"],["Distribution & Social Media Support","MMusic Records"],["YouTube Channel Optimisation","METUB"]],
+  introFromTop:false,      /* bài đầu sau intro cũng phát đoạn hay nhất 30 giây */
   intro:{on:true,bpm:84,  
     lines:["BENKI","Liệu ta có quay lại?"],
     final:"Chạm để nghe"}
@@ -1440,7 +1441,7 @@ const INTRO_MOD=!INTRO?null:(()=>{
  function fail(){if(done)return;GATE.classList.add("on","fail");const t=TRACKS[PK[hc]]||TRACKS[0];$("iglab").textContent="Video chưa tải được";
   const a=$("igYT");a.href=ytUrl(t);a.hidden=false;$("igGo").hidden=false;IF.style.pointerEvents="none"}
  function burst(){GATE.classList.remove("on");try{IF.contentWindow.postMessage("go","*")}catch(_){}}
- function fadeOut(cb){if(done)return;done=true;FX.style.opacity=0;const B=$("introBg");B.style.opacity=0;setTimeout(()=>{FX.hidden=true;B.hidden=true;IF.src="about:blank";cb&&cb()},900)}
+ function fadeOut(cb){if(done)return;done=true;FX.style.opacity=0;const B=$("introBg");B.style.opacity=0;setTimeout(()=>{FX.hidden=true;B.hidden=true;cb&&cb()},900);/* giữ khung intro thêm chút để nhạc intro kịp nhỏ dần đè lên nhạc bài */setTimeout(()=>{IF.src="about:blank"},1900)}
  return{start,burst,fadeOut,gateOpen,fail,unlock(){},setMute(){},get phase(){return posted?2:1},get audioOn(){return true},set onAudio(f){onAud=f},get stats(){return{}}};
 })();
 function introSkipNoVideo(){M.introWait=false;M.introCue=false;MPE.classList.remove("full","introwait");MPE.style.transform="";INTRO_MOD.fadeOut(()=>{INTRO=false;document.documentElement.classList.remove("intro");resume();try{welcomeBack()}catch(_){};hlPlay()})}

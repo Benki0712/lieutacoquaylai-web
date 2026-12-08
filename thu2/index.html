@@ -215,7 +215,7 @@ section{position:relative;padding:88px 0 24px}
 .it.f{border-color:var(--iceL);box-shadow:0 0 44px rgba(126,206,255,.6)}
 .it img,.it .ph{pointer-events:none}
 .it i{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:20px 8px 7px;font-style:normal;font-size:12px;font-weight:700;text-align:center;background:linear-gradient(transparent,rgba(7,9,13,.92))}
-.it.h::after{content:"✓";position:absolute;z-index:3;top:8px;right:8px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#07090d;background:var(--iceL)}
+.it.h::after{content:"";-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;position:absolute;z-index:3;top:8px;right:8px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#07090d;background:var(--iceL)}
 .sel{text-align:center;margin-top:26px}
 .rl{margin-bottom:4px}
 .stt{font-family:var(--fd);font-weight:700;font-size:clamp(22px,4.6vw,34px);letter-spacing:-.02em;margin:6px 0 2px;line-height:1.18}
@@ -705,6 +705,8 @@ html body.inhero .cons #snd #sndt{display:none!important}
 html body.inhero .cons #snd .i{width:18px;height:18px}
 html body .cons #snd{position:relative;height:36px;font-size:13px!important}html body .cons #prog{position:relative}html body .cons #prog{height:36px}
 html body .cons #snd::after,html body .cons #prog::after{content:"";position:absolute;inset:-4px}
+:root{--fc:"NANG Panton",system-ui,sans-serif}
+html body .it.h::after{background:var(--k-ink)!important}
 /* quay lại từ đầu */
 #loopGo .i{transition:transform .7s cubic-bezier(.6,0,.2,1)}#loopGo.spin .i{transform:rotate(-360deg)}
 @media(prefers-reduced-motion:reduce){html body .cred[open]>:not(summary){animation:none}#loopGo .i{transition:none}}
@@ -1284,7 +1286,7 @@ function flipNum(el,txt,anim){const old=el.querySelectorAll(".dg");if(old.length
 function updProg(fresh){const k=heard.size,left=n-k;{const f=$("pfg");if(f){f.setAttribute("pathLength",n);f.setAttribute("stroke-dasharray",n);f.style.strokeDashoffset=n-k}}
  $("progSvg").innerHTML=TRACKS.map((_,i)=>heard.has(i)?'<i class="on"></i>':"<i></i>").join("");flipNum($("progN"),String(k).padStart(2,"0"),fresh);$("prog").setAttribute("aria-label","Đã nghe "+k+" trên "+n+" bài. Xem danh sách bài");
  $("cueN").textContent=left>0?left:n;items.forEach((e,j)=>e.classList.toggle("h",heard.has(j)));
- $("heard").innerHTML=left>0?"Bạn đã nghe <b>"+k+"/"+n+"</b> bài · còn "+left+" bài, khoảng "+minsLeft(left)+" phút":"Bạn đã nghe trọn <b>"+k+"/"+n+"</b> bài 🎉";
+ $("heard").innerHTML=left>0?"Bạn đã nghe <b>"+k+"/"+n+"</b> bài · còn "+left+" bài, khoảng "+minsLeft(left)+" phút":"Bạn đã nghe trọn <b>"+k+"/"+n+"</b> bài";
  $("eleft").hidden=!(left>0&&k>0);$("eleft").textContent="Còn "+left+" bài, khoảng "+minsLeft(left)+" phút nữa là nghe trọn album.";
  $("endSvg").innerHTML=segs(100,88,5,heard);$("endN").textContent=k;$("endT").textContent="/ "+n+" bài";
  $("endc").classList.toggle("full",left<=0);
@@ -1327,23 +1329,23 @@ let toT=0;
 function toast(html,btn,fn,ms){$("toastP").innerHTML=html;const b=$("toastB");b.hidden=!btn;b.textContent=btn||"";b.onclick=()=>{$("toast").hidden=true;if(fn)fn()};
  $("toast").hidden=false;clearTimeout(toT);toT=setTimeout(()=>{$("toast").hidden=true},ms||6000)}
 let shBlob=null,shUrl="";
-async function makeCard(){try{await document.fonts.ready}catch(_){}
+async function makeCard(){try{await Promise.all(["500 46px","700 44px","800 120px"].map(f=>document.fonts.load(f+' "NANG Panton"',"Liệu Ta Có Quay Lại 0123456789/")));await document.fonts.ready}catch(_){}
  const c=document.createElement("canvas");c.width=1080;c.height=1920;const x=c.getContext("2d"),k=heard.size;
  let g=x.createRadialGradient(540,520,40,540,700,1300);g.addColorStop(0,"#12224a");g.addColorStop(.55,"#07080b");g.addColorStop(1,"#030405");x.fillStyle=g;x.fillRect(0,0,1080,1920);
  x.save();x.strokeStyle="rgba(61,116,255,.18)";x.lineWidth=2;for(let i=0;i<12;i++){const y=1500+i*i*4;x.beginPath();x.moveTo(0,y);x.lineTo(1080,y);x.stroke()}
  for(let i=-10;i<=10;i++){x.beginPath();x.moveTo(540+i*60,1500);x.lineTo(540+i*260,1920);x.stroke()}x.restore();
  const chrome=()=>"#F3F5F9";
- x.textAlign="center";x.fillStyle="#9FC0FF";x.font="700 44px \"Helvetica Neue\", Inter, sans-serif";x.fillText("Mình đã nghe",540,300);
+ x.textAlign="center";x.fillStyle="#9FC0FF";x.font="700 44px \"NANG Panton\", sans-serif";x.fillText("Mình đã nghe",540,300);
  const cx=540,cy=820,r=330;for(let i=0;i<n;i++){const gp=.1,a0=i/n*2*Math.PI-Math.PI/2+gp/2,a1=(i+1)/n*2*Math.PI-Math.PI/2-gp/2;
    x.beginPath();x.arc(cx,cy,r,a0,a1);x.lineWidth=34;x.lineCap="round";x.strokeStyle=heard.has(i)?"#3D74FF":"rgba(243,245,249,.14)";x.stroke()}
- x.fillStyle=chrome(640,960);x.font="700 260px \"Helvetica Neue\", Inter, sans-serif";x.fillText(String(k),cx,cy+80);
- x.fillStyle="#9AA1AD";x.font="500 46px \"Helvetica Neue\", Inter, sans-serif";x.fillText("trên "+n+" bài",cx,cy+160);
- const words=ALBUM.title.toUpperCase().split(/\s+/),lines=[];let ln="";x.font="900 112px \"HelveticaNeue-CondensedBlack\", \"Helvetica Neue Condensed Black\", \"Inter Tight\", sans-serif";
+ x.fillStyle=chrome(640,960);x.font="700 260px \"NANG Panton\", sans-serif";x.fillText(String(k),cx,cy+80);
+ x.fillStyle="#9AA1AD";x.font="500 46px \"NANG Panton\", sans-serif";x.fillText("trên "+n+" bài",cx,cy+160);
+ const words=ALBUM.title.toUpperCase().split(/\s+/),lines=[];let ln="";x.font="900 112px \"NANG Panton\", sans-serif";
  words.forEach(w=>{const tt=ln?ln+" "+w:w;if(x.measureText(tt).width>940&&ln){lines.push(ln);ln=w}else ln=tt});if(ln)lines.push(ln);
  let y=1300;lines.slice(0,2).forEach(l=>{x.fillStyle=chrome(y-90,y+10);x.fillText(l,540,y);y+=108});
- x.fillStyle="#9AA1AD";x.font="500 40px \"Helvetica Neue\", Inter, sans-serif";x.fillText(ALBUM.artist,540,y+10);
- x.fillStyle="#F3F5F9";x.font="700 44px \"Helvetica Neue\", Inter, sans-serif";x.fillText(k>=LIVE_N?"Mình đã nghe trọn album. Còn bạn?":"Bạn nghe được mấy bài?",540,1700);
- x.fillStyle="#9FC0FF";x.font="500 34px \"Helvetica Neue\", Inter, sans-serif";x.fillText(location.host||"",540,1770);
+ x.fillStyle="#9AA1AD";x.font="500 40px \"NANG Panton\", sans-serif";x.fillText(ALBUM.artist,540,y+10);
+ x.fillStyle="#F3F5F9";x.font="700 44px \"NANG Panton\", sans-serif";x.fillText(k>=LIVE_N?"Mình đã nghe trọn album. Còn bạn?":"Bạn nghe được mấy bài?",540,1700);
+ x.fillStyle="#9FC0FF";x.font="500 34px \"NANG Panton\", sans-serif";x.fillText(location.host||"",540,1770);
  c.toBlob(b=>{if(!b)return;shBlob=b;if(shUrl)URL.revokeObjectURL(shUrl);shUrl=URL.createObjectURL(b);$("shImg").src=shUrl;$("shDl").href=shUrl;
    const f=new File([b],"album.png",{type:"image/png"});$("shGo").hidden=!(navigator.canShare&&navigator.canShare({files:[f]}));
    $("toast").hidden=true;$("sh").classList.add("open");track("share_card",{count:k})},"image/png")}

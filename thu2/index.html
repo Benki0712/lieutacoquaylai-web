@@ -1664,14 +1664,14 @@ function fmBar(t,d){const b=$("fbar");if(!b||b.classList.contains("on"))return;c
  // 1. câu hỏi bắt đầu (chỉ hiện khi đã có chữ)
  if(ALBUM.storyIntro){const p=document.createElement("div");p.innerHTML='<h3>'+esc(ALBUM.storyQ||"Album này bắt đầu từ đâu?")+'</h3><p class="sint"></p>';p.querySelector(".sint").textContent=ALBUM.storyIntro;add("Câu hỏi bắt đầu",p)}
  // 2. những người cùng làm: ảnh lật, BENKI, giới thiệu, người góp giọng (chạm là xem trọn bài của họ)
- {const p=document.createElement("div");p.innerHTML='<h3>Những người cùng làm</h3>';const a2=sec.querySelector(".art2");if(a2)p.appendChild(a2);
+ {const p=document.createElement("div");p.innerHTML='<h3>Behind The Album</h3>';const a2=sec.querySelector(".art2");if(a2)p.appendChild(a2);
   const ppl=document.createElement("div");ppl.className="ppl";const mp=new Map();
   TRACKS.forEach((t,i)=>{const m=/ft\.\s*(.+)$/i.exec(t.artist||"");if(!m)return;m[1].split(/,|&| x /).map(x=>x.trim()).filter(Boolean).forEach(nm=>{if(!mp.has(nm))mp.set(nm,[]);mp.get(nm).push(i)})});
   const prod=(ALBUM.credits||[]).find(c=>/^music producer$/i.test(c[0]));
   if(prod){const b=document.createElement("div");b.className="pp";b.innerHTML='<div><b></b><span>Producer cả album</span></div>';b.querySelector("b").textContent=prod[1];ppl.appendChild(b)}
   mp.forEach((idx,nm)=>{const b=document.createElement("button");b.type="button";b.className="pp";b.innerHTML='<div><b></b><span></span></div><em aria-hidden="true"><svg class="i"><use href="#i-play"/></svg></em>';b.querySelector("b").textContent=nm;b.querySelector("span").textContent=idx.map(i=>TRACKS[i].title).join(" · ");
    b.setAttribute("aria-label","Xem trọn bài "+TRACKS[idx[0]].title+" cùng "+nm);b.onclick=()=>{track("story_person",{name:nm});closeStory(true);setTimeout(()=>openFM(idx[0]),60)};ppl.appendChild(b)});
-  if(ppl.children.length)p.appendChild(ppl);add("Những người cùng làm",p)}
+  if(ppl.children.length)p.appendChild(ppl);add("Behind The Album",p)}
  // 3. credit: chia nhóm, từng bài gập lại
  {const A=ALBUM.credits||[];if(A.length||TRACKS.some(t=>t.credit)){const p=document.createElement("div");p.innerHTML='<h3>Credit</h3>';
   const G=[["Âm nhạc",/producer|mix|master|arrang/i],["Lồng tiếng và diễn",/voice|starring/i],["Hình ảnh",/stylist|m\.u\.a|hair|nail|^creative$/i],["MV",/^mv\b/i],["Phát hành",/distribution|youtube/i],["Dự án",/./]];

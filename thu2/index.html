@@ -698,6 +698,13 @@ html body .endc{background:rgba(7,30,32,.5)!important;border:0!important;box-sha
 html body .endc .acts{flex-direction:column;align-items:center;gap:10px}
 @media(min-width:760px){html body .endc .acts{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:center}}
 #loopH img{width:min(320px,78vw);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 4px 24px rgba(0,0,0,.5))}
+/* highlight: số bài đã có ở thẻ dưới nên ẩn; nút tiếng thu nhỏ thành nút tròn chỉ có biểu tượng */
+html body.inhero .cons #prog{display:none!important}
+html body.inhero .cons #snd{width:40px;height:40px;padding:0!important;justify-content:center;gap:0}
+html body.inhero .cons #snd #sndt{display:none!important}
+html body.inhero .cons #snd .i{width:18px;height:18px}
+html body .cons #snd{position:relative;height:36px;font-size:13px!important}html body .cons #prog{position:relative}html body .cons #prog{height:36px}
+html body .cons #snd::after,html body .cons #prog::after{content:"";position:absolute;inset:-4px}
 /* quay lại từ đầu */
 #loopGo .i{transition:transform .7s cubic-bezier(.6,0,.2,1)}#loopGo.spin .i{transform:rotate(-360deg)}
 @media(prefers-reduced-motion:reduce){html body .cred[open]>:not(summary){animation:none}#loopGo .i{transition:none}}

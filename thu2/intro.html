@@ -429,7 +429,7 @@ const SFX=(()=>{let ctx=null,out=null;const buf={},list=[],src=[];
 /* nhạc nền: bật ở cú chạm đầu tiên, nhảy đúng tới chỗ intro đang chạy */
 const BGM=$("bgm");let bgmOn=false;const BG={c:null,g:null};
 function bgmRoute(){if(BG.g)return;try{const C=window.AudioContext||window.webkitAudioContext;BG.c=new C();BG.c.resume&&BG.c.resume();const src=BG.c.createMediaElementSource(BGM);BG.g=BG.c.createGain();BG.g.gain.value=1;src.connect(BG.g).connect(BG.c.destination)}catch(_){BG.g=null}}
-function bgmStart(e){if(bgmOn||dropped)return;if(e&&e.target&&e.target.closest&&e.target.closest("#iskip"))return;SFX.unlock();bgmRoute();const el=DUST.now();if(el>14.2)return;bgmOn=true;try{BGM.currentTime=Math.max(0,el)}catch(_){}BGM.volume=1;const p=BGM.play();if(p&&p.catch)p.catch(()=>{bgmOn=false});$("ihint").classList.add("off")}
+function bgmStart(e){if(bgmOn||dropped)return;if(e&&e.target&&e.target.closest&&e.target.closest("#iskip"))return;SFX.unlock();const el=DUST.now();if(el>14.2)return;bgmOn=true;try{BGM.currentTime=Math.max(0,el)}catch(_){}BGM.volume=1;const p=BGM.play();if(p&&p.catch)p.catch(()=>{bgmOn=false});$("ihint").classList.add("off")}
 ["pointerdown","touchend","keydown","click"].forEach(ev=>addEventListener(ev,bgmStart,{capture:true,passive:true}));
 at(13.2,()=>{if(!bgmOn)$("ihint").classList.add("off")});
 /* nhạc và hình luôn khớp nhịp: lúc mới phát (nhạc có thể bắt đầu từ 0 vì chưa tải xong) thì tua nhạc tới đúng chỗ;
@@ -446,8 +446,6 @@ document.addEventListener("visibilitychange",()=>{if(dropped)return;
  if(document.hidden){DUST.hold();document.getAnimations().forEach(a=>{if(a.playState==="running"){a.pause();a._held=1}});SFX.pause();if(bgmOn&&!BGM.paused){BGM.pause();bgmHeld=true}}
  else{DUST.resume();document.getAnimations().forEach(a=>{if(a._held){a._held=0;a.play()}});SFX.play();if(bgmHeld){bgmHeld=false;try{BGM.currentTime=DUST.now()}catch(_){}BGM.play().catch(()=>{})}}});
 function bgmFade(){if(!bgmOn)return;
- /* nhỏ dần bằng WebAudio: iPhone bỏ qua audio.volume nhưng nghe theo gain */
- if(BG.g){try{const t=BG.c.currentTime;BG.g.gain.cancelScheduledValues(t);BG.g.gain.setValueAtTime(BG.g.gain.value,t);BG.g.gain.linearRampToValueAtTime(0,t+1.6);setTimeout(()=>BGM.pause(),1750);return}catch(_){}}
  let v=BGM.volume;const f=setInterval(()=>{v=Math.max(0,v-.05);BGM.volume=v;if(v<=0){clearInterval(f);BGM.pause()}},60)}
 /* kết: chớp sáng, bài Quay Về mở ra từ giữa ảnh bìa rồi thu về thẻ nổi bật */
 function introDrop(){try{parent.postMessage("introDone","*")}catch(_){};if(dropped)return;dropped=true;bgmFade();SFX.stop();$("iskip").classList.remove("on");$("ihint").classList.add("off");

@@ -827,6 +827,33 @@ h2,h3,.tq,#endH,.stt,.hm2{text-wrap:balance}p,.sint,.eleft{text-wrap:pretty}
 html body #artist-sec{padding-top:clamp(48px,7vw,72px);padding-bottom:clamp(48px,7vw,72px)}
 html body #end{padding-top:clamp(40px,6vw,72px)}
 @media(max-width:600px){html body #endActs{display:flex;flex-direction:column;align-items:center;gap:10px}html body #endActs>*{width:min(100%,300px);margin:0}}
+/* v16 câu chuyện */
+.spg .ab{font-size:16px;line-height:1.65;color:#D4DEDA;margin:0 0 14px;max-width:60ch}
+.sgl{display:grid;gap:8px;margin:0 0 18px;max-width:520px}
+.sgl button{display:flex;align-items:center;gap:14px;min-height:64px;padding:8px 14px 8px 8px;border:0;border-radius:16px;background:rgba(7,30,32,.6);color:var(--k-ink);font:inherit;text-align:left;cursor:pointer;transition:background .2s,transform .35s var(--k-spring)}
+.sgl button:hover{background:rgba(7,30,32,.85)}.sgl button:active{transform:scale(.98)}
+.sgl i{width:52px;height:52px;border-radius:10px;background:center/cover;position:relative;flex:none}
+.sgl i::after{content:"";position:absolute;right:-6px;bottom:-6px;width:24px;height:24px;border-radius:50%;background:var(--k-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%23071E20'/%3E%3C/svg%3E") 55% 50%/12px no-repeat}
+.sgl b{display:block;font-size:16px}.sgl em{display:block;font-style:normal;font-size:13px;color:rgba(241,244,242,.62)}
+.fg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:20px;max-width:620px}
+.fg div{background:rgba(7,30,32,.6);border-radius:14px;padding:12px 14px}.fg b{display:block;font:800 24px/1.1 var(--fb)}.fg span{font-size:12px;color:rgba(241,244,242,.62)}
+@media(max-width:520px){.fg{grid-template-columns:1fr 1fr}}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.bcard{display:flex;flex-direction:column;gap:8px;padding:8px 8px 12px;border:0;border-radius:16px;background:rgba(7,30,32,.6);color:var(--k-ink);font:inherit;text-align:left;min-width:0}
+button.bcard{cursor:pointer;transition:background .2s,transform .35s var(--k-spring)}button.bcard:hover{background:rgba(7,30,32,.85)}button.bcard:active{transform:scale(.97)}
+.bph,.ph2{display:grid;place-items:center;background:rgba(241,244,242,.1) center 30%/cover;font:700 18px/1 var(--fb);color:rgba(241,244,242,.62)}
+.bph{width:100%;aspect-ratio:4/3;border-radius:11px}
+.bt2{display:block;padding:0 4px;min-width:0}.bt2 b{display:block;font-size:15px;line-height:1.25;overflow-wrap:anywhere}.bt2 span{display:block;font-size:12px;line-height:1.35;color:rgba(241,244,242,.62);margin-top:2px}
+.spg .lbl{font:700 13px/1 var(--fb);color:rgba(241,244,242,.62);margin:22px 0 10px}
+.spg .team{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:0 14px;margin-bottom:6px;border:0;border-radius:14px;background:rgba(7,30,32,.6);color:var(--k-ink);font:inherit;cursor:pointer;text-align:left}
+.spg .team:hover{background:rgba(7,30,32,.85)}.spg .team b{display:flex;align-items:center;gap:10px;font-size:15px}.spg .team>span{font-size:13px;color:rgba(241,244,242,.62);flex:none}
+.tlg{display:inline-flex;width:34px;flex:none}.tlg i{width:22px;height:22px;border-radius:50%;background:#2a4446 center/cover;box-shadow:0 0 0 2px #0b2426;display:grid;place-items:center;font:700 8px/1 var(--fb);font-style:normal}.tlg i+i{margin-left:-9px}.tlg i.lo{width:28px;height:28px;border-radius:7px;box-shadow:none}
+.scred .jump{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;margin:0 -22px 4px;position:sticky;top:-14px;z-index:2;padding:10px 22px 14px;background:linear-gradient(#0b2224 78%,rgba(11,34,36,0))}.scred .jump::-webkit-scrollbar{display:none}.scred .jump button{flex:none}
+.scred .jump button{height:32px;padding:0 12px;border:0;border-radius:999px;background:rgba(241,244,242,.1);color:var(--k-ink);font:500 13px/1 var(--fb);cursor:pointer}.scred .jump button:hover{background:rgba(241,244,242,.2)}
+.cgx{margin:18px 0 6px;scroll-margin-top:60px}.cgx h4{display:flex;align-items:center;gap:8px;font:700 14px/1.2 var(--fb);color:rgba(241,244,242,.62);margin:0 0 10px}.cgx h4 em{font-style:normal;font-weight:400}
+.cgx .lg{width:24px;height:24px;border-radius:6px;background:center/cover;flex:none}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px 10px}
+.pt{min-width:0}.ph2{width:100%;aspect-ratio:1;border-radius:12px;margin-bottom:6px}.pt .bt2{padding:0}.pt .bt2 b{font-size:13px}.pt .bt2 span{font-size:11.5px}
 /* quay lại từ đầu */
 #loopGo .i{transition:transform .7s cubic-bezier(.6,0,.2,1)}#loopGo.spin .i{transform:rotate(-360deg)}
 @media(prefers-reduced-motion:reduce){html body .cred[open]>:not(summary){animation:none}#loopGo .i{transition:none}}
@@ -1031,6 +1058,9 @@ const ALBUM={
   ga4:"",                 
   revealAfter:8,          
   loopQ:"Liệu ta có quay lại?",   
+  about:["Dự án album \"Liệu Ta Có Quay Lại\" là dự án lớn nhất trong năm 2026 của BENKI. Album lần này là một bước nhảy lớn đối với BENKI sau một khoảng thời gian trau dồi về các kĩ năng sáng tác cũng như thanh nhạc.","Album là câu chuyện về vòng lặp cảm xúc của chàng trai trẻ vẫn mãi chìm đắm trong kỉ niệm và nỗi nhớ về mối tình cũ. Câu chuyện được BENKI và ekip kể ra với nhiều cung bậc cảm xúc từ những nỗi buồn khắc khoải tới những cảm xúc đau đớn mãnh liệt và cả những khoảnh khắc ngỡ như đã chấp nhận buông bỏ.","Đa tầng cảm xúc được bộc lộ thông qua phần âm nhạc đầy màu sắc với các thể loại Pop Ballad, R&B, Hip Hop được bộ đôi producer và mix & master tKay và MKM sáng tạo và xử lý kĩ thuật chỉn chu để mỗi bài hát có một dấu ấn riêng."],
+  singlesLead:"Màu sắc của album đã được hé lộ dần dần qua 3 single:",
+  singles:[[5,"Pop Ballad","s-akt.webp"],[3,"Hip Hop R&B","s-ume.webp"],[13,"Afrobeats","s-arck.webp"]],
   credits:[["Music Producer","tKay"],["Songwriters","BENKI, tKay"],["Vocal Producers","MKM, tKay"],["Mixing & Mastering","MKM\ntKay (Liệu Rằng, Ôm Mơ, In Sâu Tâm Trí)"],["Vocal Arranger","MKM\nMai Xuân Thứ (Anh Không Thể)"],["Voice Dub","Hoàng Khuyết, Kim Thoa"],["Starring","Vinh Quang, Yến Oanh"],["BENKI's Manager","Stacy"],["Stylist","THANKPAIN"],["M.U.A","Nguyễn Thiên"],["Hairstylist","Thảo Trinh"],["Nail Artist","nailbyien.uanh"],["Project Manager, A&R","Bích Phượng"],["Creative Communications","Bích Phượng, joyyrgn, Bibibebe, Minh Nguyên"],["Pinny's Manager","Anna Ngo"],["Pinny's Social Media","Miran"],["Director","Nguyễn Năng Hải An"],["DOP / Cam Op","Thái Đỗ"],["Producer","Phương Linh, Lê Duy"],["AD & Editor","Tuấn Khang"],["Grip / AC","Hải Đăng"],["Gaffer","Dương Trí Hưng"],["Set Design","An Hòa, Hanni Cao, Lê Ngọc Trinh"],["BTS","Duy Béo"],["Typo","aintnowayback"],["Photo","Phan Minh Tài"],["Lighting","Ngọc Vương, Trường Thành"],["Distribution & Social Media Support","MMusic Records"],["YouTube Channel Optimisation","METUB"]],
   introFromTop:false,      /* bài đầu sau intro cũng phát đoạn hay nhất 30 giây */
   intro:{on:true,bpm:100,  
@@ -1661,27 +1691,50 @@ function fmBar(t,d){const b=$("fbar");if(!b||b.classList.contains("on"))return;c
  D.innerHTML='<div class="sbars" id="sbars"></div><div class="shead"><span id="sNo"></span><button class="x" id="sX" type="button" aria-label="Đóng"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div><div class="spages" id="spages"></div><div class="snav"><button class="ghost" id="sPrev" type="button">Trước</button><button class="btn" id="sNext" type="button">Tiếp</button></div>';
  document.body.appendChild(D);
  const pages=[],names=[];const add=(name,el)=>{el.classList.add("spg");$("spages").appendChild(el);pages.push(el);names.push(name)};
- // 1. câu hỏi bắt đầu (chỉ hiện khi đã có chữ)
- if(ALBUM.storyIntro){const p=document.createElement("div");p.innerHTML='<h3>'+esc(ALBUM.storyQ||"Album này bắt đầu từ đâu?")+'</h3><p class="sint"></p>';p.querySelector(".sint").textContent=ALBUM.storyIntro;add("Câu hỏi bắt đầu",p)}
- // 2. những người cùng làm: ảnh lật, BENKI, giới thiệu, người góp giọng (chạm là xem trọn bài của họ)
- {const p=document.createElement("div");p.innerHTML='<h3>Behind The Album</h3>';const a2=sec.querySelector(".art2");if(a2)p.appendChild(a2);
-  const ppl=document.createElement("div");ppl.className="ppl";const mp=new Map();
-  TRACKS.forEach((t,i)=>{const m=/ft\.\s*(.+)$/i.exec(t.artist||"");if(!m)return;m[1].split(/,|&| x /).map(x=>x.trim()).filter(Boolean).forEach(nm=>{if(!mp.has(nm))mp.set(nm,[]);mp.get(nm).push(i)})});
-  const prod=(ALBUM.credits||[]).find(c=>/^music producer$/i.test(c[0]));
-  if(prod){const b=document.createElement("div");b.className="pp";b.innerHTML='<div><b></b><span>Producer cả album</span></div>';b.querySelector("b").textContent=prod[1];ppl.appendChild(b)}
-  mp.forEach((idx,nm)=>{const b=document.createElement("button");b.type="button";b.className="pp";b.innerHTML='<div><b></b><span></span></div><em aria-hidden="true"><svg class="i"><use href="#i-play"/></svg></em>';b.querySelector("b").textContent=nm;b.querySelector("span").textContent=idx.map(i=>TRACKS[i].title).join(" · ");
-   b.setAttribute("aria-label","Xem trọn bài "+TRACKS[idx[0]].title+" cùng "+nm);b.onclick=()=>{track("story_person",{name:nm});closeStory(true);setTimeout(()=>openFM(idx[0]),60)};ppl.appendChild(b)});
-  if(ppl.children.length)p.appendChild(ppl);add("Behind The Album",p)}
- // 3. credit: chia nhóm, từng bài gập lại
- {const A=ALBUM.credits||[];if(A.length||TRACKS.some(t=>t.credit)){const p=document.createElement("div");p.innerHTML='<h3>Credits</h3>';
-  const G=[["Music",/music producer|vocal producer|songwrit|mix|master|arrang/i],["Voice Dub",/voice/i],["Cast",/starring/i],["XUANVE CREATIVE · Full album",/^director|^dop|^producer$|editor|grip|gaffer|set design|^bts|^typo|^stylist$/i],["BENKI Team",/m\.u\.a|hair|nail/i],["Zoo Production House",/^photo$|^lighting/i],["Pinny Team",/^pinny/i],["Creative Communications",/creative comm/i],["Project",/manager|project/i],["MV",/^mv\b/i],["MMusic Records",/distribution/i],["METUB",/youtube/i],["Khác",/./]];
-  const grp=G.map(g=>[g[0],[]]);A.forEach(c=>{const k=G.findIndex(g=>g[1].test(c[0]));grp[k][1].push(c)});
-  grp.forEach(([gn,list])=>{if(!list.length)return;const d=document.createElement("div");d.className="cgrp";const h=document.createElement("h4");h.textContent=gn==="MV"?list[0][0]:gn;d.appendChild(h);const dl=document.createElement("dl");
-   list.forEach(([k,v])=>{const w=document.createElement("div"),t=document.createElement("dt"),dd=document.createElement("dd");t.textContent=gn==="MV"?"":k;dd.textContent=v;if(t.textContent)w.appendChild(t);w.appendChild(dd);dl.appendChild(w)});d.appendChild(dl);p.appendChild(d)});
-  if(TRACKS.some(t=>t.credit)){const d=document.createElement("div");d.className="cgrp";d.innerHTML='<h4>Track by Track</h4>';
-   TRACKS.forEach((t,i)=>{if(!t.credit)return;const a=document.createElement("div");a.className="cacc";a.innerHTML='<button type="button" aria-expanded="false"><span></span><i aria-hidden="true"></i></button><div class="cbd"><div><p></p></div></div>';a.querySelector("span").textContent=pad(i+1)+" · "+t.title;a.querySelector("p").textContent=t.credit;
+ const PP=f=>f?"ppl/"+f+".webp":"";
+ const ini=n=>n.replace(/[^\p{L}\p{N} ]/gu,"").split(/\s+/).filter(Boolean).map(w=>w[0]).join("").slice(0,2).toUpperCase()||"·";
+ const playT=i=>{track("story_play",{track:i+1});closeStory(true);setTimeout(()=>openFM(i),60)};
+ const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+ const photo=(cls,f,name)=>{const d=el("span",cls);if(f)d.style.backgroundImage="url("+PP(f)+")";else d.textContent=ini(name);d.setAttribute("aria-hidden","true");return d};
+ const G16=[["Music","",[["BENKI","Artist · Songwriter","benki"],["tKay","Music Producer · Songwriter · Vocal Producer","tkay"],["MKM","Mixing & Mastering · Vocal Producer · Vocal Arranger","mkm"],["Mai Xuân Thứ","Vocal Arranger · Anh Không Thể","mai-xuan-thu"]]],
+  ["Featuring","",[["Dewie","Em Vẫn Thế","dewie",2],["Pinny","U Mê · Liệu Ta Có Quay Lại","pinny",3],["SEANPOET","Tưởng Tượng","seanpoet",4],["Fishy","Anh Không Thể","fishy",5],["Darki","Còn Lại Gì","darki",6],["Nuilillaw","Yêu Từ Đầu","nuilillaw",11],["Winno","Ai Rồi Cũng Khác","winno",13]]],
+  ["Voice Dub","",[["Hoàng Khuyết","Voice Dub","hoang-khuyet"],["Kim Thoa","Voice Dub","kim-thoa"]]],
+  ["Cast","",[["Vinh Quang","Starring","benki"],["Yến Oanh","Starring","yen-oanh"]]],
+  ["XUANVE CREATIVE","Full album",[["Nguyễn Năng Hải An","Director","nguyennanghaian"],["Thái Đỗ","DOP / Cam Op","thai-do"],["Phương Linh","Producer","phuong-linh"],["Lê Duy","Producer","le-duy"],["Tuấn Khang","AD & Editor","tuan-khang"],["Hải Đăng","Grip / AC","hai-dang"],["Dương Trí Hưng","Gaffer","tri-hung"],["An Hòa","Set Design","an-hoa"],["Hanni Cao","Set Design","hanni-cao"],["Lê Ngọc Trinh","Set Design","le-ngoc-trinh"],["Duy Béo","BTS","duy-beo"],["aintnowayback","Typo","aintnowayback"],["THANKPAIN","Stylist","thankpain"]],"xuanve"],
+  ["BENKI Team","",[["Nguyễn Thiên","M.U.A","nguyen-thien"],["Thảo Trinh","Hairstylist","thao-trinh"],["nailbyien.uanh","Nail Artist","nailbyien"]]],
+  ["Zoo Production House","",[["Phan Minh Tài","Photo","phan-minh-tai"],["Ngọc Vương","Lighting","ngoc-vuong"],["Trường Thành","Lighting","truong-thanh"]],"zoo"],
+  ["Pinny Team","",[["Anna Ngo","Pinny's Manager","anna-ngo"],["Miran","Pinny's Social Media","miran"]]],
+  ["Creative Communications","",[["Bích Phượng","Creative Communications",""],["joyyrgn","Creative Communications",""],["Bibibebe","Creative Communications",""],["Minh Nguyên","Creative Communications",""]]],
+  ["Project","",[["Stacy","BENKI's Manager",""],["Bích Phượng","Project Manager, A&R",""]]],
+  ["MMusic Records","",[["MMusic Records","Distribution & Social Media Support","mmusic"]]],
+  ["METUB","",[["METUB","YouTube Channel Optimisation","metub"]]]];
+ const gid=n=>"cg-"+n.toLowerCase().replace(/[^a-z0-9]+/g,"-");
+ // 1. About The Album
+ {const p=el("div","sabout");p.appendChild(el("h3",null,"About The Album"));
+  const A=ALBUM.about||[];A.forEach((t,i)=>{p.appendChild(el("p","ab",t));if(i===0&&ALBUM.singles){p.appendChild(el("p","ab",ALBUM.singlesLead||""));const g=el("div","sgl");
+   ALBUM.singles.forEach(([i2,genre,cov])=>{const b=el("button");b.type="button";const c=el("i");c.style.backgroundImage="url("+cov+")";c.setAttribute("aria-hidden","true");const tx=el("span");tx.append(el("b",null,TRACKS[i2].title),el("em",null,genre));b.append(c,tx);b.setAttribute("aria-label","Xem trọn bài "+TRACKS[i2].title);b.onclick=()=>playT(i2);g.appendChild(b)});p.appendChild(g)}});
+  const fg=el("div","fg");[[String(n),"tracks"],[ALBUM.releaseShort||"10.12","2026 release"],["8","voices"],["40+","people"]].forEach(([b,t])=>{const d=el("div");d.append(el("b",null,b),el("span",null,t));fg.appendChild(d)});p.appendChild(fg);
+  add("About The Album",p)}
+ // 2. Behind The Album: 10 thẻ cùng cỡ + các đội
+ {const p=el("div","sbehind");p.appendChild(el("h3",null,"Behind The Album"));const g=el("div","bgrid");
+  const B=[["BENKI","Artist · Songwriter","benki"],["tKay","Music Producer · Songwriter · Vocal Producer","tkay"],["MKM","Mixing & Mastering · Vocal Producer · Vocal Arranger","mkm"]].concat(G16[1][2]);
+  B.forEach(([nm,r,f,ti])=>{const b=el(ti!=null?"button":"div","bcard");if(ti!=null){b.type="button";b.setAttribute("aria-label","Xem trọn bài "+TRACKS[ti].title+" cùng "+nm);b.onclick=()=>playT(ti)}
+   const tx=el("span","bt2");tx.append(el("b",null,nm),el("span",null,r));b.append(photo("bph",f,nm),tx);g.appendChild(b)});p.appendChild(g);
+  p.appendChild(el("p","lbl","Teams"));
+  [[4,"xuanve"],[5,null],[6,"zoo"],[7,null],[8,null]].forEach(([k,logo])=>{const [nm,,list]=G16[k];const b=el("button","team");b.type="button";const l=el("span","tlg");
+   if(logo){const i=el("i");i.style.backgroundImage="url("+PP(logo)+")";i.className="lo";l.appendChild(i)}else list.slice(0,2).forEach(x=>{const i=el("i");if(x[2])i.style.backgroundImage="url("+PP(x[2])+")";else i.textContent=ini(x[0]);l.appendChild(i)});
+   const t=el("b");t.append(l,document.createTextNode(nm));b.append(t,el("span",null,list.length+" people ›"));b.onclick=()=>{go(pages.length-1);setTimeout(()=>{const tg=$(gid(nm));if(tg)tg.scrollIntoView({block:"start",behavior:V13RM.matches?"auto":"smooth"})},380)};p.appendChild(b)});
+  add("Behind The Album",p)}
+ // 3. Credits: ai cũng một ô ảnh cùng cỡ
+ {const p=el("div","scred");p.appendChild(el("h3",null,"Credits"));const j=el("div","jump");p.appendChild(j);
+  G16.forEach(([nm,sub,list,logo])=>{const c=el("button");c.type="button";c.textContent=nm;c.onclick=()=>{const tg=$(gid(nm));if(tg)p.scrollTo({top:tg.offsetTop-12,behavior:V13RM.matches?"auto":"smooth"})};j.appendChild(c);
+   const d=el("div","cgx");d.id=gid(nm);const h=el("h4");if(logo){const i=el("i","lg");i.style.backgroundImage="url("+PP(logo)+")";h.appendChild(i)}h.appendChild(document.createTextNode(nm));if(sub)h.appendChild(el("em",null," · "+sub));d.appendChild(h);
+   const gr=el("div","pg");list.forEach(([n2,r,f])=>{const t=el("div","pt");const tx=el("span","bt2");tx.append(el("b",null,n2),el("span",null,r));t.append(photo("ph2",f,n2),tx);gr.appendChild(t)});d.appendChild(gr);p.appendChild(d)});
+  if(TRACKS.some(t=>t.credit)){const d=el("div","cgx");d.appendChild(el("h4",null,"Track by Track"));
+   TRACKS.forEach((t,i)=>{if(!t.credit)return;const a=el("div","cacc");a.innerHTML='<button type="button" aria-expanded="false"><span></span><i aria-hidden="true"></i></button><div class="cbd"><div><p></p></div></div>';a.querySelector("span").textContent=pad(i+1)+" · "+t.title;a.querySelector("p").textContent=t.credit;
     a.querySelector("button").onclick=e=>{const on=!a.classList.contains("on");a.classList.toggle("on",on);e.currentTarget.setAttribute("aria-expanded",on)};d.appendChild(a)});p.appendChild(d)}
-  add("Credits",p)}}
+  add("Credits",p)}
+ {const a2=sec.querySelector(".art2");if(a2)a2.hidden=true}
  const old=sec.querySelector("h2");if(old)old.hidden=true;const oc=$("cred");if(oc)oc.hidden=true;
  $("sbars").innerHTML=pages.map(()=>"<i><b></b></i>").join("");
  let at=0,pushed=false;

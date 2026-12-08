@@ -854,6 +854,7 @@ button.bcard{cursor:pointer;transition:background .2s,transform .35s var(--k-spr
 .cgx .lg{width:24px;height:24px;border-radius:6px;background:center/cover;flex:none}
 .pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px 10px}
 .pt{min-width:0}.ph2{width:100%;aspect-ratio:1;border-radius:12px;margin-bottom:6px}.pt .bt2{padding:0}.pt .bt2 b{font-size:13px}.pt .bt2 span{font-size:11.5px}
+html body #clamp{max-height:none!important;-webkit-line-clamp:unset!important;display:block!important;-webkit-mask:none!important;mask:none!important}html body #more{display:none!important}html body #desc{text-wrap:pretty}
 /* quay lại từ đầu */
 #loopGo .i{transition:transform .7s cubic-bezier(.6,0,.2,1)}#loopGo.spin .i{transform:rotate(-360deg)}
 @media(prefers-reduced-motion:reduce){html body .cred[open]>:not(summary){animation:none}#loopGo .i{transition:none}}
@@ -1040,7 +1041,7 @@ function filmsInit(){if(V13RM.matches||FILM)return;document.body.appendChild(FIL
 function filmsFresh(){const k=innerWidth+"x"+innerHeight;if(FILMH.dataset.sz===k||(FILM&&FILM.busy)||(WRAP&&WRAP.busy))return;FILMH.dataset.sz=k;FILMH.innerHTML="";FILM=WRAP=null;filmsInit()}
 const ALBUM={
   title:"Liệu Ta Có Quay Lại", artist:"BENKI",
-  desc:"Album là câu chuyện về vòng lặp cảm xúc của chàng trai trẻ vẫn mãi chìm đắm trong kỉ niệm và nỗi nhớ về mối tình cũ.",
+  byline:"BENKI 1st Album",meta:"15 Tracks · 10.12.2026",desc:"Album Liệu Ta Có Quay Lại kể về một chàng trai cứ tự nhốt mình trong vòng lặp của chính anh, không dám bước ra để đối diện với con người thật của mình và đương đầu với những lỗi lầm đã qua. 15 bài hát cũng là nơi anh gom lại từng mảnh ký ức mình đã quên suốt cả hành trình.",
   release:"2026-12-10",
   player:"youtube",          
   previewSec:30,          
@@ -1110,7 +1111,7 @@ let listenS=0,listenSent=0;
 addEventListener("visibilitychange",()=>{if(document.hidden&&listenS-listenSent>=1){track("listen_time",{seconds:Math.round(listenS-listenSent)});listenSent=listenS}});
 document.title=ALBUM.title+" – "+ALBUM.artist;
 {const gap=()=>{const sc=scs[hc],b=sc&&sc.querySelector(".acts"),h=document.querySelector(".hs .hln");if(!b||!h||LQ.matches)return;const d=b.getBoundingClientRect().bottom-(h.getBoundingClientRect().top-18);if(d>1){const x=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--xr"))||0;if(x<400){document.documentElement.style.setProperty("--xr",(x+d)+"px");requestAnimationFrame(gap)}}};
-const fit=()=>{const a=$("alk");const im=a.querySelector("img");document.documentElement.style.setProperty("--alkB",(a.offsetTop+a.offsetHeight)+"px");document.documentElement.style.setProperty("--alkO","0px");try{v13fit();render()}catch(_){}};addEventListener("resize",fit);setTimeout(fit,0);try{new ResizeObserver(fit).observe($("alk"))}catch(_){};const L='<img class="tl" src="title.webp" srcset="title-s.webp 600w, title.webp 1000w" sizes="(max-width:700px) 82vw, 440px" width="1000" height="366" alt="'+ALBUM.title.replace(/[<>&"]/g,"")+'" decoding="async">';$("title").innerHTML=L;$("alkT").innerHTML=L}$("alkA").textContent="Album của "+ALBUM.artist;$("artist").textContent=ALBUM.artist;$("ameta").textContent=n+" bài"+(relD?". Phát hành "+relD:"");
+const fit=()=>{const a=$("alk");const im=a.querySelector("img");document.documentElement.style.setProperty("--alkB",(a.offsetTop+a.offsetHeight)+"px");document.documentElement.style.setProperty("--alkO","0px");try{v13fit();render()}catch(_){}};addEventListener("resize",fit);setTimeout(fit,0);try{new ResizeObserver(fit).observe($("alk"))}catch(_){};const L='<img class="tl" src="title.webp" srcset="title-s.webp 600w, title.webp 1000w" sizes="(max-width:700px) 82vw, 440px" width="1000" height="366" alt="'+ALBUM.title.replace(/[<>&"]/g,"")+'" decoding="async">';$("title").innerHTML=L;$("alkT").innerHTML=L}$("alkA").textContent="Album của "+ALBUM.artist;$("artist").textContent=ALBUM.byline||ALBUM.artist;$("ameta").textContent=ALBUM.meta||(n+" bài"+(relD?". Phát hành "+relD:""));
 {const T=ALBUM.title.toUpperCase().split(" "),h=Math.ceil(T.length/2);$("wmT").innerHTML='<img src="title-s.webp" width="600" height="220" alt="'+esc(ALBUM.title)+'" decoding="async">';$("wmA").textContent=ALBUM.artist;$("wm").setAttribute("aria-label","Album "+ALBUM.title+" của "+ALBUM.artist)}$("progT").textContent=n;
 $("desc").textContent=ALBUM.desc;$("an").textContent=ALBUM.artist;$("bio").textContent=ALBUM.bio;$("thanks").textContent=ALBUM.thanks;
 (()=>{const A=ALBUM.credits||[],dl=$("credA"),ol=$("credT");if(!A.length&&!TRACKS.some(t=>t.credit)){$("cred").hidden=true;return}

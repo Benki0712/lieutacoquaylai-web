@@ -261,7 +261,7 @@ const CY=.42,coverGeo=()=>{const {W,H}=DUST.stage(),wide=W>H;
  const C=wide?Math.min(H*.5,W*.5,540):Math.min(W*.8,H*.46,540),fq=Math.min(38,C*.13),cy=wide?H*.47-(C+5.1*fq)/2+C/2:H*CY;
  return{C,cy,fq,wide,top:cy-C/2,bottom:cy+C/2}};
 const EMB=window.parent!==window;if(EMB)document.documentElement.classList.add("emb");let GO=null,GOQ=false;
-addEventListener("message",e=>{if(e.data!=="go"||GOQ)return;GOQ=true;document.documentElement.classList.add("go");try{bgmFade()}catch(_){};if(GO)GO()});
+addEventListener("message",e=>{if(e.data!=="go"||GOQ)return;GOQ=true;try{const F=$("pcFull"),g=window.PLATE,cs=getComputedStyle(F);if(g)parent.postMessage({t:"plate",IMG:g.IMG,Pw:g.Pw,Ph:g.Ph,px:g.px,py:g.py,W:innerWidth,H:innerHeight,m:cs.transform,o:cs.transformOrigin},"*")}catch(_){}document.documentElement.classList.add("go");try{bgmFade()}catch(_){};if(GO)GO()});
 const PIECES=(()=>{const X=$("pcX"),GR=$("pcGrid"),SG=$("pcStage"),NN=TRACKS.length,COLS=3,ROWS=5,COVER=ALBUM.cover;
  const RMq=matchMedia("(prefers-reduced-motion: reduce)").matches;
  let tiles=[],t0=0,Q=[],ended=false,fin=null,G={},placed=0,tilt=1,tiltTo=1,shake=0,full=false,revealing=false;
@@ -311,6 +311,7 @@ const PIECES=(()=>{const X=$("pcX"),GR=$("pcGrid"),SG=$("pcStage"),NN=TRACKS.len
   Object.assign(k.style,{backgroundImage:"url("+g.IMG+")",backgroundSize:g.Pw+"px "+g.Ph+"px",backgroundPosition:(g.px-c*g.w)+"px "+(g.py-r*g.h)+"px"})}
  function plate(on){const F=$("pcFull"),g=FG;Object.assign(F.style,on?{backgroundImage:"url("+g.IMG+")",backgroundRepeat:"no-repeat",backgroundSize:g.Pw+"px "+g.Ph+"px",backgroundPosition:g.px+"px "+g.py+"px"}:{backgroundImage:"none"})}
  function expand(){full=true;const g=FG=geo(),{W,H,w,h}=g,r0=GR.getBoundingClientRect(),Co=r0.width,a=Co/COLS,b=Co/ROWS,cx=W/2,cy=H/2,sx=a/w,sy=b/h;
+  window.PLATE=g;
   const F=$("pcFull");F.innerHTML="";FT=[];
   for(let i=0;i<NN;i++){const c=i%COLS,r=(i/COLS)|0,e=document.createElement("div");e.className="fp";
    const f=document.createElement("i"),k=document.createElement("i");f.className="ff";k.className="fb";
@@ -327,7 +328,7 @@ const PIECES=(()=>{const X=$("pcX"),GR=$("pcGrid"),SG=$("pcStage"),NN=TRACKS.len
   const t1=now();at(t1+(FAST?1.5:2.13),()=>plate(true));
   at(t1+2,()=>F.animate([{transform:"scale(1)"},{transform:"scale(1.06)"}],{duration:6000,easing:"cubic-bezier(.25,.6,.3,1)",fill:"forwards"}))}
  /* xoay máy khi ảnh bìa đang kín màn hình: cho các mảnh về đúng chỗ theo khung mới */
- addEventListener("resize",()=>{if(!full||revealing||!FT.length)return;FG=geo();FT.forEach(t=>{t.e.getAnimations().forEach(a=>a.finish());place(t,FG)});if($("pcFull").style.backgroundImage!=="none"&&$("pcFull").style.backgroundImage)plate(true)});
+ addEventListener("resize",()=>{if(!full||revealing||!FT.length)return;FG=geo();window.PLATE=FG;FT.forEach(t=>{t.e.getAnimations().forEach(a=>a.finish());place(t,FG)});if($("pcFull").style.backgroundImage!=="none"&&$("pcFull").style.backgroundImage)plate(true)});
  /* biến ảo vào bài đầu: các mảnh lật tiếp theo làn sóng chéo, lộ ra video phía sau */
  function reveal(){revealing=true;plate(false);FT.forEach(({e,c,r})=>{
   const an=e.animate([{transform:"translate(0px,0px) scale(1,1) rotateY(180deg) rotateZ(0deg)"},{transform:"translate(0px,0px) scale(.9,.9) rotateY(270deg) rotateZ(0deg)"}],{duration:FAST?560:720,delay:(c+r)*(FAST?60:85),easing:"cubic-bezier(.55,0,.75,.2)",fill:"forwards"});

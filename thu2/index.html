@@ -941,7 +941,7 @@ const ALBUM={
   desc:"15 câu chuyện, bắt đầu bằng một câu hỏi ở \"Liệu Rằng\" và khép lại ở \"In Sâu Tâm Trí\". Ở giữa là im lặng, u mê, những lần quay về và những lần phải đi. Nghe hết để tự trả lời: liệu ta có quay lại?",
   release:"2026-12-10",
   player:"youtube",          
-  previewSec:25,          
+  previewSec:30,          
   previewStart:45,        
   hintMs:4000,            
   picks:[8,11,6],        
@@ -1028,7 +1028,7 @@ function segs(cx,r,w,set){let s="";const g=Math.min(.16,.9/n);for(let i=0;i<n;i+
   const p=a=>(cx+r*Math.cos(a)).toFixed(2)+" "+(cx+r*Math.sin(a)).toFixed(2);
   s+='<path class="seg'+(set.has(i)?" h":"")+'" stroke-width="'+w+'" stroke-linecap="round" d="M'+p(a0)+" A"+r+" "+r+" 0 0 1 "+p(a1)+'"/>'}return s}
 const PREV=ALBUM.previewSec||25,PSTART=ALBUM.previewStart==null?45:ALBUM.previewStart;
-const FULL=TAP;let NEEDTAP=false;
+const FULL=false; /* bên ngoài (highlight, tracklist) luôn phát đoạn 30 giây, kể cả iPhone; nghe trọn bài thì bấm "Xem đầy đủ" */let NEEDTAP=false;
 const tStart=i=>YT?(TRACKS[i].start!=null&&TRACKS[i].start!==""?+TRACKS[i].start:PSTART):0;
 const YTO="https://www.youtube.com",MPE=$("mp"),MPH=$("mph"),MPB=$("mpb");
 let want=null,owner=null,modal=false,uPause=false,INTRO=!!(ALBUM.intro&&ALBUM.intro.on);

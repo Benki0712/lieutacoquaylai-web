@@ -266,6 +266,7 @@ const CY=.42,coverGeo=()=>{const {W,H}=DUST.stage(),wide=W>H;
  return{C,cy,fq,wide,top:cy-C/2,bottom:cy+C/2}};
 const EMB=window.parent!==window;if(EMB)document.documentElement.classList.add("emb");let GO=null,GOQ=false;
 addEventListener("message",e=>{if(e.data!=="go"||GOQ)return;GOQ=true;try{const F=$("pcFull"),g=window.PLATE,cs=getComputedStyle(F);if(g)parent.postMessage({t:"plate",IMG:g.IMG,Pw:g.Pw,Ph:g.Ph,px:g.px,py:g.py,W:innerWidth,H:innerHeight,m:cs.transform,o:cs.transformOrigin},"*")}catch(_){}document.documentElement.classList.add("go");try{bgmFade()}catch(_){};if(GO)GO()});
+const VIDP=matchMedia("(prefers-reduced-motion: reduce)").matches?Promise.resolve(""):fetch("bgv/mosaic.mp4").then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)).catch(()=>"bgv/mosaic.mp4");
 const PIECES=(()=>{const X=$("pcX"),GR=$("pcGrid"),SG=$("pcStage"),NN=TRACKS.length,COLS=3,ROWS=5,COVER=ALBUM.cover;
  const RMq=matchMedia("(prefers-reduced-motion: reduce)").matches;
  let tiles=[],t0=0,Q=[],ended=false,fin=null,G={},placed=0,tilt=1,tiltTo=1,shake=0,full=false,revealing=false;
@@ -276,7 +277,7 @@ const PIECES=(()=>{const X=$("pcX"),GR=$("pcGrid"),SG=$("pcStage"),NN=TRACKS.len
   GR.querySelector(".pcs").innerHTML=Array.from({length:NN},(_,i)=>{const c=i%COLS,r=(i/COLS)|0;
    return '<div class="pc" style="width:'+G.tw+'px;height:'+G.th+'px"><i class="f" style="background-image:url('+COVER+');background-size:'+G.C+'px '+G.C+'px;background-position:'+(-c*G.tw)+'px '+(-r*G.th)+'px"></i><i class="b"><canvas width="200" height="120"></canvas><em>'+pad(i+1)+'</em></i></div>'}).join("");
   tiles=[...GR.querySelectorAll(".pc")].map((el,i)=>{const b=el.querySelector(".b"),cv=b.querySelector("canvas");return{el,i,c:i%COLS,r:(i/COLS)|0,go:-1,landed:false,x:0,y:0,z:0,s:1,ry:0,b,cv,cx:cv.getContext("2d"),von:false}});
-  if(!RMq&&!VID){VID=document.createElement("video");VID.muted=true;VID.defaultMuted=true;VID.loop=true;VID.playsInline=true;VID.setAttribute("playsinline","");VID.setAttribute("muted","");VID.preload="auto";VID.src="bgv/mosaic.mp4";VID.play().catch(()=>{})}}
+  if(!RMq&&!VID){VID=document.createElement("video");VID.muted=true;VID.defaultMuted=true;VID.loop=true;VID.playsInline=true;VID.setAttribute("playsinline","");VID.setAttribute("muted","");VID.preload="auto";const V=VID;VIDP.then(u=>{V.src=u;V.play().catch(()=>{})})}}
  /* mỗi mảnh mang video của bài tương ứng (1 video lưới 4x4 cho cả 15 bài); mảnh đáp xuống thì hiện phần ảnh bìa */
  let VID=null;function vidDraw(){if(!VID||VID.readyState<2||VID.paused)return;tiles.forEach(p=>{if(p.landed)return;try{p.cx.drawImage(VID,(p.i%4)*320,((p.i/4)|0)*192,320,192,0,0,200,120)}catch(_){return}if(!p.von){p.von=true;p.b.classList.add("vid")}})}
  let oA=0;

@@ -1626,8 +1626,8 @@ function clipLayer(host){if(!CLIP_OK)return{set(){},vis(){}};const w=document.cr
     /* tải sẵn bài kế bên để đổi bài là có nền ngay */setTimeout(()=>{if(cur===i)[i+1,i-1].forEach(j=>{if(j>=0&&j<TRACKS.length)blobUrl(U(j))})},1500)};e.src=src;e.load()})},
   vis(on){seen=on;if(on&&pend>=0){const j=pend;pend=-1;API.set(j)}v.forEach(e=>{if(on&&e.classList.contains("on"))play(e);else if(!on)e.pause()})}};return API}
 const CB={hl:clipLayer($("bgh")),ring:clipLayer($("bgt"))};
-if(CLIP_OK&&"IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(x=>{const b=x.target.id==="bgh"?CB.hl:CB.ring;b.vis(x.isIntersecting&&!document.hidden)}),{threshold:0});io.observe($("bgh"));io.observe($("bgt"));
- document.addEventListener("visibilitychange",()=>{if(document.hidden){CB.hl.vis(false);CB.ring.vis(false)}else{const vh=innerHeight;[["bgh",CB.hl],["bgt",CB.ring]].forEach(([id,b])=>{const r=$(id).getBoundingClientRect();b.vis(r.bottom>0&&r.top<vh)})}})}
+if(CLIP_OK&&"IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(x=>{const b=x.target.id==="bgh"?CB.hl:CB.ring;b.vis(x.isIntersecting&&!document.hidden&&!(INTRO&&b===CB.ring))}),{threshold:0});io.observe($("bgh"));io.observe($("bgt"));
+ window.clipRecheck=()=>{if(document.hidden){CB.hl.vis(false);CB.ring.vis(false)}else{const vh=innerHeight;[["bgh",CB.hl],["bgt",CB.ring]].forEach(([id,b])=>{const r=$(id).getBoundingClientRect();b.vis(r.bottom>0&&r.top<vh&&!(INTRO&&b===CB.ring))})}};document.addEventListener("visibilitychange",clipRecheck)}
 const RB=[0,1].map(()=>{const d=document.createElement("div");d.className="sub";d.style.opacity="0";$("bgt").appendChild(d);return d});let rbI=0,rbT=0,rbS=-1;
 function ringBg(s){CB.ring.set(s);clearTimeout(rbT);rbT=setTimeout(()=>{if(s===rbS)return;rbS=s;rbI^=1;const d=RB[rbI];softBg(d,thumbOf(s),200+s*2);d.style.opacity="1";RB[rbI^1].style.opacity="0"},380)}
 function select(s){sel=s;if(s!==rStay)rStay=-1;ringNu(99);ringBg(s);$("sn").textContent=pad(s+1)+"/"+n;$("rlt").textContent="0:00";$("stt").textContent=TRACKS[s].title;$("sa").textContent=TRACKS[s].artist||"";
@@ -1795,7 +1795,7 @@ const INTRO_MOD=!INTRO?null:(()=>{
  function fadeOut(cb){if(done)return;done=true;FX.style.opacity=0;const B=$("introBg");B.style.opacity=0;setTimeout(()=>{FX.hidden=true;B.hidden=true;cb&&cb()},900);/* giữ khung intro thêm chút để nhạc intro kịp nhỏ dần đè lên nhạc bài */setTimeout(()=>{IF.src="about:blank"},1900)}
  return{start,burst,fadeOut,gateOpen,fail,unlock(){},setMute(){},get phase(){return posted?2:1},get audioOn(){return true},set onAudio(f){onAud=f},get stats(){return{}}};
 })();
-function introSkipNoVideo(){M.introWait=false;M.introCue=false;MPE.classList.remove("full","introwait");MPE.style.transform="";INTRO_MOD.fadeOut(()=>{INTRO=false;document.documentElement.classList.remove("intro");resume();try{welcomeBack()}catch(_){};hlPlay()})}
+function introSkipNoVideo(){M.introWait=false;M.introCue=false;MPE.classList.remove("full","introwait");MPE.style.transform="";INTRO_MOD.fadeOut(()=>{INTRO=false;document.documentElement.classList.remove("intro");try{window.clipRecheck&&setTimeout(clipRecheck,300)}catch(_){};resume();try{welcomeBack()}catch(_){};hlPlay()})}
 $("igGo").onclick=()=>introSkipNoVideo();$("hlB").onclick=()=>{if($("hlB").classList.contains("nu")){nuTick(99);track("hl_nextup");hlGo(1);return}revQuiet();$("tracks").scrollIntoView({behavior:"smooth",block:"start"});track("hl_to_album")};
 function introSnd(){if(INTRO_MOD&&!M.dropped)setMut(!(want!==false&&INTRO_MOD.audioOn))}
 function introReady(){const go=()=>{M.introWait=true;if(YT)setInv(true);fontsRest();imgsGo();INTRO_MOD.gateOpen()};if(YT&&!M.got){ytGo();const w=setInterval(()=>{if(M.got){clearInterval(w);go()}},150)}else go()}
@@ -1820,7 +1820,7 @@ function introMorph(){M.introCue=false;MPE.classList.remove("reveal");MPE.style.
     M.box.x=r.left+scrollX;M.box.y=r.top+scrollY;M.box.s=sc;
     const rt=setInterval(()=>{const t=M.tgt||tgt;if(!t.isConnected)return;const q=t.getBoundingClientRect(),x=q.left+scrollX,y=q.top+scrollY,s=q.width/w;
       if(Math.abs(x-M.box.x)>1.5||Math.abs(y-M.box.y)>1.5||Math.abs(s-M.box.s)>.005){M.box.x=x;M.box.y=y;M.box.s=s;MPE.style.transform="translate3d("+x+"px,"+y+"px,0) scale("+s+")"}},120);
-    INTRO_MOD.fadeOut(()=>{clearInterval(rt);MPE.style.transition="";M.freeze=false;INTRO=false;document.documentElement.classList.remove("intro");resume();if(M.introCued&&owner==="hl"){M.introCued=false;hlPlay()}lyLight(scs[hc]);welcomeBack();track("intro_done")})}))}
+    INTRO_MOD.fadeOut(()=>{clearInterval(rt);MPE.style.transition="";M.freeze=false;INTRO=false;document.documentElement.classList.remove("intro");try{window.clipRecheck&&setTimeout(clipRecheck,300)}catch(_){};resume();if(M.introCued&&owner==="hl"){M.introCued=false;hlPlay()}lyLight(scs[hc]);welcomeBack();track("intro_done")})}))}
 function startSite(){owner="hl";
   if(!INTRO){fontsRest();imgsGo();setMut(want!==true);hlPlay();welcomeBack();return}
   document.documentElement.classList.add("intro");want=true;
@@ -1850,7 +1850,7 @@ function cardNow(){M.introCue=false;MPE.classList.remove("reveal","full");MPE.st
  MPE.style.width=w+"px";MPE.style.height=h+"px";M.box.w=w;M.box.h=h;M.box.rg=false;sizeFrame();
  const put=()=>{const t=M.tgt||tgt;if(!t.isConnected)return;const q=t.getBoundingClientRect(),X=q.left+scrollX,Y=q.top+scrollY,S=q.width/w;M.box.x=X;M.box.y=Y;M.box.s=S;MPE.style.transform="translate3d("+X+"px,"+Y+"px,0) scale("+S+")"};
  put();const rt=setInterval(put,120);
- INTRO_MOD.fadeOut(()=>{clearInterval(rt);MPE.style.transition="";M.freeze=false;INTRO=false;document.documentElement.classList.remove("intro");resume();if(M.introCued&&owner==="hl"){M.introCued=false;hlPlay()}lyLight(scs[hc]);welcomeBack();track("intro_done")})}
+ INTRO_MOD.fadeOut(()=>{clearInterval(rt);MPE.style.transition="";M.freeze=false;INTRO=false;document.documentElement.classList.remove("intro");try{window.clipRecheck&&setTimeout(clipRecheck,300)}catch(_){};resume();if(M.introCued&&owner==="hl"){M.introCued=false;hlPlay()}lyLight(scs[hc]);welcomeBack();track("intro_done")})}
 function keyFly(src,dst){const a=src.getBoundingClientRect(),b=dst.getBoundingClientRect(),f=src.cloneNode(true);f.classList.add("kfly");
  Object.assign(f.style,{position:"fixed",left:a.left+"px",top:a.top+"px",width:a.width+"px",height:a.height+"px",margin:0,zIndex:41,transformOrigin:"0 0",visibility:"visible",opacity:1});
  document.body.appendChild(f);src.style.visibility="hidden";dst.style.visibility="hidden";

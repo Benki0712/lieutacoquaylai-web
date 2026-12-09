@@ -3,7 +3,7 @@
 import { EmailMessage } from "cloudflare:email";
 
 const FROM = "loinhan@lieutacoquaylai.com";
-const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
+const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...SEC } });
 
 function b64(s) {
   const b = new TextEncoder().encode(s);
@@ -24,8 +24,15 @@ async function limited(ip) {
   return false;
 }
 
+const ORIGINS = new Set(["https://lieutacoquaylai.com", "https://www.lieutacoquaylai.com", "https://lieutacoquaylai-web.vinhquangt890.workers.dev"]);
+const SEC = { "x-content-type-options": "nosniff", "referrer-policy": "no-referrer", "x-frame-options": "DENY", "strict-transport-security": "max-age=31536000; includeSubDomains" };
+
 async function loiNhan(req, env) {
   if (req.method !== "POST") return json({ ok: false }, 405);
+  // chỉ nhận lời nhắn gửi từ chính trang web (chặn trang lạ gửi hộ)
+  const origin = req.headers.get("origin");
+  if (!origin || !ORIGINS.has(origin)) return json({ ok: false }, 403);
+  if (req.headers.get("sec-fetch-site") && req.headers.get("sec-fetch-site") !== "same-origin") return json({ ok: false }, 403);
   const ct = req.headers.get("content-type") || "";
   if (!ct.includes("application/json")) return json({ ok: false }, 415);
   if (Number(req.headers.get("content-length") || 0) > 8000) return json({ ok: false }, 413);

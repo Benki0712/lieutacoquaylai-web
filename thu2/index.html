@@ -820,12 +820,7 @@ html body :is(.btn,.ghost,#end .lnk,#loop .lnk){min-height:44px!important;height
 html body :is(.btn,.ghost,.lnk)>svg.i,html body :is(.btn,.ghost,.lnk)>span>svg.i{width:18px;height:18px;flex:none}
 html body .hs .hsub :is(.hfull,.hyt){height:38px;min-height:38px!important;padding:0 16px 0 13px!important;gap:8px}
 html body .hs .hsub :is(.hfull,.hyt) svg{width:15px!important;height:15px!important;flex:none}
-/* canh icon theo mắt: chữ Panton nằm cao hơn tâm hình học nên icon phải nhích lên cho cân (đo bằng mực thật) */
-html body :is(.btn,.ghost,.hfull,.hyt,#snd) svg{translate:0 -1px}
-html body :is(.btn,.ghost,.hfull) svg:has(use[href="#i-play"]){translate:0 -2px}
-html body :is(#pp,#pnx) svg{translate:0 -2px}
-html body .lnk svg{translate:0 1px}
-html body .hln svg{translate:0 -1px}
+
 html body #snd .von,html body #snd .off{line-height:0}html body #snd svg{display:block}
 html body .hla{position:relative}html body .hla::after{content:"";position:absolute;inset:-5px;border-radius:50%}
 h2,h3,.tq,#endH,.stt,.hm2{text-wrap:balance}p,.sint,.eleft{text-wrap:pretty}
@@ -880,6 +875,12 @@ html.atend #tip{display:none!important}
 .cshl{display:grid;gap:12px}
 .crow{display:flex;align-items:center;gap:12px}.cpic{width:44px;height:44px;border-radius:50%;background:#2a4446 center 30%/cover;flex:none;display:grid;place-items:center;font:700 13px/1 var(--fb);color:rgba(241,244,242,.62)}.cpic.lg{border-radius:10px}
 .crow b{display:block;font-size:15px;line-height:1.25}.crow span{display:block;font-size:13px;line-height:1.35;color:rgba(241,244,242,.62)}
+.csg{padding-top:14px;border-top:1px solid rgba(241,244,242,.14)}
+.csg h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:700 13px/1.3 var(--fb);color:rgba(241,244,242,.62)}
+.csgl{width:22px;height:22px;border-radius:6px;background:#2a4446 center/cover;flex:none}
+.csgg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.crow .cpic{display:grid;place-items:center;font:700 13px/1 var(--fb);color:rgba(241,244,242,.62)}
+.crow.sm{gap:10px;align-items:flex-start}.crow.sm .cpic{width:34px;height:34px;font-size:12px}.crow.sm b{font-size:14px;overflow-wrap:anywhere}.crow.sm span{font-size:12.5px}
 .cshm{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;margin-top:16px;padding:0 2px;border:0;border-top:1px solid rgba(241,244,242,.14);background:none;color:var(--k-ink);font:700 15px/1 var(--fb);cursor:pointer}
 .cshm .i{width:18px;height:18px}
 .msh label{display:block;font:700 13px/1 var(--fb);color:rgba(241,244,242,.62);margin:14px 0 6px}
@@ -935,6 +936,34 @@ html body .tzb{height:48px;padding:0 22px!important;gap:10px}
 @media (orientation:landscape) and (max-height:520px){.tzs{max-width:none;padding:calc(58px + env(safe-area-inset-top,0px)) max(4vw,22px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(4vw,22px,env(safe-area-inset-left,0px))}.tzq{font-size:24px;max-width:none}.tzn{grid-template-columns:1fr 1fr;column-gap:32px;row-gap:2px;margin-top:8px}.tzn div{font-size:12px}.tzn div.sep{margin-top:0}.tzf{display:flex;align-items:center;gap:16px;padding-top:8px}.tzc{margin:0;order:2}html body .tzb{height:42px}.eband{height:360px;background-position:50% -40px}}
 @media(prefers-reduced-motion:reduce){.tzw{height:auto}.tzs{position:relative;height:auto;min-height:0}.tzn div,.tzf{opacity:1;transform:none;transition:none}.tzf.on .tzb::before,.tzf.on .tzb svg,.esay::after{animation:none}.csh,.cshp{transition:none}}
 @media(max-width:360px){html body #sndt{display:none!important}html body #snd{width:40px!important;padding:0!important;justify-content:center;gap:0!important}}
+/* canh icon theo mắt (đo bằng mực thật sau khi icon đã co giãn đúng tỉ lệ) */
+html body :is(.hyt,.hfull,#pp,#pnx) svg{translate:0 -1px}
+html body :is(.lnk,.tzb) svg{translate:0 1px}
+html body .hs .acts{margin-top:-4px!important;margin-bottom:6px!important}
+/* v17: thẻ lời nhắn — phím tròn như cả trang, sóng 5 khúc sáng theo số bài đã nghe */
+html body .memo{border-radius:22px;padding:18px;background:rgba(7,30,32,.6);box-shadow:inset 0 0 0 1px rgba(241,244,242,.1)}
+html body .memo .mhd{display:flex;align-items:center;gap:14px}
+html body .memo .mic{position:relative;width:60px;height:60px;flex:none;background:none!important;display:grid;place-items:center;border-radius:50%}
+html body .memo .mring{position:absolute;inset:0;width:60px;height:60px}
+html body .memo .mkey{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--k-ink);color:#071E20;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+html body .memo .mkey .i{width:18px;height:18px}
+html body .memo.lock .mkey{background:rgba(241,244,242,.1);color:rgba(241,244,242,.75);box-shadow:none}
+html body .memo.lock .mkey .i{width:17px;height:17px}
+html body .memo:not(.lock) .mkey .i{translate:1px 0}
+html body .memo #mT{font:800 17px/1.25 var(--fb)}html body .memo #mP{margin:3px 0 0;font-size:14px;line-height:1.4;color:rgba(241,244,242,.62)}html body .memo #mP b{color:var(--k-ink)}
+html body .memo .wave{display:flex;align-items:center;gap:2px;height:44px;margin:16px 0 0}
+html body .memo .wave i{flex:1;height:var(--h);min-height:4px;border-radius:2px;background:rgba(241,244,242,.12);transition:background .3s}
+html body .memo .wave i.g{margin-left:8px}
+html body .memo.lock .wave i.lit{background:rgba(241,244,242,.6)}
+html body .memo:not(.lock) .wave i{background:rgba(241,244,242,.35)}html body .memo:not(.lock) .wave i.on{background:var(--k-ink)}
+html body #mp.full #mpl{top:50%!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translate(-50%,-50%)!important}
+html,body{overflow-x:clip}
+html body .memo.lock .wave{display:flex!important;opacity:1!important}
+html body .memo .mring circle{fill:none!important}html body .memo .mring .bg{stroke:rgba(241,244,242,.14)!important;stroke-width:2.5!important}html body .memo .mring .fg{stroke:var(--k-ink)!important;stroke-width:2.5!important}
+html body .memo:not(.lock) .mring{display:none}html body .memo:not(.lock) .mkey{width:52px;height:52px;box-shadow:0 0 0 4px rgba(241,244,242,.14)}
+html body .memo:not(.lock):not(.has) .wave i{background:rgba(241,244,242,.22)}
+/* loa có sóng nặng bên trái, nhích trái 1px cho tròn mắt trong nút tròn */
+html.sndon #snd .von svg{translate:-1px 0}
 /* quay lại từ đầu */
 #loopGo .i{transition:transform .7s cubic-bezier(.6,0,.2,1)}#loopGo.spin .i{transform:rotate(-360deg)}
 @media(prefers-reduced-motion:reduce){html body .cred[open]>:not(summary){animation:none}#loopGo .i{transition:none}}
@@ -951,7 +980,7 @@ html body .tzb{height:48px;padding:0 22px!important;gap:10px}
 <path id="i-right" d="M7.4 4.4a1 1 0 0 0 0 1.4l4.2 4.2-4.2 4.2a1 1 0 1 0 1.4 1.4l4.9-4.9a1 1 0 0 0 0-1.4L8.8 4.4a1 1 0 0 0-1.4 0z"/>
 <path id="i-down" d="M10 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4L9 13.6V4a1 1 0 0 1 1-1z"/>
 <path id="i-close" d="M5.3 5.3a1 1 0 0 1 1.4 0L10 8.6l3.3-3.3a1 1 0 1 1 1.4 1.4L11.4 10l3.3 3.3a1 1 0 0 1-1.4 1.4L10 11.4l-3.3 3.3a1 1 0 0 1-1.4-1.4L8.6 10 5.3 6.7a1 1 0 0 1 0-1.4z"/>
-<path id="i-mic" d="M10 2.5a3 3 0 0 1 3 3v4.5a3 3 0 0 1-6 0V5.5a3 3 0 0 1 3-3zM5 9.5a1 1 0 0 1 1 1 4 4 0 0 0 8 0 1 1 0 1 1 2 0 6 6 0 0 1-5 5.9V17h2a1 1 0 1 1 0 2H7a1 1 0 1 1 0-2h2v-.6a6 6 0 0 1-5-5.9 1 1 0 0 1 1-1z"/>
+<path id="i-lock" d="M10 2.2a4 4 0 0 1 4 4V8h.6A1.9 1.9 0 0 1 16.5 9.9v6.2a1.9 1.9 0 0 1-1.9 1.9H5.4a1.9 1.9 0 0 1-1.9-1.9V9.9A1.9 1.9 0 0 1 5.4 8H6V6.2a4 4 0 0 1 4-4zm0 2a2 2 0 0 0-2 2V8h4V6.2a2 2 0 0 0-2-2z"/><path id="i-mic" d="M10 2.5a3 3 0 0 1 3 3v4.5a3 3 0 0 1-6 0V5.5a3 3 0 0 1 3-3zM5 9.5a1 1 0 0 1 1 1 4 4 0 0 0 8 0 1 1 0 1 1 2 0 6 6 0 0 1-5 5.9V17h2a1 1 0 1 1 0 2H7a1 1 0 1 1 0-2h2v-.6a6 6 0 0 1-5-5.9 1 1 0 0 1 1-1z"/>
 <path id="i-share" d="M10 2.2a1 1 0 0 1 .7.3l3 3a1 1 0 1 1-1.4 1.4L11 5.6V12a1 1 0 1 1-2 0V5.6L7.7 6.9a1 1 0 0 1-1.4-1.4l3-3a1 1 0 0 1 .7-.3zM5 9h1a1 1 0 1 1 0 2H5v5h10v-5h-1a1 1 0 1 1 0-2h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2z"/>
 </defs></svg>
 <div class="bg"><i class="orb o1"></i><i class="orb o2"></i></div>
@@ -959,29 +988,29 @@ html body .tzb{height:48px;padding:0 22px!important;gap:10px}
   <a class="wm" id="wm" href="#tracks"><b id="wmT"></b><span id="wmA"></span></a>
   <div class="cons">
     <button id="prog" type="button" aria-label="Đã nghe 0 trên 15 bài. Xem danh sách bài"><svg class="pring" viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="14"/><circle class="fg" id="pfg" cx="18" cy="18" r="14" pathLength="15" stroke-dasharray="15" stroke-dashoffset="15"/></svg><i class="cled"></i><span class="cnum"><b id="progN">0</b><span>/<i id="progT" style="font-style:normal">15</i></span></span><span class="meter" id="progSvg" aria-hidden="true"></span></button>
-    <button class="pill" id="pz" type="button" aria-label="Tạm dừng" hidden><svg class="i" aria-hidden="true"><use href="#i-pause"/></svg></button>
-    <button class="snd" id="snd" type="button" aria-pressed="false"><span class="von"><svg class="i" aria-hidden="true"><use href="#i-vol"/></svg></span><span class="off"><svg class="i" aria-hidden="true"><use href="#i-mute"/></svg></span><b id="sndt">Bật tiếng</b></button>
+    <button class="pill" id="pz" type="button" aria-label="Tạm dừng" hidden><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-pause"/></svg></button>
+    <button class="snd" id="snd" type="button" aria-pressed="false"><span class="von"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-vol"/></svg></span><span class="off"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-mute"/></svg></span><b id="sndt">Bật tiếng</b></button>
   </div>
 </div>
 <section class="hs" id="hl"><div class="hst" id="hst">
   <div class="bgv" id="bgh"></div>
   <div class="alk" id="alk"><b id="alkT"></b><span id="alkA"></span></div>
   <div id="scs"></div>
-  <div class="sw" id="sw"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg>Vuốt để nghe bài khác<svg class="i" aria-hidden="true"><use href="#i-right"/></svg></div>
-  <div class="cue"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>Còn <b id="cueN">15</b> bài &amp; câu chuyện phía sau album</div>
-  <div class="dots" id="dots" aria-hidden="true"></div><button class="hln" id="hlB" type="button"><span class="mc" id="mc" aria-hidden="true"></span><span id="hlN"></span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></button>
+  <div class="sw" id="sw"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-left"/></svg>Vuốt để nghe bài khác<svg class="i" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-right"/></svg></div>
+  <div class="cue"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-down"/></svg>Còn <b id="cueN">15</b> bài &amp; câu chuyện phía sau album</div>
+  <div class="dots" id="dots" aria-hidden="true"></div><button class="hln" id="hlB" type="button"><span class="mc" id="mc" aria-hidden="true"></span><span id="hlN"></span><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-down"/></svg></button>
 </div></section>
 <div id="rest">
 <section id="tracks"><div class="bgv" id="bgt"></div>
   <div class="wrap ahead"><h2 id="title"></h2><p class="aby" id="artist"></p><p class="ameta" id="ameta"></p>
-    <div class="adesc"><div class="clamp" id="clamp"><span id="desc"></span></div><button class="more" id="more" type="button">Đọc tiếp<svg class="i" aria-hidden="true"><use href="#i-down"/></svg></button></div></div>
+    <div class="adesc"><div class="clamp" id="clamp"><span id="desc"></span></div><button class="more" id="more" type="button">Đọc tiếp<svg class="i" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-down"/></svg></button></div></div>
   <div class="scene" id="scene"><div class="ring" id="ring"></div></div>
   <div class="sel wrap">
     <div class="lcd rl"><i class="eq"><b></b><b></b><b></b></i><span class="ln" id="sn"></span><span class="lt" id="rlt">0:00</span></div><div class="stt" id="stt"></div><p class="sa" id="sa"></p>
-    <div class="nav"><button class="ar" id="pv" aria-label="Bài trước"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg></button><button class="btn" id="sb"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Xem đầy đủ</span></button><button class="ar" id="nx" aria-label="Bài sau"><svg class="i" aria-hidden="true"><use href="#i-right"/></svg></button></div>
+    <div class="nav"><button class="ar" id="pv" aria-label="Bài trước"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-left"/></svg></button><button class="btn" id="sb"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-play"/></svg><span>Xem đầy đủ</span></button><button class="ar" id="nx" aria-label="Bài sau"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-right"/></svg></button></div>
     <p class="heard" id="heard"></p>
     <p class="hint" id="rhint">Vuốt hoặc chạm để đổi bài. Mỗi bài phát đoạn hay nhất.</p>
-    <div class="memo lock" id="memo"><div class="mhd"><span class="mic"><svg class="mring" viewBox="0 0 60 60" aria-hidden="true"><circle class="bg" cx="30" cy="30" r="28"/><circle class="fg" id="mfg" cx="30" cy="30" r="28" pathLength="5" stroke-dasharray="5" stroke-dashoffset="5"/></svg><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg></span><div><b id="mT">Lời nhắn của BENKI</b><p id="mP"></p></div><span class="mdur" id="mD">0:00</span></div><div class="wave" id="mW" aria-hidden="true"></div><div class="macts"><button class="btn" id="mGo" type="button" hidden><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Nghe lời nhắn</span></button><button class="ghost" id="mSh" type="button" hidden><svg class="i" aria-hidden="true"><use href="#i-share"/></svg>Tạo ảnh chia sẻ</button></div></div>
+    <div class="memo lock" id="memo"><div class="mhd"><span class="mic"><svg class="mring" viewBox="0 0 60 60" aria-hidden="true"><circle class="bg" cx="30" cy="30" r="28"/><circle class="fg" id="mfg" cx="30" cy="30" r="28" pathLength="5" stroke-dasharray="5" stroke-dashoffset="5"/></svg><span class="mkey" id="mK" aria-hidden="true"><svg class="i" viewBox="0 0 20 20"><use href="#i-lock"/></svg></span></span><div><b id="mT">Lời nhắn của BENKI</b><p id="mP"></p></div><span class="mdur" id="mD">0:00</span></div><div class="wave" id="mW" aria-hidden="true"></div><div class="macts"><button class="btn" id="mGo" type="button" hidden><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-play"/></svg><span>Nghe lời nhắn</span></button><button class="ghost" id="mSh" type="button" hidden><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-share"/></svg>Tạo ảnh chia sẻ</button></div></div>
   </div>
 </section>
 <section class="wrap" id="artist-sec"><h2>Người đứng sau album</h2>
@@ -1003,19 +1032,19 @@ html body .tzb{height:48px;padding:0 22px!important;gap:10px}
 <div id="introBg"></div><div id="introFrame"></div>
 <div id="introFx"><iframe id="introIf" title="Intro" allow="autoplay; fullscreen"></iframe><div id="igate"><p id="iglab">Chạm để nghe</p><div class="igf"><button class="btn" id="igGo" type="button" hidden>Vào trang</button><a class="ghost" id="igYT" target="_blank" rel="noopener" hidden>Mở trên YouTube</a></div><div class="disc"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></i></div></div></div>
 <div id="iflash"></div>
-<div id="mp"><div id="mph"></div><div id="mpl"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Chạm để nghe</div><button id="mpu" type="button"><svg class="i" aria-hidden="true"><use href="#i-mute"/></svg>Chạm để bật tiếng</button><i id="mpp" aria-hidden="true"></i><i id="mpb"></i><svg id="mloop" aria-hidden="true"><path class="lb"/><path class="lp" pathLength="100" stroke-dasharray="0 100"/></svg></div>
-<button class="tip" id="tip" type="button" hidden>Người đứng sau album<svg class="i" aria-hidden="true"><use href="#i-down"/></svg></button>
+<div id="mp"><div id="mph"></div><div id="mpl"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-play"/></svg>Chạm để nghe</div><button id="mpu" type="button"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-mute"/></svg>Chạm để bật tiếng</button><i id="mpp" aria-hidden="true"></i><i id="mpb"></i><svg id="mloop" aria-hidden="true"><path class="lb"/><path class="lp" pathLength="100" stroke-dasharray="0 100"/></svg></div>
+<button class="tip" id="tip" type="button" hidden>Người đứng sau album<svg class="i" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-down"/></svg></button>
 <div class="toast" id="toast" hidden><p id="toastP"></p><button class="btn" id="toastB" type="button"></button></div>
 <div class="dlg" id="pl" role="dialog" aria-modal="true" aria-label="Trình phát"><div class="box">
-  <div class="hd"><span id="pn"></span><b id="pt"></b><a class="x fyt" id="pyt" href="#" target="_blank" rel="noopener" aria-label="Mở trên YouTube" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a><button class="x" id="px" aria-label="Đóng"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="hd"><span id="pn"></span><b id="pt"></b><a class="x fyt" id="pyt" href="#" target="_blank" rel="noopener" aria-label="Mở trên YouTube" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a><button class="x" id="px" aria-label="Đóng"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-close"/></svg></button></div>
   <div class="vid" id="pvid"></div><div class="fbar" id="fbar" hidden><i><b></b></i><span class="t0">0:00</span><span class="t1">0:00</span></div>
   <div class="fmn" id="fmn" hidden><div class="fmr"><i id="fmi"></i><div><span id="fmk"></span><b id="fmt"></b></div></div><div class="fma"><button class="ghost" id="fmStay" type="button">Ở lại</button><button class="btn" id="fmGo" type="button"><svg class="cdr" aria-hidden="true"><rect pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg>Xem tiếp</button></div></div>
-  <div class="ct"><button class="hpz fmk" id="fmk2" type="button" aria-label="Tạm dừng" hidden></button><button class="ghost" id="pp"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg>Trước</button><a class="ghost" id="py" href="#" target="_blank" rel="noopener" aria-label="Mở trên YouTube"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>YouTube</a><button class="ghost" id="pnx">Sau<svg class="i" aria-hidden="true"><use href="#i-right"/></svg></button></div>
+  <div class="ct"><button class="hpz fmk" id="fmk2" type="button" aria-label="Tạm dừng" hidden></button><button class="ghost" id="pp"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-left"/></svg>Trước</button><a class="ghost" id="py" href="#" target="_blank" rel="noopener" aria-label="Mở trên YouTube"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>YouTube</a><button class="ghost" id="pnx">Sau<svg class="i" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-right"/></svg></button></div>
 </div></div>
 <div class="dlg" id="sh" role="dialog" aria-modal="true" aria-label="Thẻ chia sẻ"><div class="box shb">
-  <div class="hd"><b>Thẻ chia sẻ của bạn</b><button class="x" id="shx" aria-label="Đóng"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="hd"><b>Thẻ chia sẻ của bạn</b><button class="x" id="shx" aria-label="Đóng"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-close"/></svg></button></div>
   <img id="shImg" alt="Thẻ chia sẻ: số bài bạn đã nghe">
-  <div class="acts"><button class="btn" id="shGo" type="button"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg>Chia sẻ</button><a class="ghost" id="shDl" download="album-cua-toi.png">Tải ảnh</a></div>
+  <div class="acts"><button class="btn" id="shGo" type="button"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-share"/></svg>Chia sẻ</button><a class="ghost" id="shDl" download="album-cua-toi.png">Tải ảnh</a></div>
   <p>Trên iPhone: nhấn giữ ảnh để lưu vào Ảnh, rồi đăng lên story.</p>
 </div></div>
 <script>
@@ -1180,7 +1209,7 @@ const ytUrl=t=>ytId(t.yt)?"https://www.youtube.com/watch?v="+ytId(t.yt):"https:/
 let FR=false;function fontsRest(){if(FR)return;FR=true;return;const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Inter+Tight:wght@900&display=swap";document.head.appendChild(l)}
 let IMGS=false;function imgsGo(){if(IMGS)return;IMGS=true;document.querySelectorAll("img[data-src]").forEach(i=>{i.src=i.dataset.src;i.removeAttribute("data-src")});SOFTQ.splice(0).forEach(q=>softBg(...q))}
 const cv=i=>{const t=TRACKS[i];return t.cover?'<img '+(IMGS?'src':'data-src')+'="'+t.cover+'" alt="" draggable="false" decoding="async">':'<div class="ph" style="--h:'+(200+i*2)+'"><b>'+pad(i+1)+'</b></div>'};
-const ic=n=>'<svg class="i" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
+const ic=n=>'<svg class="i" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const relD=(()=>{const m=String(ALBUM.release).match(/(\d{4})-(\d{2})-(\d{2})/);return m?m[3]+"."+m[2]+"."+m[1]:""})();
 const saver=!!(navigator.connection&&(navigator.connection.saveData||/2g/.test(navigator.connection.effectiveType||"")));
@@ -1250,7 +1279,8 @@ function mpLoad(i,tgt,onEnd){clr();M.seq++;const me=M.seq;
   if(M.introCue){M.shown=true;return}
   if(inv){M.it=setTimeout(()=>{if(M.seq===me&&!M.pl){setInv(true);M.shown=true;bgStart()}},M.unlocked?250:1300);return}
   if(uPause){M.shown=true;return}
-  M.vt=setTimeout(()=>{if(M.seq===me&&!M.pl)failed()},TAP?2600:4500);
+  /* đang tải (mạng chậm) thì chờ thêm tới ~9 giây rồi mới mời chạm lại, tránh bắt người ta chạm 2 lần */
+   let vw=0;const vchk=()=>{if(M.seq!==me||M.pl)return;if((M.state===3||M.state===-1||M.state===5)&&vw<3){vw++;M.vt=setTimeout(vchk,2200);return}failed()};M.vt=setTimeout(vchk,TAP?2600:4500);
   if(snd)verifySound(me)}
 function failed(){if(!YT)return;
   if(TAP){toInvite(M.unlocked);return}   
@@ -1548,18 +1578,23 @@ const MEMO=ALBUM.memo||{},NEED=MEMO.need||5,SKEY="album-memo:"+ALBUM.title,WB=46
 const mfmt=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
 function memoWave(p){const w=$("mW");if(!w.children.length){let sd=7;for(const c of (MEMO.title||"memo"))sd=(sd*31+c.charCodeAt(0))%2147483647;
   w.innerHTML=Array.from({length:WB},(_,i)=>{sd=sd*16807%2147483647;const v=.22+.78*Math.abs(Math.sin(i*.42+(sd%97)/15))*(.5+(sd%1000)/2000);return '<i style="--h:'+Math.round(Math.min(1,v)*100)+'%"></i>'}).join("")}
-  [...w.children].forEach((b,i)=>b.classList.toggle("on",i<p*WB))}
+  [...w.children].forEach((b,i)=>{b.classList.toggle("on",i<p*WB);const sg=Math.floor(i*NEED/WB);b.classList.toggle("g",i>0&&sg!==Math.floor((i-1)*NEED/WB));b.classList.toggle("lit",sg<heard.size)})}
 async function memoPeaks(){if(mPk||!MEMO.src)return;mPk=true;try{const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext,ac=new OC(1,2,44100),
   buf=await new Promise((ok,no)=>fetch(MEMO.src).then(r=>r.arrayBuffer()).then(ab=>ac.decodeAudioData(ab,ok,no)).catch(no)),d=buf.getChannelData(0),n=Math.floor(d.length/WB),pk=[];
   for(let i=0;i<WB;i++){let mx=0;for(let j=i*n;j<(i+1)*n;j+=32)mx=Math.max(mx,Math.abs(d[j]));pk.push(mx)}const top=Math.max(...pk)||1;
   [...$("mW").children].forEach((b,i)=>b.style.setProperty("--h",Math.max(10,Math.round(pk[i]/top*100))+"%"));$("mD").textContent=mfmt(buf.duration)}catch(_){}}
 function secretUpd(fresh){const k=heard.size,left=Math.max(0,NEED-k),el=$("memo");{const f=$("mfg");if(f){f.setAttribute("pathLength",NEED);f.setAttribute("stroke-dasharray",NEED);f.style.strokeDashoffset=left}}memoWave(mAu&&mAu.duration?mAu.currentTime/mAu.duration:0);
+ $("mK").innerHTML='<svg class="i" viewBox="0 0 20 20"><use href="#i-'+(left>0?"lock":(mAu&&!mAu.paused?"pause":"play"))+'"/></svg>';
  if(left>0){el.classList.add("lock");$("mP").innerHTML="Nghe thêm <b>"+left+" bài</b> để mở";$("mGo").hidden=true;$("mSh").hidden=true;$("mD").hidden=true;return}
  const was=el.dataset.open==="1";el.classList.remove("lock");el.dataset.open="1";$("mT").textContent=MEMO.title||"Lời nhắn của nghệ sĩ";
- if(MEMO.src){$("mP").textContent=MEMO.note||"";$("mGo").hidden=false;memoPeaks()}else{$("mP").textContent="Lời nhắn đang được thu. Quay lại sau nhé.";$("mGo").hidden=true}$("mD").hidden=!MEMO.src;
- if(fresh&&!was&&!store.get(SKEY,false)){store.set(SKEY,true);track("memo_unlocked");
+ el.classList.toggle("has",!!MEMO.src);if(MEMO.src){$("mP").textContent=MEMO.note||"";$("mGo").hidden=false;memoPeaks()}else{$("mP").textContent="Đã mở. File lời nhắn sẽ có ở đây.";$("mGo").hidden=true}$("mD").hidden=!MEMO.src;
+ if(fresh&&!was&&!store.get(SKEY,false)){store.set(SKEY,true);track("memo_unlocked");memoPeel();
    if(MEMO.src)toast("<b>Bạn vừa mở khoá lời nhắn của "+esc(ALBUM.artist)+".</b> Không phải ai cũng nghe tới đây.","Nghe ngay",memoPlay)}}
-function memoState(p){$("mGo").innerHTML=ic(p?"pause":"play")+"<span>"+(p?"Tạm dừng":"Nghe lời nhắn")+"</span>";$("memo").classList.toggle("playing",p)}
+function memoPeel(){if(V13RM.matches||INTRO)return;const el=$("memo"),w=el.clientWidth,h=el.clientHeight,PAD=260,H=document.createElement("div");H.className="echost";H.setAttribute("aria-hidden","true");
+ H.style.cssText="position:absolute;left:0;top:"+(-PAD)+"px;width:"+w+"px;height:"+(h+PAD)+"px;z-index:5;pointer-events:none";el.style.position="relative";el.appendChild(H);let F=null;
+ try{F=makeFilm(H,{rect:[0,PAD,w,h],nx:18,ny:14,w:w,h:h+PAD,clear:true});if(!F.init())F=null}catch(_){F=null}if(!F){H.remove();return}F.show();
+ setTimeout(()=>F.rip(w*.86,PAD+10,{r:36,dur:.9,dx:w*.3,dy:-h*1.6,dz:360,g:380},()=>H.remove()),250)}
+function memoState(p){const k=$("mK");if(k)k.innerHTML='<svg class="i" viewBox="0 0 20 20"><use href="#i-'+(p?"pause":"play")+'"/></svg>';$("mGo").innerHTML=ic(p?"pause":"play")+"<span>"+(p?"Tạm dừng":"Nghe lời nhắn")+"</span>";$("memo").classList.toggle("playing",p)}
 function memoPlay(){if(!MEMO.src)return;
  if(!mAu){mAu=new Audio(MEMO.src);mAu.preload="auto";
   mAu.ontimeupdate=()=>{const d=mAu.duration||0;if(d){memoWave(mAu.currentTime/d);$("mD").textContent=mfmt(d-mAu.currentTime)}};
@@ -1887,12 +1922,34 @@ function wrapRing(){wrSY=scrollY;filmsFresh();if(!WRAP||!WRAP.ok||WRAP.busy||V13
 /* ===== v16: credit từng bài (viên nhỏ ở Highlight, Tracklist, Xem đầy đủ) ===== */
 const PIC={"BENKI":"benki","tKay":"tkay","MKM":"mkm","Mai Xuân Thứ":"mai-xuan-thu","Dewie":"dewie","Pinny":"pinny","SEANPOET":"seanpoet","Fishy":"fishy","Darki":"darki","Nuilillaw":"nuilillaw","Winno":"winno"};
 const picU=nm=>PIC[nm]?"ppl/"+PIC[nm]+".webp":"";
-function songCredit(i){const t=TRACKS[i],m=new Map(),add=(nm,r)=>{nm=nm.trim();if(!nm)return;if(!m.has(nm))m.set(nm,[]);const a=m.get(nm);if(!a.includes(r))a.push(r)};
- const ft=(/ft\.\s*(.+)$/i.exec(t.artist||"")||[])[1];add("BENKI","Artist");if(ft)ft.split(/,|&/).forEach(x=>add(x,"Featured Artist"));
- (t.credit||"").split("\n").forEach(l=>{const mm=/^([^:]+):\s*(.+)$/.exec(l);if(!mm)return;const k=mm[1].trim().toLowerCase(),r=/script/.test(k)?"Scriptwriter":/song/.test(k)?"Songwriter":/vocal prod/.test(k)?"Vocal Producer":mm[1].trim();mm[2].split(",").forEach(x=>add(x,r))});
- const skit=/script/i.test(t.credit||"");add("tKay","Music Producer");add(skit?"tKay":"MKM","Mixing & Mastering");
- if(!skit){if(i===5)add("Mai Xuân Thứ","Vocal Arranger");else add("MKM","Vocal Arranger")}
- const ORD=["Artist","Featured Artist","Scriptwriter","Music Producer","Mixing & Mastering","Songwriter","Vocal Producer","Vocal Arranger"];
+/* v17: credit từng bài theo đúng 15 file docx (folder "Credit Liệu Ta Có Quay Lại") */
+const SC=n=>"Music Producer: tKay\nSongwriter"+(n.includes(",")?"s":"")+": "+n+"\nVocal Producers: MKM, tKay\nMixing & Mastering: MKM\nVocal Arranger: MKM";
+const SKIT="Music Producer: tKay\nScriptwriter: BENKI\nVoice Dub: Hoàng Khuyết, Kim Thoa\nMixing & Mastering: tKay";
+const CRD=[SKIT,
+ "Artist: BENKI\n"+SC("BENKI, tKay"),
+ "Artist: BENKI, Dewie\n"+SC("BENKI, tKay, Dewie"),
+ "Artist: BENKI, Pinny\n"+SC("BENKI, tKay, Pinny"),
+ "Artist: BENKI, SEANPOET\n"+SC("BENKI, tKay, SEANPOET"),
+ "Artist: BENKI, Fishy\nMusic Producer: tKay\nSongwriters: BENKI, Fishy\nVocal Producers: MKM, tKay, Mai Xuân Thứ\nMixing & Mastering: MKM\nVocal Arranger: Mai Xuân Thứ",
+ "Artist: BENKI, Darki\n"+SC("BENKI, tKay, Darki"),
+ SKIT,
+ "Artist: BENKI\n"+SC("BENKI, tKay"),
+ "Artist: BENKI\n"+SC("BENKI"),
+ "Artist: BENKI\n"+SC("BENKI"),
+ "Artist: BENKI, Nuilillaw\n"+SC("BENKI, tKay, Nuilillaw"),
+ "Artist: BENKI, Pinny\n"+SC("BENKI, tKay, Pinny"),
+ "Artist: BENKI, Winno\n"+SC("BENKI, tKay, Winno"),
+ SKIT];
+const CRG=[["Music Video","xuanve",[["Nguyễn Năng Hải An","Director","nguyennanghaian"],["Thái Đỗ","DOP / CamOP","thai-do"],["Phương Linh","Producer","phuong-linh"],["Lê Duy","Producer","le-duy"],["Tuấn Khang","AD · Editor","tuan-khang"],["Hải Đăng","Grip / AC","hai-dang"],["Dương Trí Hưng","Gaffer","tri-hung"],["An Hòa","Set Design","an-hoa"],["Hanni Cao","Set Design","hanni-cao"],["Lê Ngọc Trinh","Set Design","le-ngoc-trinh"],["Duy Béo","BTS","duy-beo"],["aintnowayback","Typo","aintnowayback"],["THANKPAIN","Stylist","thankpain"]]],
+ ["Starring","",[["Vinh Quang","Starring","benki"],["Yến Oanh","Starring","yen-oanh"]]],
+ ["BENKI Team","",[["Stacy","BENKI’s Manager",""],["Nguyễn Thiên","M.U.A","nguyen-thien"],["Thảo Trinh","Hairstylist","thao-trinh"],["nailbyien.uanh","Nail Artist","nailbyien"]]],
+ ["Pinny Team","",[["Anna Ngo","Pinny’s Manager","anna-ngo"],["Miran","Pinny’s Social Media","miran"]],[3,12]],
+ ["Project","",[["Bích Phượng","Project Manager · A&R · Creative Communications",""],["joyyrgn","Creative Communications",""],["Bibibebe","Creative Communications",""],["Minh Nguyên","Creative Communications",""]]],
+ ["Distribution","",[["MMusic Records","Distribution & Social Media Support","mmusic"],["METUB","YouTube Channel Optimisation","metub"]]]];
+Object.assign(PIC,{"Hoàng Khuyết":"hoang-khuyet","Kim Thoa":"kim-thoa"});
+function songCredit(i){const m=new Map(),add=(nm,r)=>{nm=nm.trim();if(!nm)return;if(!m.has(nm))m.set(nm,[]);const a=m.get(nm);if(!a.includes(r))a.push(r)};
+ (CRD[i]||"").split("\n").forEach(l=>{const mm=/^([^:]+):\s*(.+)$/.exec(l);if(!mm)return;const k=mm[1].trim().toLowerCase(),r=/^songwriter/.test(k)?"Songwriter":/^vocal producer/.test(k)?"Vocal Producer":mm[1].trim();mm[2].split(",").forEach(x=>add(x,r))});
+ const ORD=["Artist","Music Producer","Scriptwriter","Songwriter","Vocal Producer","Voice Dub","Mixing & Mastering","Vocal Arranger"];
  return [...m].map(([nm,r])=>[nm,r.sort((x,y)=>ORD.indexOf(x)-ORD.indexOf(y)).join(" · ")])}
 function chipEl(i,cls){const b=document.createElement("button");b.type="button";b.className="cchip"+(cls?" "+cls:"");const cr=songCredit(i);
  const av=document.createElement("span");av.className="cav";av.setAttribute("aria-hidden","true");cr.slice(0,3).forEach(([nm])=>{const x=document.createElement("i");const u=picU(nm);if(u)x.style.backgroundImage="url("+u+")";av.appendChild(x)});
@@ -1902,8 +1959,13 @@ const CSH=(()=>{const d=document.createElement("div");d.className="csh";d.id="cs
  document.body.appendChild(d);return d})();
 let cshI=-1,cshPush=false;
 function fillCredit(i){cshI=i;$("cshS").textContent=pad(i+1)+" · "+TRACKS[i].title;const L=$("cshL");L.innerHTML="";
- songCredit(i).concat([["XUANVE CREATIVE","Music Video · Full album","xuanve"]]).forEach(([nm,r,lg])=>{const row=document.createElement("div");row.className="crow";const a=document.createElement("span");a.className="cpic"+(lg?" lg":"");const u=lg?"ppl/"+lg+".webp":picU(nm);if(u)a.style.backgroundImage="url("+u+")";else a.textContent=nm.slice(0,2);a.setAttribute("aria-hidden","true");
-  const tx=document.createElement("div");const b=document.createElement("b");b.textContent=nm;const sp=document.createElement("span");sp.textContent=r;tx.append(b,sp);row.append(a,tx);L.appendChild(row)})}
+ const row=(nm,r,u,lg,sm)=>{const w=document.createElement("div");w.className="crow"+(sm?" sm":"");const a=document.createElement("span");a.className="cpic"+(lg?" lg":"");if(u)a.style.backgroundImage="url("+u+")";else a.textContent=iniC(nm);a.setAttribute("aria-hidden","true");
+  const tx=document.createElement("div");const b=document.createElement("b");b.textContent=nm;const sp=document.createElement("span");sp.textContent=r;tx.append(b,sp);w.append(a,tx);return w};
+ songCredit(i).forEach(([nm,r])=>L.appendChild(row(nm,r,picU(nm))));
+ CRG.forEach(([h,lg,ps,only])=>{if(only&&!only.includes(i))return;const g=document.createElement("div");g.className="csg";const hh=document.createElement("h4");hh.textContent=h;
+  if(lg){const x=document.createElement("span");x.className="csgl";x.style.backgroundImage="url(ppl/"+lg+".webp)";x.setAttribute("aria-hidden","true");hh.prepend(x);hh.append(document.createTextNode(" · XUANVE CREATIVE"))}
+  const gr=document.createElement("div");gr.className="csgg";ps.forEach(([nm,r,f])=>gr.appendChild(row(nm,r,f?"ppl/"+f+".webp":"",0,1)));g.append(hh,gr);L.appendChild(g)})}
+const iniC=n=>n.replace(/[^\p{L}\p{N} ]/gu,"").split(/\s+/).filter(Boolean).map(w=>w[0]).join("").slice(0,2).toUpperCase()||"·";
 function openCredit(i){fillCredit(i);CSH.hidden=false;requestAnimationFrame(()=>CSH.classList.add("on"));try{history.pushState({csh:1},"");cshPush=true}catch(_){}$("cshX").focus({preventScroll:true});track("song_credit",{track:i+1})}
 function closeCredit(silent){if(CSH.hidden)return;CSH.classList.remove("on");setTimeout(()=>{CSH.hidden=true},V13RM.matches?0:300);if(cshPush){cshPush=false;if(!silent&&history.state&&history.state.csh)history.back()}}
 $("cshX").onclick=()=>closeCredit();CSH.addEventListener("click",e=>{if(e.target===CSH)closeCredit()});
@@ -1978,6 +2040,9 @@ $("mshGo").onclick=async()=>{const txt=$("mshM").value.trim(),nm=$("mshN").value
  new IntersectionObserver(es=>{const on=es[0].isIntersecting;if(on){addEventListener("scroll",kick,{passive:true});kick()}else removeEventListener("scroll",kick)},{rootMargin:"200px 0px"}).observe(W);
  addEventListener("resize",()=>{lastP=-1;kick()});kick()})();
 
+/* lưới an toàn: icon nào (kể cả icon thêm sau này) thiếu tỉ lệ thì tự gắn viewBox 0 0 20 20 trước khi hiện, để icon co giãn thay vì bị cắt */
+(()=>{const fix=r=>r.querySelectorAll&&r.querySelectorAll('svg:not([viewBox])').forEach(v=>{if(v.querySelector('use[href^="#i-"]'))v.setAttribute("viewBox","0 0 20 20")});fix(document);
+ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.matches&&n.matches('svg:not([viewBox])')&&n.querySelector('use[href^="#i-"]'))n.setAttribute("viewBox","0 0 20 20");fix(n)}))).observe(document.body,{childList:true,subtree:true})})();
 startSite();
 (()=>{const RMq=matchMedia("(prefers-reduced-motion: reduce)");let cv=null,cx=null,P=[],raf=0;
  function loop(){cx.clearRect(0,0,innerWidth,innerHeight);P=P.filter(p=>(p.l-=.03)>0);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;cx.globalAlpha=p.l;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()});cx.globalAlpha=1;

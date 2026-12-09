@@ -43,7 +43,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pc i{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .pc .f{background-repeat:no-repeat;box-shadow:0 0 0 .5px rgba(238,242,244,.16),0 14px 36px rgba(0,0,0,.55)}
 .pc .b{transform:rotateY(180deg);background:linear-gradient(135deg,#1b242b,#0f1418);box-shadow:inset 0 0 0 1px rgba(169,211,238,.35);display:grid;place-items:center}
-.pc .b em{font:700 18px var(--fb);font-style:normal;color:var(--ac);letter-spacing:.04em}
+.pc .b em{position:relative;z-index:1;font:700 18px var(--fb);font-style:normal;color:var(--ac);letter-spacing:.04em}
+.pc .b canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}
+.pc .b.vid canvas{opacity:1}.pc .b.vid{place-items:end start}.pc .b.vid em{margin:0 0 5px 7px;font-size:13px;color:#EEF2F4;text-shadow:0 1px 6px rgba(0,0,0,.8)}
 .pc.hit .f{animation:hit 1.2s ease-out}
 @keyframes hit{0%{box-shadow:0 0 0 2px rgba(238,242,244,.95),0 0 40px rgba(169,211,238,.8)}100%{box-shadow:0 0 0 .5px rgba(238,242,244,.16),0 0 0 rgba(169,211,238,0)}}
 #pcX.seam .pc .f{box-shadow:0 0 0 1px rgba(169,211,238,.6),0 0 14px rgba(169,211,238,.3);transition:box-shadow .8s}
@@ -272,14 +274,17 @@ const PIECES=(()=>{const X=$("pcX"),GR=$("pcGrid"),SG=$("pcStage"),NN=TRACKS.len
  function build(){const {W,H}=DUST.stage();SG.style.width=W+"px";SG.style.height=H+"px";DUST.addStage(SG);const cg=coverGeo(),C=cg.C;G={W,H,C,wide:cg.wide,x0:(W-C)/2,y0:cg.top,tw:C/COLS,th:C/ROWS};
   GR.style.left=G.x0+"px";GR.style.top=G.y0+"px";GR.style.width=G.C+"px";GR.style.height=G.C+"px";
   GR.querySelector(".pcs").innerHTML=Array.from({length:NN},(_,i)=>{const c=i%COLS,r=(i/COLS)|0;
-   return '<div class="pc" style="width:'+G.tw+'px;height:'+G.th+'px"><i class="f" style="background-image:url('+COVER+');background-size:'+G.C+'px '+G.C+'px;background-position:'+(-c*G.tw)+'px '+(-r*G.th)+'px"></i><i class="b"><em>'+pad(i+1)+'</em></i></div>'}).join("");
-  tiles=[...GR.querySelectorAll(".pc")].map((el,i)=>({el,i,c:i%COLS,r:(i/COLS)|0,go:-1,landed:false,x:0,y:0,z:0,s:1,ry:0}))}
+   return '<div class="pc" style="width:'+G.tw+'px;height:'+G.th+'px"><i class="f" style="background-image:url('+COVER+');background-size:'+G.C+'px '+G.C+'px;background-position:'+(-c*G.tw)+'px '+(-r*G.th)+'px"></i><i class="b"><canvas width="200" height="120"></canvas><em>'+pad(i+1)+'</em></i></div>'}).join("");
+  tiles=[...GR.querySelectorAll(".pc")].map((el,i)=>{const b=el.querySelector(".b"),cv=b.querySelector("canvas");return{el,i,c:i%COLS,r:(i/COLS)|0,go:-1,landed:false,x:0,y:0,z:0,s:1,ry:0,b,cv,cx:cv.getContext("2d"),von:false}});
+  if(!RMq&&!VID){VID=document.createElement("video");VID.muted=true;VID.defaultMuted=true;VID.loop=true;VID.playsInline=true;VID.setAttribute("playsinline","");VID.setAttribute("muted","");VID.preload="auto";VID.src="bgv/mosaic.mp4";VID.play().catch(()=>{})}}
+ /* mỗi mảnh mang video của bài tương ứng (1 video lưới 4x4 cho cả 15 bài); mảnh đáp xuống thì hiện phần ảnh bìa */
+ let VID=null;function vidDraw(){if(!VID||VID.readyState<2||VID.paused)return;tiles.forEach(p=>{if(p.landed)return;try{p.cx.drawImage(VID,(p.i%4)*320,((p.i/4)|0)*192,320,192,0,0,200,120)}catch(_){return}if(!p.von){p.von=true;p.b.classList.add("vid")}})}
  let oA=0;
  function orbit(k,n,t){const Rx=G.wide?Math.min(G.W*.4,G.C*1.3):Math.min(G.W*.5,420),Ry=G.wide?Math.min(G.H*.2,G.C*.42):Math.min(G.H*.22,190),a=2*Math.PI*k/n+(t-oA)*.22,d=Math.cos(a);
   return{x:G.C/2+Rx*Math.sin(a)-G.tw/2,y:G.C/2+Ry*d*.8-G.th/2+12*Math.sin(a*2+t*.5),z:d*160,s:.62+.48*Math.pow((d+1)/2,1.4),ry:180-Math.sin(a)*50,o:.25+.75*Math.pow((d+1)/2,1.1)}}
  const io=k=>1-Math.pow(1-k,3);
  function draw(t){
-  tilt+=(tiltTo-tilt)*.02;shake=0;
+  tilt+=(tiltTo-tilt)*.02;shake=0;vidDraw();
   const sx=(Math.random()-.5)*shake,sy=(Math.random()-.5)*shake;
   GR.style.transform="translate3d("+sx.toFixed(2)+"px,"+sy.toFixed(2)+"px,0) rotateX("+(16*tilt).toFixed(2)+"deg) rotateY("+(-12*tilt).toFixed(2)+"deg) rotateZ("+(2*tilt).toFixed(2)+"deg)";
   tiles.forEach(p=>{let x,y,z,s,ry,o=1;
@@ -289,7 +294,7 @@ const PIECES=(()=>{const X=$("pcX"),GR=$("pcGrid"),SG=$("pcStage"),NN=TRACKS.len
     if(u>=1){x=tx;y=ty;z=0;s=1;ry=0;if(!p.landed){p.landed=true;land(p)}}}
    p.el.style.transform="translate3d("+x.toFixed(1)+"px,"+y.toFixed(1)+"px,"+z.toFixed(1)+"px) rotateY("+ry.toFixed(1)+"deg) scale("+s.toFixed(3)+")";
    p.el.style.opacity=o.toFixed(3)})}
- function land(p){placed++;tiltTo=Math.pow(1-placed/NN,1.2);p.el.classList.add("hit");try{DUST.spark(p.el.querySelector(".f").getBoundingClientRect(),6)}catch(_){}}
+ function land(p){placed++;if(placed>=NN&&VID){setTimeout(()=>{try{VID.pause();VID.removeAttribute("src");VID.load()}catch(_){}},1500)}tiltTo=Math.pow(1-placed/NN,1.2);p.el.classList.add("hit");try{DUST.spark(p.el.querySelector(".f").getBoundingClientRect(),6)}catch(_){}}
  function cap(i,d){const n=$("pcN"),tt=$("pcT");[n,tt].forEach(e=>{e.style.setProperty("--d",d+"s");e.classList.remove("in")});
   setTimeout(()=>{n.innerHTML=pad(i+1)+" <span>/ "+NN+"</span>";tt.textContent=TRACKS[i].title;[n,tt].forEach(e=>{void e.offsetWidth;e.classList.add("in")})},d*300)}
  function launch(i,dur){const p=tiles[i];p.dur=dur;p.go=now();p.el.classList.add("fly")}

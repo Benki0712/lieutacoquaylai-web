@@ -457,6 +457,14 @@ html body .top::before{height:calc(112px + env(safe-area-inset-top,0px))!importa
 #pt em{display:block;font-style:normal;font-weight:400;font-size:14px;line-height:1.35;color:rgba(241,244,242,.62);margin-top:2px}
 .toast.lo{top:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
 html body .snav{background:linear-gradient(rgba(8,29,31,0),rgba(8,29,31,.97) 34%)}
+
+html body #mGo{display:none!important}#memo.has:not(.lock) .mic{cursor:pointer}
+
+.cacc .cbd h5{margin:14px 0 4px;font:700 13px/1.3 var(--fb);color:rgba(241,244,242,.62)}.cacc .cbd p{white-space:pre-line}
+
+.clipbg{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.clipbg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s;filter:brightness(.5) saturate(1.1)}
+.clipbg video.on{opacity:1}
 </style>
 <style>
 @font-face{font-family:"NANG Panton";src:url(pt-Regular.woff) format("woff");font-weight:300 500;font-display:swap;ascent-override:88%;descent-override:22%;line-gap-override:0%}
@@ -1059,7 +1067,7 @@ html.sndon #snd .von svg{translate:-1px 0}
 <script>
 /* ===== v13: bộ nút (storyboard 13) ===== */
 let NU=false,FM=false;
-const IV="20261209a"; /* đổi số này mỗi lần sửa intro.html để trình duyệt không dùng bản cũ */
+const IV="20261210a"; /* đổi số này mỗi lần sửa intro.html để trình duyệt không dùng bản cũ */
 const V13RM=matchMedia("(prefers-reduced-motion: reduce)");
 const PLAY_S=[[[6.5,3.5],[12.5,7.2],[12.5,16.8],[6.5,20.5]],[[12.5,7.2],[19.5,12],[19.5,12],[12.5,16.8]]];
 const PAUSE_S=[[[5.5,3.8],[10,3.8],[10,20.2],[5.5,20.2]],[[14,3.8],[18.5,3.8],[18.5,20.2],[14,20.2]]];
@@ -1175,7 +1183,7 @@ const ALBUM={
   playlist:"https://www.youtube.com/playlist?list=PLWkF3dH16oco",            
   listen:[{name:"Spotify",url:""},{name:"Apple Music",url:""},{name:"YouTube Music",url:""}],
   thanks:"Cảm ơn bạn đã nghe tới đây.",
-  memo:{need:5,title:"Lời nhắn của BENKI",src:"",note:"Chỉ người nghe tới đây mới nghe được đoạn này."},
+  memo:{need:5,title:"Lời nhắn của BENKI",src:"audio/loi-nhan.m4a",note:"Chỉ người nghe tới đây mới nghe được đoạn này."},
   ga4:"",                 
   revealAfter:8,          
   loopQ:"Liệu ta có quay lại?",   
@@ -1191,19 +1199,19 @@ const ALBUM={
 };
 const TRACKS=[
  ["Liệu Rằng","BENKI","cU9oX1oGTlc",0,"Anh có nhớ mình là ai không?","Scriptwriter: BENKI"],
- ["Im Lặng","BENKI","mgZVeHh8d2U","","Tình mình giờ chỉ có trong cơn mơ","Songwriters: BENKI, tKay\nVocal Producers: MKM, tKay"],
- ["Em Vẫn Thế","BENKI ft. Dewie","DrKoqtwzSE0","","Dù là ngàn năm trôi anh vẫn thế","Songwriters: BENKI, tKay, Dewie\nVocal Producers: MKM, tKay"],
- ["U Mê","BENKI ft. Pinny","qkIg8xtiw44","","Sự thật là u mê trong anh","Songwriters: BENKI, tKay, Pinny\nVocal Producers: MKM, tKay"],
- ["Tưởng Tượng","BENKI ft. SEANPOET","X37Kk3Kj_kE","","","Songwriters: BENKI, tKay, SEANPOET\nVocal Producers: MKM, tKay"],
- ["Anh Không Thể","BENKI ft. Fishy","1vrlxeT8JJk","","Thôi đến đây rồi, đến lúc anh phải đi thôi","Songwriters: BENKI, Fishy\nVocal Producers: MKM, tKay, Mai Xuân Thứ"],
- ["Còn Lại Gì","BENKI ft. Darki","39pxkBQ_N34","","Nói anh nghe hạnh phúc là gì?","Songwriters: BENKI, tKay, Darki\nVocal Producers: MKM, tKay"],
- ["Ôm Mơ","BENKI","6_sAN_oNjpg",0,"Đã đủ làm bản thân anh trưởng thành hơn chưa?","Scriptwriter: BENKI"],
- ["Quay Về","BENKI","ONmXx14m42A","","Ngờ đâu sau câu yêu, em dối gian anh vậy","Songwriters: BENKI, tKay\nVocal Producers: MKM, tKay"],
- ["U Tối","BENKI","UOSjGKf009o","","Người thay thế, anh là người thay thế","Songwriter: BENKI\nVocal Producers: MKM, tKay"],
- ["Anh Phải Đi","BENKI","-XAmq9NQGp4","","Giá như tất cả chỉ là mơ thôi","Songwriter: BENKI\nVocal Producers: MKM, tKay"],
- ["Yêu Từ Đầu","BENKI ft. Nuilillaw","Bp4pLrVLQOg","","Sống yên bình, chẳng phải là anh nữa đâu mà","Songwriters: BENKI, tKay, Nuilillaw\nVocal Producers: MKM, tKay"],
- ["Liệu Ta Có Quay Lại","BENKI ft. Pinny","LdNYgAz8Bv4","","Liệu hai ta có thể quay trở về","Songwriters: BENKI, tKay, Pinny\nVocal Producers: MKM, tKay"],
- ["Ai Rồi Cũng Khác","BENKI ft. Winno","w5tzsfe59ds","","Giờ anh đã sober and over","Songwriters: BENKI, tKay, Winno\nVocal Producers: MKM, tKay"],
+ ["Im Lặng","BENKI","mgZVeHh8d2U",70,"Tình mình giờ chỉ có trong cơn mơ","Songwriters: BENKI, tKay\nVocal Producers: MKM, tKay"],
+ ["Em Vẫn Thế","BENKI ft. Dewie","DrKoqtwzSE0",107,"Dù là ngàn năm trôi anh vẫn thế","Songwriters: BENKI, tKay, Dewie\nVocal Producers: MKM, tKay"],
+ ["U Mê","BENKI ft. Pinny","qkIg8xtiw44",109,"Sự thật là u mê trong anh","Songwriters: BENKI, tKay, Pinny\nVocal Producers: MKM, tKay"],
+ ["Tưởng Tượng","BENKI ft. SEANPOET","X37Kk3Kj_kE",195,"","Songwriters: BENKI, tKay, SEANPOET\nVocal Producers: MKM, tKay"],
+ ["Anh Không Thể","BENKI ft. Fishy","1vrlxeT8JJk",122,"Thôi đến đây rồi, đến lúc anh phải đi thôi","Songwriters: BENKI, Fishy\nVocal Producers: MKM, tKay, Mai Xuân Thứ"],
+ ["Còn Lại Gì","BENKI ft. Darki","39pxkBQ_N34",89,"Nói anh nghe hạnh phúc là gì?","Songwriters: BENKI, tKay, Darki\nVocal Producers: MKM, tKay"],
+ ["Ôm Mơ","BENKI","6_sAN_oNjpg",17,"Đã đủ làm bản thân anh trưởng thành hơn chưa?","Scriptwriter: BENKI"],
+ ["Quay Về","BENKI","ONmXx14m42A",165,"Ngờ đâu sau câu yêu, em dối gian anh vậy","Songwriters: BENKI, tKay\nVocal Producers: MKM, tKay"],
+ ["U Tối","BENKI","UOSjGKf009o",44,"Người thay thế, anh là người thay thế","Songwriter: BENKI\nVocal Producers: MKM, tKay"],
+ ["Anh Phải Đi","BENKI","-XAmq9NQGp4",56,"Giá như tất cả chỉ là mơ thôi","Songwriter: BENKI\nVocal Producers: MKM, tKay"],
+ ["Yêu Từ Đầu","BENKI ft. Nuilillaw","Bp4pLrVLQOg",133,"Sống yên bình, chẳng phải là anh nữa đâu mà","Songwriters: BENKI, tKay, Nuilillaw\nVocal Producers: MKM, tKay"],
+ ["Liệu Ta Có Quay Lại","BENKI ft. Pinny","LdNYgAz8Bv4",124,"Liệu hai ta có thể quay trở về","Songwriters: BENKI, tKay, Pinny\nVocal Producers: MKM, tKay"],
+ ["Ai Rồi Cũng Khác","BENKI ft. Winno","w5tzsfe59ds",214,"Giờ anh đã sober and over","Songwriters: BENKI, tKay, Winno\nVocal Producers: MKM, tKay"],
  ["In Sâu Tâm Trí","BENKI","v3C7p8DdbWk",0,"Vậy thì mình bắt đầu lại nha","Scriptwriter: BENKI"]
 ].map(([title,artist,yt,start,line,credit],i)=>({title,artist,yt,start,line,credit,clip:"clips/"+String(i+1).padStart(2,"0")+".mp4",cover:""}));
 const $=id=>document.getElementById(id),pad=k=>String(k).padStart(2,"0"),n=TRACKS.length,step=360/n;
@@ -1401,7 +1409,7 @@ function bgInfo(src,inf){for(const k in BG){const b=BG[k];if(b&&b.f()&&src===b.f
 function bgStart(){if(!YT){bgCanvas();return}const b=BG[owner];if(!b)return;ybgFit();clearTimeout(bgT);const i=M.cur;bgT=setTimeout(()=>{if(M.cur===i&&!modal)b.load(i)},600)}
 function bgStopAll(){clearTimeout(bgT);for(const k in BG)if(BG[k])BG[k].stop()}
 function bgPause(p){const b=BG[owner];if(b)b.pause(p)}
-const BGV_OK=YT&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!(navigator.connection&&navigator.connection.saveData)&&!((navigator.deviceMemory||8)<=3||(navigator.hardwareConcurrency||8)<=4);
+const BGV_OK=false&&YT&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!(navigator.connection&&navigator.connection.saveData)&&!((navigator.deviceMemory||8)<=3||(navigator.hardwareConcurrency||8)<=4);
 function ybgFit(){document.querySelectorAll(".ybg").forEach(d=>{const p=d.parentElement.getBoundingClientRect();d.style.setProperty("--ys",(Math.max(p.width/356,p.height/200)*1.12).toFixed(2))})}
 let bgvW=false;function bgvWatch(){if(bgvW)return;bgvW=true;let n=0,sum=0,last=performance.now();const f=tt=>{const dt=tt-last;last=tt;if(!document.hidden&&dt<250){n++;sum+=dt}if(n<90)requestAnimationFrame(f);else if(sum/n>40)bgvOff()};requestAnimationFrame(f)}
 function bgvOff(){bgStopAll();BG.hl=BG.ring=null;setTimeout(()=>document.querySelectorAll(".ybg").forEach(d=>d.remove()),1400);track("bgv_off")}
@@ -1412,6 +1420,35 @@ function mkCanvas(host){const c=document.createElement("canvas");c.width=96;c.he
 function bgCanvas(){for(const k in CV)CV[k].c.classList.toggle("on",k===owner)}
 function drawBg(){if(YT||!M.v||M.v.readyState<2||!M.v.videoWidth)return;const o=CV[owner];if(!o)return;o.x.drawImage(M.v,0,0,96,54)}
 const COARSEP=matchMedia("(pointer:coarse)").matches;
+const SC=n=>"Music Producer: tKay\nSongwriter"+(n.includes(",")?"s":"")+": "+n+"\nVocal Producers: MKM, tKay\nMixing & Mastering: MKM\nVocal Arranger: MKM";
+const SKIT="Music Producer: tKay\nScriptwriter: BENKI\nVoice Dub: Hoàng Khuyết, Kim Thoa\nMixing & Mastering: tKay";
+const CRD=[SKIT,
+ "Artist: BENKI\n"+SC("BENKI, tKay"),
+ "Artist: BENKI, Dewie\n"+SC("BENKI, tKay, Dewie"),
+ "Artist: BENKI, Pinny\n"+SC("BENKI, tKay, Pinny"),
+ "Artist: BENKI, SEANPOET\n"+SC("BENKI, tKay, SEANPOET"),
+ "Artist: BENKI, Fishy\nMusic Producer: tKay\nSongwriters: BENKI, Fishy\nVocal Producers: MKM, tKay, Mai Xuân Thứ\nMixing & Mastering: MKM\nVocal Arranger: Mai Xuân Thứ",
+ "Artist: BENKI, Darki\n"+SC("BENKI, tKay, Darki"),
+ SKIT,
+ "Artist: BENKI\n"+SC("BENKI, tKay"),
+ "Artist: BENKI\n"+SC("BENKI"),
+ "Artist: BENKI\n"+SC("BENKI"),
+ "Artist: BENKI, Nuilillaw\n"+SC("BENKI, tKay, Nuilillaw"),
+ "Artist: BENKI, Pinny\n"+SC("BENKI, tKay, Pinny"),
+ "Artist: BENKI, Winno\n"+SC("BENKI, tKay, Winno"),
+ SKIT];
+const CRG=[["Music Video","xuanve",[["Nguyễn Năng Hải An","Director","nguyennanghaian"],["Thái Đỗ","DOP / CamOP","thai-do"],["Phương Linh","Producer","phuong-linh"],["Lê Duy","Producer","le-duy"],["Tuấn Khang","AD · Editor","tuan-khang"],["Hải Đăng","Grip / AC","hai-dang"],["Dương Trí Hưng","Gaffer","tri-hung"],["An Hòa","Set Design","an-hoa"],["Hanni Cao","Set Design","hanni-cao"],["Lê Ngọc Trinh","Set Design","le-ngoc-trinh"],["Duy Béo","BTS","duy-beo"],["aintnowayback","Typo","aintnowayback"],["THANKPAIN","Stylist","thankpain"]]],
+ ["Starring","",[["Vinh Quang","Starring","benki"],["Yến Oanh","Starring","yen-oanh"]]],
+ ["BENKI Team","",[["Stacy","BENKI’s Manager",""],["Nguyễn Thiên","M.U.A","nguyen-thien"],["Thảo Trinh","Hairstylist","thao-trinh"],["nailbyien.uanh","Nail Artist","nailbyien"]]],
+ ["Pinny Team","",[["Anna Ngo","Pinny’s Manager","anna-ngo"],["Miran","Pinny’s Social Media","miran"]],[3,12]],
+ ["Project","",[["Bích Phượng","Project Manager · A&R · Creative Communications","bich-phuong"],["joyyrgn","Creative Communications","joyyrgn"],["Bibibebe","Creative Communications",""],["Minh Nguyên","Creative Communications","minh-nguyen"]]],
+ ["Distribution","",[["MMusic Records","Distribution & Social Media Support","mmusic"],["METUB","YouTube Channel Optimisation","metub"]]]];
+
+/* Track by Track: đủ credit như file docx — phần nhạc của bài + các nhóm làm chung */
+function crFull(i){const f=document.createDocumentFragment(),P=(t)=>{const p=document.createElement("p");p.textContent=t;return p};
+ f.appendChild(P(CRD[i]||TRACKS[i].credit||""));
+ CRG.forEach(([h,lg,ps,only])=>{if(only&&!only.includes(i))return;const m=new Map();ps.forEach(([nm,r])=>r.split(" · ").forEach(x=>{if(!m.has(x))m.set(x,[]);m.get(x).push(nm)}));
+  const hh=document.createElement("h5");hh.textContent=h+(lg?" · XUANVE CREATIVE":"");f.appendChild(hh);f.appendChild(P([...m].map(([r,n])=>r+": "+n.join(", ")).join("\n")))});return f}
 const ROLES=["Bài chủ đạo","Dễ nghe nhất","Khác biệt nhất"],PK=ALBUM.picks,HST=$("hst"),subs=[];
 PK.forEach((p,j)=>{const t=TRACKS[p],d=document.createElement("div");d.className="sc";
  d.innerHTML='<div class="c3 cvr">'+cv(p)+'</div><div class="t"><div class="lcd"><i class="eq"><b></b><b></b><b></b></i><span class="ln"></span><span class="lr"></span><span class="lt">0:00</span></div><h3 class="ht"></h3><p class="ha"></p><p class="ly" aria-live="polite"></p><div class="acts"></div></div>';
@@ -1533,8 +1570,19 @@ layout();addEventListener("resize",layout);
 const norm=x=>((x%360)+540)%360-180;
 function goTo(i){const b=-i*step,k=Math.round((angle-b)/360);target=b+360*k}
 let rp=0;
+/* video nền 8 giây của từng bài (tự lưu trên web, tắt tiếng, lặp) cho Highlight và Tracklist */
+const CLIP_OK=!V13RM.matches&&!(navigator.connection&&navigator.connection.saveData);
+function clipLayer(host){if(!CLIP_OK)return{set(){},vis(){}};const w=document.createElement("div");w.className="clipbg";w.setAttribute("aria-hidden","true");
+ const v=[0,1].map(()=>{const e=document.createElement("video");e.muted=true;e.defaultMuted=true;e.loop=true;e.playsInline=true;e.setAttribute("playsinline","");e.setAttribute("muted","");e.preload="none";e.disablePictureInPicture=true;w.appendChild(e);return e});host.appendChild(w);
+ let cur=-1,k=0,seen=false;const play=e=>{const q=e.play();if(q&&q.catch)q.catch(()=>{})};
+ return{set(i){if(i==null||i<0||i===cur)return;cur=i;k^=1;const e=v[k],o=v[k^1];e.classList.remove("on");e.preload="auto";e.src="bgv/"+pad(i+1)+".mp4";
+   e.oncanplay=()=>{e.oncanplay=null;if(cur!==i)return;if(seen)play(e);e.classList.add("on");o.classList.remove("on");setTimeout(()=>{if(!o.classList.contains("on"))o.pause()},1000)};e.load()},
+  vis(on){seen=on;v.forEach(e=>{if(on&&e.classList.contains("on"))play(e);else if(!on)e.pause()})}}}
+const CB={hl:clipLayer($("bgh")),ring:clipLayer($("bgt"))};
+if(CLIP_OK&&"IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(x=>{const b=x.target.id==="bgh"?CB.hl:CB.ring;b.vis(x.isIntersecting&&!document.hidden)}),{threshold:0});io.observe($("bgh"));io.observe($("bgt"));
+ document.addEventListener("visibilitychange",()=>{if(document.hidden){CB.hl.vis(false);CB.ring.vis(false)}else{const vh=innerHeight;[["bgh",CB.hl],["bgt",CB.ring]].forEach(([id,b])=>{const r=$(id).getBoundingClientRect();b.vis(r.bottom>0&&r.top<vh)})}})}
 const RB=[0,1].map(()=>{const d=document.createElement("div");d.className="sub";d.style.opacity="0";$("bgt").appendChild(d);return d});let rbI=0,rbT=0,rbS=-1;
-function ringBg(s){clearTimeout(rbT);rbT=setTimeout(()=>{if(s===rbS)return;rbS=s;rbI^=1;const d=RB[rbI];softBg(d,thumbOf(s),200+s*2);d.style.opacity="1";RB[rbI^1].style.opacity="0"},380)}
+function ringBg(s){CB.ring.set(s);clearTimeout(rbT);rbT=setTimeout(()=>{if(s===rbS)return;rbS=s;rbI^=1;const d=RB[rbI];softBg(d,thumbOf(s),200+s*2);d.style.opacity="1";RB[rbI^1].style.opacity="0"},380)}
 function select(s){sel=s;if(s!==rStay)rStay=-1;ringNu(99);ringBg(s);$("sn").textContent=pad(s+1)+"/"+n;$("rlt").textContent="0:00";$("stt").textContent=TRACKS[s].title;$("sa").textContent=TRACKS[s].artist||"";
  $("sb").disabled=!live[s];$("sb").innerHTML=live[s]?ic("play")+"<span>Xem đầy đủ</span>":"Sắp ra mắt";items.forEach((e,k)=>e.classList.toggle("f",k===s));
  clearTimeout(rtm);if(owner==="ring")rtm=setTimeout(ringPlay,550)}
@@ -1624,7 +1672,7 @@ function memoPlay(){if(!MEMO.src)return;
    toast("Nếu lời nhắn này chạm tới bạn, gửi nó cho một người cũng cần nghe.","Tạo ảnh chia sẻ",makeCard,9000)}}
  if(mAu.paused){if(M.cur>=0&&!M.paused){mVidPaused=true;togglePause()}mAu.play().then(()=>memoState(true),()=>{});track("memo_play")}
  else{mAu.pause();memoState(false)}}
-$("mGo").onclick=memoPlay;$("mSh").onclick=makeCard;
+$("mGo").onclick=memoPlay;{const mic=document.querySelector("#memo .mic");if(mic){mic.setAttribute("role","button");mic.tabIndex=0;mic.setAttribute("aria-label","Nghe lời nhắn");const go=e=>{if(!$("memo").classList.contains("lock")&&MEMO.src){e.preventDefault();memoPlay()}};mic.addEventListener("click",go);mic.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")go(e)})}}$("mSh").onclick=makeCard;
 let toT=0;
 function toast(html,btn,fn,ms){$("toast").classList.remove("lo");$("toastP").innerHTML=html;const b=$("toastB");b.hidden=!btn;b.textContent=btn||"";b.onclick=()=>{$("toast").hidden=true;if(fn)fn()};
  $("toast").hidden=false;clearTimeout(toT);toT=setTimeout(()=>{$("toast").hidden=true},ms||6000)}
@@ -1769,7 +1817,7 @@ function wrapSong(dir){filmsFresh();if(!WRAP||!WRAP.ok||V13RM.matches||INTRO||ow
 wrapSong.n=0;
 /* màu nền theo ảnh của bài, lọc cam đỏ vàng thành xám bạc */
 const TINTC={},TINT0="hsl(184 28% 22%)";
-function hlTint(){const p=PK[hc],b=$("bgh");if(!b||p==null)return;let t=b.querySelector(".htint");if(!t){t=document.createElement("div");t.className="htint";t.setAttribute("aria-hidden","true");b.appendChild(t)}
+function hlTint(){const p=PK[hc],b=$("bgh");if(!b||p==null)return;CB.hl.set(p);let t=b.querySelector(".htint");if(!t){t=document.createElement("div");t.className="htint";t.setAttribute("aria-hidden","true");b.appendChild(t)}
  const set=c=>{if(PK[hc]===p)t.style.backgroundColor=c};if(TINTC[p])return set(TINTC[p]);set(TINT0);
  const id=ytId(TRACKS[p].yt);if(!id)return;const im=new Image();im.crossOrigin="anonymous";
  im.onload=()=>{let col=TINT0;try{const c=document.createElement("canvas");c.width=c.height=32;const x=c.getContext("2d");x.drawImage(im,0,0,32,32);const d=x.getImageData(0,0,32,32).data;let R=0,G=0,B=0,n=0;
@@ -1853,8 +1901,8 @@ function fmBar(t,d){const b=$("fbar");if(!b||b.classList.contains("on"))return;c
   ["BENKI Team","",[["Nguyễn Thiên","M.U.A","nguyen-thien"],["Thảo Trinh","Hairstylist","thao-trinh"],["nailbyien.uanh","Nail Artist","nailbyien"]]],
   ["Zoo Production House","",[["Phan Minh Tài","Photo","phan-minh-tai"],["Ngọc Vương","Lighting","ngoc-vuong"],["Trường Thành","Lighting","truong-thanh"]],"zoo"],
   ["Pinny Team","",[["Anna Ngo","Pinny's Manager","anna-ngo"],["Miran","Pinny's Social Media","miran"]]],
-  ["Creative Communications","",[["Bích Phượng","Creative Communications",""],["joyyrgn","Creative Communications",""],["Bibibebe","Creative Communications",""],["Minh Nguyên","Creative Communications",""]]],
-  ["Project","",[["Stacy","BENKI's Manager",""],["Bích Phượng","Project Manager, A&R",""]]],
+  ["Creative Communications","",[["Bích Phượng","Creative Communications",""],["joyyrgn","Creative Communications","joyyrgn"],["Bibibebe","Creative Communications",""],["Minh Nguyên","Creative Communications","minh-nguyen"]]],
+  ["Project","",[["Stacy","BENKI's Manager",""],["Bích Phượng","Project Manager, A&R","bich-phuong"]]],
   ["MMusic Records","",[["MMusic Records","Distribution & Social Media Support","mmusic"]]],
   ["METUB","",[["METUB","YouTube Channel Optimisation","metub"]]]];
  const gid=n=>"cg-"+n.toLowerCase().replace(/[^a-z0-9]+/g,"-");
@@ -1880,7 +1928,7 @@ function fmBar(t,d){const b=$("fbar");if(!b||b.classList.contains("on"))return;c
    const d=el("div","cgx");d.id=gid(nm);const h=el("h4");if(logo){const i=el("i","lg");i.style.backgroundImage="url("+PP(logo)+")";h.appendChild(i)}h.appendChild(document.createTextNode(nm));if(sub)h.appendChild(el("em",null," · "+sub));d.appendChild(h);
    const gr=el("div","pg");list.forEach(([n2,r,f])=>{const t=el("div","pt");const tx=el("span","bt2");tx.append(el("b",null,n2),el("span",null,r));t.append(photo("ph2",f,n2),tx);gr.appendChild(t)});d.appendChild(gr);p.appendChild(d)});
   if(TRACKS.some(t=>t.credit)){const d=el("div","cgx");d.appendChild(el("h4",null,"Track by Track"));
-   TRACKS.forEach((t,i)=>{if(!t.credit)return;const a=el("div","cacc");a.innerHTML='<button type="button" aria-expanded="false"><span></span><i aria-hidden="true"></i></button><div class="cbd"><div><p></p></div></div>';a.querySelector("span").textContent=pad(i+1)+" · "+t.title;a.querySelector("p").textContent=t.credit;
+   TRACKS.forEach((t,i)=>{const ct=CRD[i]||t.credit;if(!ct)return;const a=el("div","cacc");a.innerHTML='<button type="button" aria-expanded="false"><span></span><i aria-hidden="true"></i></button><div class="cbd"><div><p></p></div></div>';a.querySelector("span").textContent=pad(i+1)+" · "+t.title;{const bx=a.querySelector(".cbd > div");bx.innerHTML="";bx.appendChild(crFull(i))}
     a.querySelector("button").onclick=e=>{const on=!a.classList.contains("on");a.classList.toggle("on",on);e.currentTarget.setAttribute("aria-expanded",on)};d.appendChild(a)});p.appendChild(d)}
   add("Credits",p)}
  {const a2=sec.querySelector(".art2");if(a2)a2.hidden=true}
@@ -1946,29 +1994,7 @@ function wrapRing(){wrSY=scrollY;filmsFresh();if(!WRAP||!WRAP.ok||WRAP.busy||V13
 const PIC={"BENKI":"benki","tKay":"tkay","MKM":"mkm","Mai Xuân Thứ":"mai-xuan-thu","Dewie":"dewie","Pinny":"pinny","SEANPOET":"seanpoet","Fishy":"fishy","Darki":"darki","Nuilillaw":"nuilillaw","Winno":"winno"};
 const picU=nm=>PIC[nm]?"ppl/"+PIC[nm]+".webp":"";
 /* v17: credit từng bài theo đúng 15 file docx (folder "Credit Liệu Ta Có Quay Lại") */
-const SC=n=>"Music Producer: tKay\nSongwriter"+(n.includes(",")?"s":"")+": "+n+"\nVocal Producers: MKM, tKay\nMixing & Mastering: MKM\nVocal Arranger: MKM";
-const SKIT="Music Producer: tKay\nScriptwriter: BENKI\nVoice Dub: Hoàng Khuyết, Kim Thoa\nMixing & Mastering: tKay";
-const CRD=[SKIT,
- "Artist: BENKI\n"+SC("BENKI, tKay"),
- "Artist: BENKI, Dewie\n"+SC("BENKI, tKay, Dewie"),
- "Artist: BENKI, Pinny\n"+SC("BENKI, tKay, Pinny"),
- "Artist: BENKI, SEANPOET\n"+SC("BENKI, tKay, SEANPOET"),
- "Artist: BENKI, Fishy\nMusic Producer: tKay\nSongwriters: BENKI, Fishy\nVocal Producers: MKM, tKay, Mai Xuân Thứ\nMixing & Mastering: MKM\nVocal Arranger: Mai Xuân Thứ",
- "Artist: BENKI, Darki\n"+SC("BENKI, tKay, Darki"),
- SKIT,
- "Artist: BENKI\n"+SC("BENKI, tKay"),
- "Artist: BENKI\n"+SC("BENKI"),
- "Artist: BENKI\n"+SC("BENKI"),
- "Artist: BENKI, Nuilillaw\n"+SC("BENKI, tKay, Nuilillaw"),
- "Artist: BENKI, Pinny\n"+SC("BENKI, tKay, Pinny"),
- "Artist: BENKI, Winno\n"+SC("BENKI, tKay, Winno"),
- SKIT];
-const CRG=[["Music Video","xuanve",[["Nguyễn Năng Hải An","Director","nguyennanghaian"],["Thái Đỗ","DOP / CamOP","thai-do"],["Phương Linh","Producer","phuong-linh"],["Lê Duy","Producer","le-duy"],["Tuấn Khang","AD · Editor","tuan-khang"],["Hải Đăng","Grip / AC","hai-dang"],["Dương Trí Hưng","Gaffer","tri-hung"],["An Hòa","Set Design","an-hoa"],["Hanni Cao","Set Design","hanni-cao"],["Lê Ngọc Trinh","Set Design","le-ngoc-trinh"],["Duy Béo","BTS","duy-beo"],["aintnowayback","Typo","aintnowayback"],["THANKPAIN","Stylist","thankpain"]]],
- ["Starring","",[["Vinh Quang","Starring","benki"],["Yến Oanh","Starring","yen-oanh"]]],
- ["BENKI Team","",[["Stacy","BENKI’s Manager",""],["Nguyễn Thiên","M.U.A","nguyen-thien"],["Thảo Trinh","Hairstylist","thao-trinh"],["nailbyien.uanh","Nail Artist","nailbyien"]]],
- ["Pinny Team","",[["Anna Ngo","Pinny’s Manager","anna-ngo"],["Miran","Pinny’s Social Media","miran"]],[3,12]],
- ["Project","",[["Bích Phượng","Project Manager · A&R · Creative Communications",""],["joyyrgn","Creative Communications",""],["Bibibebe","Creative Communications",""],["Minh Nguyên","Creative Communications",""]]],
- ["Distribution","",[["MMusic Records","Distribution & Social Media Support","mmusic"],["METUB","YouTube Channel Optimisation","metub"]]]];
+
 Object.assign(PIC,{"Hoàng Khuyết":"hoang-khuyet","Kim Thoa":"kim-thoa"});
 function songCredit(i){const m=new Map(),add=(nm,r)=>{nm=nm.trim();if(!nm)return;if(!m.has(nm))m.set(nm,[]);const a=m.get(nm);if(!a.includes(r))a.push(r)};
  (CRD[i]||"").split("\n").forEach(l=>{const mm=/^([^:]+):\s*(.+)$/.exec(l);if(!mm)return;const k=mm[1].trim().toLowerCase(),r=/^songwriter/.test(k)?"Songwriter":/^vocal producer/.test(k)?"Vocal Producer":mm[1].trim();mm[2].split(",").forEach(x=>add(x,r))});

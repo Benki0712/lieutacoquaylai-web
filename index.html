@@ -1222,7 +1222,7 @@ const ALBUM={
   photos:["solo/p1.webp","solo/p2.webp","solo/p3.webp","solo/p4.webp","solo/p5.webp"],  
   bio:"Album thực hiện cùng producer tKay, với sự góp giọng của Dewie, Pinny, SEANPOET, Fishy, Darki, Nuilillaw và Winno.",
   social:[{name:"YouTube",url:""},{name:"Facebook",url:""},{name:"Instagram",url:""},{name:"TikTok",url:""}],
-  playlist:"https://www.youtube.com/playlist?list=PLWkF3dH16oco",            
+  playlist:"https://www.youtube.com/playlist?list=PLWkF3dH16oco",inboxUrl:"/api/loi-nhan",            
   listen:[{name:"Spotify",url:""},{name:"Apple Music",url:""},{name:"YouTube Music",url:""}],
   thanks:"Cảm ơn bạn đã nghe tới đây.",
   memo:{need:5,title:"Lời nhắn của BENKI",src:"audio/loi-nhan.m4a",note:"Chỉ người nghe tới đây mới nghe được đoạn này."},
@@ -2108,7 +2108,7 @@ $("end").insertAdjacentHTML("afterbegin","");
 /* ===== v16: để lại lời nhắn đến BENKI ===== */
 const MSH=(()=>{const d=document.createElement("div");d.className="csh msh";d.id="msh";d.hidden=true;d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-labelledby","mshT");
  d.innerHTML='<div class="cshp"><span class="grab" aria-hidden="true"></span><div class="cshh"><div><b id="mshT">Để lại lời nhắn của bạn đến BENKI</b></div><button class="x" type="button" id="mshX" aria-label="Đóng"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>'+
- '<label for="mshM">Lời nhắn</label><textarea id="mshM" maxlength="600" rows="5"></textarea><div class="mcnt"><span id="mshC">0</span>/600</div><label for="mshN">Tên của bạn (không bắt buộc)</label><input id="mshN" maxlength="60" autocomplete="nickname">'+
+ '<label for="mshM">Lời nhắn</label><textarea id="mshM" maxlength="600" rows="5"></textarea><div class="mcnt"><span id="mshC">0</span>/600</div><label for="mshN">Tên của bạn (không bắt buộc)</label><input id="mshN" maxlength="60" autocomplete="nickname"><input id="mshW" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">'+
  '<button class="btn" type="button" id="mshGo" disabled>Gửi tới BENKI</button><p class="mnote" id="mshNote"></p></div>';document.body.appendChild(d);return d})();
 const INBOX=ALBUM.inboxUrl||"";$("mshNote").textContent=INBOX?"Lời nhắn và tên (nếu có) sẽ được gửi tới BENKI.":"Hộp thư sẽ mở khi web ra mắt chính thức.";
 let mPush=false;
@@ -2118,8 +2118,8 @@ $("esay").onclick=openMsg;$("mshX").onclick=()=>closeMsg();MSH.addEventListener(
 addEventListener("popstate",()=>{if(!MSH.hidden){mPush=false;closeMsg(true)}});
 $("mshM").oninput=()=>{$("mshC").textContent=$("mshM").value.length;$("mshGo").disabled=!INBOX||!$("mshM").value.trim()};
 $("mshGo").onclick=async()=>{const txt=$("mshM").value.trim(),nm=$("mshN").value.trim();if(!INBOX||!txt)return;$("mshGo").disabled=true;
- let ok=false;try{const r=await fetch(INBOX,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({message:txt,name:nm,heard:heard.size})});ok=r.ok}catch(_){}
- if(ok){closeMsg();$("mshM").value="";$("mshN").value="";$("mshC").textContent="0";toast("Đã gửi lời nhắn tới BENKI. Cảm ơn bạn.")}else{$("mshGo").disabled=false;toast("Chưa gửi được. Kiểm tra mạng rồi thử lại nhé.")}};
+ let ok=false,rl=false;try{const r=await fetch(INBOX,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({message:txt,name:nm,heard:heard.size,hp:$("mshW").value,t:Math.round(performance.now())})});ok=r.ok;if(r.status===429)rl=true}catch(_){}
+ if(ok){closeMsg();$("mshM").value="";$("mshN").value="";$("mshC").textContent="0";toast("Đã gửi lời nhắn tới BENKI. Cảm ơn bạn.")}else{$("mshGo").disabled=false;toast(rl?"Bạn vừa gửi nhiều lời nhắn rồi. Thử lại sau ít phút nhé.":"Chưa gửi được. Kiểm tra mạng rồi thử lại nhé.")}};
 
 /* ===== v16: ô "Album này bắt đầu từ đâu?" lướt tới đâu hiện tới đó ===== */
 (()=>{const tz=$("storyOpen");if(!tz)return;const sec=$("artist-sec");

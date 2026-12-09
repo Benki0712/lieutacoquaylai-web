@@ -1,2 +1,7 @@
-README.md
+.git
+.github
+node_modules
+src
+wrangler.jsonc
 .assetsignore
+README.md

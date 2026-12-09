@@ -1745,13 +1745,14 @@ async function makeCard(){try{await Promise.all(["500 46px","700 44px","800 120p
  {const bw=(920-8*14)/15;for(let i=0;i<15;i++){const X=80+i*(bw+8),h=heard.has(i);x.save();if(h){g=x.createLinearGradient(X,0,X+bw,0);g.addColorStop(0,"#fff");g.addColorStop(1,"#a9c2c3");x.fillStyle=g;if(k>=n){x.shadowColor="rgba(207,224,224,.55)";x.shadowBlur=14}}else x.fillStyle="rgba(238,243,242,.16)";
   x.beginPath();x.roundRect?x.roundRect(X,1686,bw,8,4):x.rect(X,1686,bw,8);x.fill();x.restore()}}
  x.fillStyle=W;x.font="800 46px "+F;x.fillText(k>=n?"Mình đã nghe trọn album. Còn bạn?":"Bạn nghe được mấy bài?",80,1788);
+ /* link web ngay trên ảnh: ai nhận ảnh cũng biết vào đâu nghe */x.fillStyle="rgba(238,243,242,.78)";x.font="700 34px "+F;x.fillText("lieutacoquaylai.com",80,1858);
  {const nc=document.createElement("canvas");nc.width=nc.height=256;const nx=nc.getContext("2d"),d=nx.createImageData(256,256);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}nx.putImageData(d,0,0);
   x.save();x.globalAlpha=.13;x.globalCompositeOperation="overlay";x.fillStyle=x.createPattern(nc,"repeat");x.fillRect(0,0,1080,1920);x.restore()}
  c.toBlob(b=>{if(!b)return;shBlob=b;if(shUrl)URL.revokeObjectURL(shUrl);shUrl=URL.createObjectURL(b);$("shImg").src=shUrl;$("shDl").href=shUrl;
    const f=new File([b],"album.png",{type:"image/png"});$("shGo").hidden=!(navigator.canShare&&navigator.canShare({files:[f]}));
    $("toast").hidden=true;$("sh").classList.add("open");track("share_card",{count:k})},"image/png")}
 $("shGo").onclick=()=>{if(!shBlob)return;const f=new File([shBlob],"album.png",{type:"image/png"});
- navigator.share({files:[f],text:"Mình đã nghe "+heard.size+"/"+n+" bài của "+ALBUM.title+". Bạn nghe được mấy bài?",url:location.origin+location.pathname}).catch(()=>{})};
+ navigator.share({files:[f],text:"Mình đã nghe "+heard.size+"/"+n+" bài của "+ALBUM.title+". Bạn nghe được mấy bài?",url:"https://lieutacoquaylai.com"}).catch(()=>{})};
 function closeSh(){$("sh").classList.remove("open")}
 $("shx").onclick=closeSh;$("sh").addEventListener("click",e=>{if(e.target===$("sh"))closeSh()});
 let rH=1,rT=0,artVis=false;

@@ -976,6 +976,8 @@ html body .memo .wave i.g{margin-left:8px}
 html body .memo.lock .wave i.lit{background:rgba(241,244,242,.6)}
 html body .memo:not(.lock) .wave i{background:rgba(241,244,242,.35)}html body .memo:not(.lock) .wave i.on{background:var(--k-ink)}
 html body #mp.full #mpl{top:50%!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translate(-50%,-50%)!important}
+/* nút "Chạm để nghe" / "Chạm để bật tiếng" là viên nhỏ nổi giữa video: giữ position:absolute (bộ nút chung phía trên đặt nhầm thành relative làm nút dãn thành cả thanh ngang) */
+html body #mpl,html body #mpu{position:absolute!important;width:max-content;max-width:calc(100% - 24px)}
 html,body{overflow-x:clip}
 html body .memo.lock .wave{display:flex!important;opacity:1!important}
 html body .memo .mring circle{fill:none!important}html body .memo .mring .bg{stroke:rgba(241,244,242,.14)!important;stroke-width:2.5!important}html body .memo .mring .fg{stroke:var(--k-ink)!important;stroke-width:2.5!important}

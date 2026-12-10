@@ -116,6 +116,7 @@ h2{font-family:var(--fd);font-weight:800;font-size:clamp(28px,6vw,52px);line-hei
 #mpb{position:absolute;z-index:4;left:0;bottom:0;height:3px;width:0;background:var(--iceL);box-shadow:0 0 10px var(--ice)}
 #mp.pulse{animation:pulse 1s ease 3}
 html.intro,html.intro body{overflow:hidden}
+html.intro .bg{visibility:hidden}html.intro .orb{animation-play-state:paused}
 .intro #prog,.intro #pz{display:none}.intro .tip{visibility:hidden}.intro #snd::before{display:none!important}
 #introFrame{position:fixed;inset:0;visibility:hidden;pointer-events:none}
 #mp.full{border-width:0;border-radius:0}#mp.full #mph{border-radius:0}
@@ -1109,7 +1110,7 @@ html.sndon #snd .von svg{translate:-1px 0}
 <script>
 /* ===== v13: bộ nút (storyboard 13) ===== */
 let NU=false,FM=false;
-const IV="20261210a"; /* đổi số này mỗi lần sửa intro.html để trình duyệt không dùng bản cũ */
+const IV="20261210b"; /* đổi số này mỗi lần sửa intro.html để trình duyệt không dùng bản cũ */
 const V13RM=matchMedia("(prefers-reduced-motion: reduce)");
 const PLAY_S=[[[6.5,3.5],[12.5,7.2],[12.5,16.8],[6.5,20.5]],[[12.5,7.2],[19.5,12],[19.5,12],[12.5,16.8]]];
 const PAUSE_S=[[[5.5,3.8],[10,3.8],[10,20.2],[5.5,20.2]],[[14,3.8],[18.5,3.8],[18.5,20.2],[14,20.2]]];
@@ -1642,6 +1643,7 @@ let lastDraw=0;
 var ringDirty=true,mpKick=60,lastSync=0;function kick(n){mpKick=Math.max(mpKick||0,n||30)}
 addEventListener("resize",()=>{ringDirty=true;kick(20)});
 function loop(t){requestAnimationFrame(loop);
+ if(INTRO&&!M.dropped)return;
  if(ringDirty||drag||Math.abs(target-angle)>=.01){ringDirty=false;angle+=(target-angle)*.14;if(Math.abs(target-angle)<.01)angle=target;
   G.style.transform="translateZ("+(-R)+"px) rotateY("+angle+"deg)";
   const s=((Math.round(-angle/step)%n)+n)%n;if(s!==sel)select(s);
@@ -1783,6 +1785,7 @@ addEventListener("wheel",intentReveal,{passive:true});addEventListener("touchmov
 const INTRO_MOD=!INTRO?null:(()=>{
  const FX=$("introFx"),IF=$("introIf"),GATE=$("igate");let onReadyCb=null,posted=false,done=false,onAud=null;
  addEventListener("message",e=>{if(e.source!==IF.contentWindow)return;
+  if(e.data==="ytWarm"){if(YT&&!M.ytGo)ytGo();return}
   if(e.data==="poster"&&!posted){posted=true;onReadyCb&&onReadyCb();setTimeout(()=>{if(!M.got&&!done)fail()},4500)}});
  function start(onReady){onReadyCb=onReady;IF.src="intro.html?v="+IV+(location.search.includes("ios=1")?"&ios=1":"")}
  function showGate(){GATE.classList.add("on");const d=GATE.querySelector(".disc");if(d&&d.querySelector(".rg")){const r=ringOf(d);r.jump(0);setTimeout(()=>r.tween(0,1,1400),350)}}
@@ -1827,7 +1830,7 @@ function startSite(){owner="hl";
   if(!INTRO){fontsRest();imgsGo();setMut(want!==true);hlPlay();welcomeBack();return}
   document.documentElement.classList.add("intro");want=true;
   M.introCue=true;MPE.classList.add("full","introwait");
-  if(YT)Promise.race([document.fonts.load("700 31px Inter","Có 15 câu chuyện").catch(()=>0),new Promise(r=>setTimeout(r,2500))]).then(()=>setTimeout(ytGo,350));else ytGo();
+  if(YT)setTimeout(()=>{if(INTRO&&!M.ytGo)ytGo()},9200);else ytGo();
   
   INTRO_MOD.onAudio=introSnd;INTRO_MOD.start(introReady);introSnd()}
 if(INTRO){$("introBg").hidden=false}else{["introBg","introFx","iflash"].forEach(id=>$(id).remove())}

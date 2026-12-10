@@ -23,8 +23,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 #iflash{position:fixed;inset:0;z-index:22;pointer-events:none;background:radial-gradient(circle at 50% 44%,rgba(238,242,244,.95) 0%,rgba(169,211,238,.32) 24%,transparent 60%);opacity:0}
 #iflash.fx{animation:ifl .9s ease-out}
 @keyframes ifl{12%{opacity:1}100%{opacity:0}}
-.grain{position:fixed;inset:-60px;z-index:26;pointer-events:none;opacity:.06;will-change:transform;animation:gr .42s steps(3) infinite}
-@keyframes gr{0%{transform:translate3d(0,0,0)}33%{transform:translate3d(-23px,17px,0)}66%{transform:translate3d(19px,-29px,0)}100%{transform:translate3d(-7px,11px,0)}}
+.grain{position:fixed;inset:-60px;z-index:26;pointer-events:none;opacity:.06;animation:gr .42s steps(3) infinite}
+@keyframes gr{0%{transform:translate(0,0)}33%{transform:translate(-23px,17px)}66%{transform:translate(19px,-29px)}100%{transform:translate(-7px,11px)}}
 #dust,#dust2{position:fixed;left:0;top:0;z-index:21;pointer-events:none}
 #ihint{position:fixed;z-index:24}
 /* 15 mảnh ảnh bìa */
@@ -33,26 +33,22 @@ button{font:inherit;color:inherit;cursor:pointer}
 #pcGrid{position:absolute;transform-style:preserve-3d;will-change:transform}
 /* ảnh bìa kín màn hình ghép từ 15 mảnh lớn */
 #pcFull{position:absolute;inset:0;perspective:1200px;overflow:hidden;transform-origin:50% 50%}
-#pcFull .fp{position:absolute;display:block;transform-origin:50% 50%;transform-style:preserve-3d;will-change:transform;contain:layout style}
+#pcFull .fp{position:absolute;display:block;transform-origin:50% 50%;transform-style:preserve-3d;will-change:transform}
 #pcFull .fp i{position:absolute;inset:0;background-repeat:no-repeat;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 #pcFull .fp .fb{transform:rotateY(180deg)}
 #pcGrid,#pcCap{transition:opacity .25s}
 #pcStage{position:absolute;left:0;top:0;perspective:1100px;transform-origin:0 0}
 .pcs{position:absolute;inset:0;transform-style:preserve-3d}
-.pc{position:absolute;left:0;top:0;opacity:0;transform-style:preserve-3d;will-change:transform,opacity;contain:layout style}
-.pc.landed{will-change:auto}
+.pc{position:absolute;left:0;top:0;opacity:0;transform-style:preserve-3d;will-change:transform,opacity}
 .pc i{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.pc .f{background-repeat:no-repeat;box-shadow:0 0 0 .5px rgba(238,242,244,.16),0 10px 22px rgba(0,0,0,.48)}
-.pc .f::before,.pc .f::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;will-change:opacity}
-.pc .f::after{box-shadow:0 0 0 2px rgba(238,242,244,.95),0 0 32px rgba(169,211,238,.8)}
-.pc .f::before{box-shadow:0 0 0 1px rgba(169,211,238,.6),0 0 12px rgba(169,211,238,.3);transition:opacity .8s}
+.pc .f{background-repeat:no-repeat;box-shadow:0 0 0 .5px rgba(238,242,244,.16),0 14px 36px rgba(0,0,0,.55)}
 .pc .b{transform:rotateY(180deg);background:linear-gradient(135deg,#1b242b,#0f1418);box-shadow:inset 0 0 0 1px rgba(169,211,238,.35);display:grid;place-items:center}
 .pc .b em{position:relative;z-index:1;font:700 18px var(--fb);font-style:normal;color:var(--ac);letter-spacing:.04em}
 .pc .b canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}
 .pc .b.vid canvas{opacity:1}.pc .b.vid{place-items:end start}.pc .b.vid em{margin:0 0 5px 7px;font-size:13px;color:#EEF2F4;text-shadow:0 1px 6px rgba(0,0,0,.8)}
-.pc.hit .f::after{animation:hit 1.2s ease-out}
-@keyframes hit{0%{opacity:1}100%{opacity:0}}
-#pcX.seam .pc .f::before{opacity:1}
+.pc.hit .f{animation:hit 1.2s ease-out}
+@keyframes hit{0%{box-shadow:0 0 0 2px rgba(238,242,244,.95),0 0 40px rgba(169,211,238,.8)}100%{box-shadow:0 0 0 .5px rgba(238,242,244,.16),0 0 0 rgba(169,211,238,0)}}
+#pcX.seam .pc .f{box-shadow:0 0 0 1px rgba(169,211,238,.6),0 0 14px rgba(169,211,238,.3);transition:box-shadow .8s}
 #pcX.whole .pc{opacity:0!important;transition:opacity 1s .4s}
 #pcBox{position:absolute;inset:0;z-index:600;background:url(cover.webp) center/cover;opacity:0;overflow:hidden;transition:opacity 1.4s,transform 7s cubic-bezier(.2,.7,.2,1);box-shadow:0 30px 90px rgba(0,0,0,.65)}
 #pcX.whole #pcBox{opacity:1;transform:scale(1.02)}
@@ -120,7 +116,7 @@ const PRE={};function preload(u){if(PRE[u])return;const m=new Image();m.src=u;PR
 try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(_){}
 if(!matchMedia("(pointer:coarse)").matches)document.getElementById("ihintT").textContent="Nhấn vào trang để bật tiếng";
 const TRACKS=["Liệu Rằng","Im Lặng","Em Vẫn Thế","U Mê","Tưởng Tượng","Anh Không Thể","Còn Lại Gì","Ôm Mơ","Quay Về","U Tối","Anh Phải Đi","Yêu Từ Đầu","Liệu Ta Có Quay Lại","Ai Rồi Cũng Khác","In Sâu Tâm Trí"].map(title=>({title}));
-(function(){const c=document.createElement("canvas");c.width=c.height=128;const x=c.getContext("2d"),d=x.createImageData(128,128);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=Math.random()<.5?0:(Math.random()*150|0)}x.putImageData(d,0,0);document.querySelector(".grain").style.backgroundImage="url("+c.toDataURL()+")"})();
+(function(){const c=document.createElement("canvas");c.width=c.height=160;const x=c.getContext("2d"),d=x.createImageData(160,160);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=Math.random()<.5?0:(Math.random()*150|0)}x.putImageData(d,0,0);document.querySelector(".grain").style.backgroundImage="url("+c.toDataURL()+")"})();
 /* nét chữ NANG Panton (ExtraBold, Bold) — bản Việt hoá của NANGLY Fonts; chỉ gồm các chữ intro dùng, đã chuyển thành nét vẽ. */
 const GLY={"XB":{" ":[202,""],"1":[442,"M332 710Q355 710 364 701Q373 692 373 669V41Q373 18 364 9Q355 0 332 0H251Q228 0 219 9Q210 18 210 41V510L113 455Q72 431 51 471L16 534Q6 554 10 566Q15 577 36 589L217 694Q244 710 275 710Z"],"5":[604,"M501 710Q524 710 533 701Q542 692 542 669V603Q542 580 533 571Q524 562 501 562H238L228 457H320Q444 457 508 392Q571 327 571 225Q571 123 502 54Q432 -15 312 -15Q93 -15 32 150Q25 172 30 183Q36 194 57 202L134 230Q155 238 166 232Q177 227 186 205Q200 169 228 152Q257 134 308 134Q350 134 376 158Q401 182 401 228Q401 268 375 290Q349 313 307 313H98Q72 313 63 324Q54 335 56 360L86 652Q89 685 103 698Q117 710 151 710Z"],"?":[579,"M29 571Q95 739 297 739Q415 739 483 680Q551 622 551 532Q551 496 542 465Q533 434 522 414Q510 395 488 376Q467 357 453 348Q439 340 414 326Q388 311 380 306Q332 277 332 242Q332 220 324 212Q315 203 293 203H234Q213 203 204 212Q195 220 195 242Q195 305 218 341Q242 377 284 403Q291 407 310 418Q328 429 336 434Q343 439 356 450Q370 461 376 470Q381 479 386 494Q391 509 391 526Q391 561 366 582Q342 603 295 603Q247 603 220 583Q193 563 174 520Q164 497 154 492Q143 487 122 494L54 519Q13 534 29 571ZM275 160Q318 160 334 144Q351 128 351 85V67Q351 24 334 8Q318 -8 275 -8H255Q212 -8 196 8Q179 24 179 67V85Q179 128 196 144Q212 160 255 160Z"],"B":[655,"M383 710Q483 710 540 660Q596 611 596 521Q596 421 527 373V369Q623 328 623 197Q623 104 558 52Q492 0 387 0H102Q79 0 70 9Q61 18 61 41V669Q61 692 70 701Q79 710 102 710ZM358 566H224V430H358Q431 430 431 498Q431 566 358 566ZM452 216Q452 289 377 289H224V144H377Q452 144 452 216Z"],"a":[524,"M45 431Q100 535 259 535Q482 535 482 324V70Q482 44 474 32Q467 21 445 12Q385 -15 256 -15Q126 -15 76 25Q27 65 27 150Q27 242 80 278Q134 314 260 314Q299 314 331 312V334Q331 408 254 408Q199 408 171 371Q158 354 150 350Q141 347 120 355L65 378Q27 394 45 431ZM331 197Q322 197 292 198Q262 199 247 199Q207 199 192 186Q178 174 178 151Q178 127 192 114Q206 102 245 102Q298 102 324 106Q331 108 331 113Z"],"b":[545,"M164 740Q184 740 192 732Q200 724 200 703V525Q247 535 294 535Q402 535 456 482Q510 428 510 328V203Q510 -15 275 -15Q158 -15 86 18Q62 30 56 40Q49 50 49 74V703Q49 724 57 732Q65 740 86 740ZM358 327Q358 400 274 400Q237 400 200 389V133Q200 129 203 128Q228 120 267 120Q358 120 358 203Z"],"c":[519,"M35 323Q35 424 94 480Q153 535 273 535Q359 535 415 498Q471 462 492 402Q499 380 493 369Q487 358 466 350L402 329Q380 321 368 326Q357 332 349 354Q328 405 267 405Q186 405 186 330V190Q186 115 267 115Q328 115 349 166Q357 187 368 192Q380 197 402 190L467 170Q509 157 493 117Q437 -15 263 -15Q35 -15 35 197Z"],"g":[544,"M35 318Q35 535 269 535Q390 535 458 502Q482 491 488 481Q495 471 495 446V-8Q495 -112 440 -171Q384 -230 267 -230Q112 -230 52 -137Q28 -98 68 -78L124 -49Q145 -38 157 -41Q169 -44 182 -62Q209 -100 264 -100Q344 -100 344 -19V24Q297 14 251 14Q35 14 35 221ZM340 393Q308 400 277 400Q186 400 186 318V222Q186 187 208 168Q230 149 270 149Q307 149 344 156V387Q344 392 340 393Z"],"h":[557,"M165 740Q186 740 194 732Q202 724 202 703V528L216 530Q230 532 252 534Q274 535 295 535Q511 535 511 328V37Q511 16 503 8Q495 0 475 0H397Q376 0 368 8Q360 16 360 37V323Q360 398 275 398Q265 398 254 397Q242 396 234 395Q225 394 218 393Q210 392 206 391L202 390V37Q202 16 194 8Q186 0 165 0H88Q67 0 59 8Q51 16 51 37V703Q51 724 59 732Q67 740 88 740Z"],"i":[252,"M136 719Q176 719 192 704Q207 688 207 648V638Q207 598 192 582Q176 567 136 567H115Q74 567 59 582Q44 598 44 638V648Q44 688 59 704Q74 719 115 719ZM165 520Q185 520 193 512Q201 504 201 483V37Q201 16 193 8Q185 0 165 0H87Q66 0 58 8Q50 16 50 37V483Q50 504 58 512Q66 520 87 520Z"],"l":[256,"M204 37Q204 16 196 8Q188 0 167 0H89Q69 0 61 8Q53 16 53 37V703Q53 724 61 732Q69 740 89 740H167Q188 740 196 732Q204 724 204 703Z"],"m":[826,"M406 507Q479 535 574 535Q780 535 780 328V37Q780 16 772 8Q764 0 743 0H666Q645 0 637 8Q629 16 629 37V324Q629 398 553 398Q519 398 484 388Q490 361 490 327V37Q490 16 482 8Q474 0 453 0H376Q355 0 347 8Q339 16 339 37V324Q339 398 263 398Q236 398 204 390Q200 390 200 384V37Q200 16 192 8Q184 0 163 0H86Q65 0 57 8Q49 16 49 37V441Q49 466 57 478Q65 489 89 499Q176 535 284 535Q358 535 406 507Z"],"n":[555,"M89 499Q176 535 293 535Q509 535 509 328V37Q509 16 501 8Q493 0 473 0H395Q374 0 366 8Q358 16 358 37V323Q358 398 273 398Q234 398 203 389Q200 389 200 385V37Q200 16 192 8Q184 0 163 0H86Q65 0 57 8Q49 16 49 37V441Q49 466 57 478Q65 489 89 499Z"],"o":[547,"M35 324Q35 424 96 480Q157 535 273 535Q390 535 451 480Q512 424 512 324V195Q512 95 451 40Q390 -15 273 -15Q157 -15 96 40Q35 96 35 195ZM361 326Q361 401 273 401Q186 401 186 326V194Q186 119 273 119Q361 119 361 194Z"],"p":[545,"M89 504Q170 535 292 535Q402 535 456 482Q510 428 510 328V202Q510 96 452 40Q394 -15 279 -15Q245 -15 200 -6V-183Q200 -204 192 -212Q184 -220 164 -220H86Q65 -220 57 -212Q49 -204 49 -183V446Q49 471 57 482Q65 494 89 504ZM358 327Q358 400 274 400Q240 400 205 393Q200 392 200 386V126Q238 120 267 120Q358 120 358 202Z"],"r":[358,"M281 535H314Q334 535 342 527Q351 519 351 498V436Q351 416 342 408Q334 400 314 400H277Q237 400 206 393Q200 392 200 386V37Q200 16 192 8Q184 0 164 0H86Q65 0 57 8Q49 16 49 37V446Q49 471 57 482Q65 494 89 504Q157 531 281 535Z"],"t":[401,"M214 640Q234 640 242 632Q250 624 250 603V520H343Q363 520 371 512Q379 504 379 483V423Q379 402 371 394Q363 386 343 386H250V218Q250 162 270 144Q290 125 342 125Q363 125 371 117Q379 109 379 87V24Q379 2 371 -6Q363 -13 342 -14Q211 -18 155 32Q99 82 99 212V386H46Q25 386 17 394Q9 402 9 423V483Q9 504 17 512Q25 520 46 520H99V603Q99 624 108 632Q116 640 136 640Z"],"u":[555,"M470 520Q490 520 498 512Q506 504 506 483V79Q506 54 498 42Q491 31 467 21Q378 -15 262 -15Q46 -15 46 192V483Q46 504 54 512Q62 520 83 520H160Q181 520 189 512Q197 504 197 483V197Q197 122 282 122Q317 122 348 129Q355 132 355 140V483Q355 504 363 512Q371 520 392 520Z"],"y":[557,"M470 520Q490 520 498 512Q506 504 506 483V-8Q506 -112 450 -171Q395 -230 278 -230Q122 -230 64 -137Q39 -99 79 -78L136 -49Q157 -38 169 -41Q181 -44 194 -62Q221 -100 275 -100Q355 -100 355 -19V22Q319 15 262 15Q46 15 46 222V483Q46 504 54 512Q62 520 83 520H160Q181 520 189 512Q197 504 197 483V227Q197 152 282 152Q316 152 355 159V483Q355 504 363 512Q371 520 392 520Z"],"â":[524,"M273 739Q296 739 307 734Q318 729 339 708L435 612Q447 600 444 590Q440 581 418 581H357Q331 581 320 584Q308 588 297 601L259 645L218 602Q205 588 195 584Q185 581 160 581H104Q82 581 78 590Q75 600 88 612L183 708Q204 729 216 734Q227 739 255 739ZM45 431Q100 535 259 535Q482 535 482 324V70Q482 44 474 32Q467 21 445 12Q385 -15 256 -15Q126 -15 76 25Q27 65 27 150Q27 242 80 278Q134 314 260 314Q299 314 331 312V334Q331 408 254 408Q199 408 171 371Q158 354 150 350Q141 347 120 355L65 378Q27 394 45 431ZM331 197Q322 197 292 198Q262 199 247 199Q207 199 192 186Q178 174 178 151Q178 127 192 114Q206 102 245 102Q298 102 324 106Q331 108 331 113Z"],"é":[543,"M294 733Q336 757 360 731L396 688Q405 677 408 670Q411 663 407 658Q403 652 391 648L216 584Q183 572 171 587L151 611Q139 625 140 634Q140 642 153 649ZM34 313Q34 421 96 478Q158 535 274 535Q393 535 454 476Q515 416 515 324V263Q515 213 463 213H185V188Q185 109 275 109Q340 109 370 149Q383 167 394 170Q406 173 428 162L477 137Q516 117 493 78Q435 -15 273 -15Q150 -15 92 46Q34 106 34 207ZM363 338Q363 415 274 415Q185 415 185 338V322H363Z"],"ó":[547,"M292 733Q335 757 358 731L395 688Q404 677 406 670Q409 663 406 658Q402 652 390 648L215 584Q182 572 170 587L150 611Q138 625 138 634Q139 642 152 649ZM35 324Q35 424 96 480Q157 535 273 535Q390 535 451 480Q512 424 512 324V195Q512 95 451 40Q390 -15 273 -15Q157 -15 96 40Q35 96 35 195ZM361 326Q361 401 273 401Q186 401 186 326V194Q186 119 273 119Q361 119 361 194Z"],"đ":[545,"M543 676Q556 676 561 670Q566 665 566 650V612Q566 597 562 592Q557 587 543 587H496V74Q496 49 488 39Q481 29 456 19Q374 -15 259 -15Q36 -15 36 192V318Q36 424 91 480Q146 535 253 535Q293 535 345 529V587H243Q229 587 224 592Q220 597 220 612V650Q220 676 243 676H345V703Q345 724 353 732Q361 740 382 740H459Q480 740 488 732Q496 724 496 703V676ZM345 394Q307 400 278 400Q187 400 187 318V193Q187 158 209 139Q231 120 271 120Q314 120 342 127Q345 128 345 132Z"],"ạ":[524,"M45 431Q100 535 259 535Q482 535 482 324V70Q482 44 474 32Q467 21 445 12Q385 -15 256 -15Q126 -15 76 25Q27 65 27 150Q27 242 80 278Q134 314 260 314Q299 314 331 312V334Q331 408 254 408Q199 408 171 371Q158 354 150 350Q141 347 120 355L65 378Q27 394 45 431ZM331 197Q322 197 292 198Q262 199 247 199Q207 199 192 186Q178 174 178 151Q178 127 192 114Q206 102 245 102Q298 102 324 106Q331 108 331 113ZM265 -80Q303 -80 317 -94Q331 -108 331 -146V-154Q331 -192 317 -206Q303 -220 265 -220H259Q221 -220 207 -206Q193 -192 193 -154V-146Q193 -108 207 -94Q221 -80 259 -80Z"],"ả":[524,"M45 431Q100 535 259 535Q482 535 482 324V70Q482 44 474 32Q467 21 445 12Q385 -15 256 -15Q126 -15 76 25Q27 65 27 150Q27 242 80 278Q134 314 260 314Q299 314 331 312V334Q331 408 254 408Q199 408 171 371Q158 354 150 350Q141 347 120 355L65 378Q27 394 45 431ZM331 197Q322 197 292 198Q262 199 247 199Q207 199 192 186Q178 174 178 151Q178 127 192 114Q206 102 245 102Q298 102 324 106Q331 108 331 113ZM187 564Q248 607 239 648Q234 666 219 666Q210 666 201 661Q186 651 179 667L162 708Q154 724 164 734Q204 769 265 769Q352 769 363 704Q378 622 284 565Z"],"ế":[543,"M288 734Q310 734 321 729Q332 724 352 704L446 610Q458 599 454 590Q451 580 430 580H370Q345 580 334 584Q322 587 311 600L274 642L234 600Q222 586 212 583Q202 580 177 580H123Q102 580 98 590Q95 599 107 610L200 704Q220 724 232 729Q243 734 270 734ZM34 313Q34 421 96 478Q158 535 274 535Q393 535 454 476Q515 416 515 324V263Q515 213 463 213H185V188Q185 109 275 109Q340 109 370 149Q383 167 394 170Q406 173 428 162L477 137Q516 117 493 78Q435 -15 273 -15Q150 -15 92 46Q34 106 34 207ZM363 338Q363 415 274 415Q185 415 185 338V322H363ZM541 833Q584 857 607 831L644 788Q657 772 656 764Q656 755 639 748L464 684Q430 672 419 687L399 711Q387 725 388 734Q388 742 401 749Z"],"ệ":[543,"M34 313Q34 421 96 478Q158 535 274 535Q393 535 454 476Q515 416 515 324V263Q515 213 463 213H185V188Q185 109 275 109Q340 109 370 149Q383 167 394 170Q406 173 428 162L477 137Q516 117 493 78Q435 -15 273 -15Q150 -15 92 46Q34 106 34 207ZM363 338Q363 415 274 415Q185 415 185 338V322H363ZM275 -80Q313 -80 327 -94Q341 -108 341 -146V-154Q341 -192 327 -206Q313 -220 275 -220H269Q231 -220 217 -206Q203 -192 203 -154V-146Q203 -108 217 -94Q231 -80 269 -80ZM283 739Q306 739 318 734Q329 729 349 708L445 612Q457 600 454 590Q450 581 429 581H367Q342 581 330 584Q318 588 307 601L269 645L228 601Q216 587 206 584Q195 581 170 581H114Q93 581 90 590Q86 600 98 612L194 708Q214 729 226 734Q238 739 265 739Z"],"ủ":[555,"M470 520Q490 520 498 512Q506 504 506 483V79Q506 54 498 42Q491 31 467 21Q378 -15 262 -15Q46 -15 46 192V483Q46 504 54 512Q62 520 83 520H160Q181 520 189 512Q197 504 197 483V197Q197 122 282 122Q317 122 348 129Q355 132 355 140V483Q355 504 363 512Q371 520 392 520ZM202 564Q264 607 255 648Q250 666 235 666Q226 666 217 661Q201 651 195 667L178 708Q170 724 180 734Q220 769 281 769Q367 769 379 704Q393 622 299 565Z"]},"BD":{" ":[219,""],"1":[440,"M329 710Q348 710 356 702Q363 695 363 676V34Q363 15 356 8Q348 0 329 0H272Q253 0 246 8Q238 15 238 34V558L98 480Q78 469 67 472Q56 476 47 493L22 538Q14 555 18 564Q21 574 38 584L233 696Q256 710 281 710Z"],"5":[596,"M496 710Q515 710 522 702Q530 695 530 676V627Q530 608 522 600Q515 593 496 593H210L195 446H316Q434 446 496 382Q559 319 559 221Q559 121 492 53Q424 -15 308 -15Q96 -15 37 148Q25 180 58 192L113 211Q131 218 140 214Q149 209 156 190Q189 102 307 102Q361 102 394 134Q427 165 427 221Q427 271 394 300Q362 330 309 330H98Q76 330 68 340Q60 349 62 370L92 661Q95 689 107 700Q119 710 147 710Z"],"?":[569,"M31 574Q95 739 292 739Q405 739 472 680Q538 621 538 532Q538 501 533 475Q528 449 516 428Q504 407 494 392Q485 378 466 363Q446 348 436 341Q426 334 403 321Q380 308 374 304Q343 285 327 266Q311 246 311 217Q311 198 304 192Q297 185 279 185H239Q221 185 214 192Q207 198 207 217Q207 281 232 317Q257 353 303 384Q305 385 322 396Q340 407 344 410Q347 412 361 422Q375 433 379 438Q383 443 392 454Q402 466 405 476Q408 485 411 498Q414 512 414 527Q414 573 382 601Q349 629 289 629Q231 629 198 606Q164 582 143 535Q135 516 126 512Q118 508 100 514L52 531Q18 542 31 574ZM264 130Q300 130 314 116Q328 102 328 66V57Q328 20 314 6Q300 -7 264 -7H256Q220 -7 206 6Q192 20 192 57V66Q192 102 206 116Q220 130 256 130Z"],"B":[650,"M381 710Q478 710 532 662Q586 613 586 523Q586 417 510 372V368Q612 332 612 195Q612 103 550 52Q488 0 387 0H104Q85 0 77 8Q69 15 69 34V676Q69 695 77 702Q85 710 104 710ZM366 593H195V417H366Q458 417 458 505Q458 593 366 593ZM479 209Q479 303 384 303H195V117H384Q479 117 479 209Z"],"a":[519,"M49 429Q103 533 256 533Q470 533 470 327V68Q470 42 462 31Q455 20 434 11Q374 -15 254 -15Q127 -15 79 24Q31 64 31 147Q31 236 84 272Q136 308 258 308Q269 308 354 303V331Q354 380 331 405Q308 430 254 430Q180 430 149 382Q138 366 130 364Q123 361 106 367L66 384Q33 399 49 429ZM354 208Q249 213 245 213Q191 213 170 197Q149 181 149 148Q149 114 168 98Q188 81 243 81Q307 81 343 89Q354 93 354 103Z"],"b":[542,"M142 740Q159 740 166 733Q172 726 172 709V516Q245 533 292 533Q500 533 500 332V197Q500 -15 274 -15Q168 -15 93 17Q69 28 62 38Q56 48 56 72V709Q56 726 63 733Q70 740 87 740ZM384 329Q384 376 356 402Q328 427 275 427Q226 427 172 409V114Q172 106 180 103Q214 91 266 91Q384 91 384 200Z"],"c":[517,"M41 328Q41 426 98 480Q156 533 271 533Q356 533 410 497Q465 461 485 402Q491 383 486 374Q481 364 463 357L419 343Q401 336 392 341Q382 346 375 364Q349 431 266 431Q157 431 157 333V185Q157 138 185 112Q213 87 266 87Q349 87 375 156Q382 174 392 178Q401 182 419 176L464 163Q498 150 485 118Q433 -15 262 -15Q151 -15 96 38Q41 92 41 190Z"],"g":[541,"M41 323Q41 533 267 533Q380 533 448 502Q472 491 478 481Q485 471 485 447V-17Q485 -120 432 -178Q378 -235 265 -235Q115 -235 58 -139Q36 -107 70 -89L108 -68Q126 -59 136 -62Q147 -64 159 -80Q191 -131 263 -131Q369 -131 369 -23V27Q302 9 249 9Q144 9 92 61Q41 113 41 210ZM360 416Q320 427 275 427Q157 427 157 319V213Q157 166 185 140Q213 115 266 115Q311 115 369 129V404Q369 412 360 416Z"],"h":[555,"M144 740Q161 740 168 733Q174 726 174 709V519Q182 523 218 528Q254 533 294 533Q502 533 502 332V31Q502 14 495 7Q488 0 471 0H417Q400 0 393 7Q386 14 386 31V329Q386 427 277 427Q204 427 174 412V31Q174 14 168 7Q161 0 144 0H89Q72 0 65 7Q58 14 58 31V709Q58 726 65 733Q72 740 89 740Z"],"i":[231,"M119 712Q154 712 167 699Q180 686 180 652V643Q180 608 167 595Q154 582 119 582H112Q78 582 64 595Q51 608 51 643V652Q51 686 64 699Q77 712 112 712ZM143 518Q160 518 167 512Q174 505 174 488V31Q174 14 167 7Q160 0 143 0H88Q71 0 64 7Q58 14 58 31V488Q58 505 64 512Q71 518 88 518Z"],"l":[238,"M177 31Q177 14 170 7Q163 0 146 0H92Q74 0 68 7Q61 14 61 31V709Q61 726 68 733Q74 740 92 740H146Q163 740 170 733Q177 726 177 709Z"],"m":[827,"M401 500Q483 533 577 533Q773 533 773 334V31Q773 14 766 7Q760 0 743 0H688Q671 0 664 7Q657 14 657 31V330Q657 427 560 427Q515 427 463 409Q474 380 474 334V31Q474 14 467 7Q460 0 443 0H389Q372 0 365 7Q358 14 358 31V330Q358 427 260 427Q217 427 180 415Q172 412 172 403V31Q172 14 166 7Q159 0 142 0H87Q70 0 63 7Q56 14 56 31V442Q56 466 64 478Q72 489 95 499Q178 533 277 533Q356 533 401 500Z"],"n":[553,"M95 499Q180 533 292 533Q397 533 448 481Q500 429 500 332V31Q500 14 493 7Q486 0 469 0H414Q397 0 390 7Q384 14 384 31V329Q384 427 275 427Q227 427 179 414Q172 411 172 404V31Q172 14 166 7Q159 0 142 0H87Q70 0 63 7Q56 14 56 31V442Q56 466 64 478Q71 489 95 499Z"],"o":[543,"M41 333Q41 427 101 480Q161 533 271 533Q382 533 442 480Q502 427 502 333V185Q502 91 442 38Q382 -15 271 -15Q161 -15 101 38Q41 91 41 185ZM386 333Q386 379 356 404Q326 428 271 428Q216 428 186 404Q157 379 157 333V185Q157 140 186 115Q216 90 271 90Q326 90 356 115Q386 140 386 185Z"],"p":[542,"M95 504Q174 533 289 533Q395 533 448 481Q500 429 500 331V194Q500 -15 277 -15Q241 -15 172 3V-189Q172 -206 166 -213Q159 -220 142 -220H87Q70 -220 63 -213Q56 -206 56 -189V447Q56 471 64 482Q71 494 95 504ZM384 328Q384 427 272 427Q221 427 182 416Q172 412 172 403V106Q230 91 269 91Q384 91 384 198Z"],"r":[352,"M281 533H313Q330 533 337 526Q344 520 344 502V458Q344 441 337 434Q330 427 313 427H277Q221 427 182 415Q172 413 172 403V31Q172 14 166 7Q159 0 142 0H87Q70 0 63 7Q56 14 56 31V446Q56 470 64 482Q71 493 95 503Q168 530 281 533Z"],"t":[389,"M193 638Q210 638 217 632Q224 625 224 608V518H338Q355 518 362 512Q369 505 369 488V442Q369 425 362 418Q355 411 338 411H224V210Q224 139 248 117Q271 95 337 95Q355 95 362 88Q369 82 369 64V18Q369 0 362 -6Q355 -13 337 -14Q211 -18 160 30Q108 78 108 206V411H39Q22 411 16 418Q9 425 9 442V488Q9 505 16 512Q22 518 39 518H108V608Q108 625 115 632Q122 638 139 638Z"],"u":[553,"M466 518Q483 518 490 512Q497 505 497 488V76Q497 52 490 41Q482 30 458 20Q370 -15 262 -15Q157 -15 105 37Q53 89 53 186V488Q53 505 60 512Q67 518 84 518H139Q156 518 162 512Q169 505 169 488V190Q169 91 278 91Q330 91 370 103Q381 107 381 120V488Q381 505 388 512Q395 518 412 518Z"],"y":[555,"M466 518Q483 518 490 512Q497 505 497 488V-17Q497 -120 444 -178Q390 -235 277 -235Q128 -235 69 -139Q48 -106 82 -89L120 -68Q138 -59 148 -62Q159 -64 170 -80Q202 -131 275 -131Q381 -131 381 -23V24Q319 10 262 10Q157 10 105 62Q53 114 53 211V488Q53 505 60 512Q67 518 84 518H139Q156 518 162 512Q169 505 169 488V215Q169 116 278 116Q327 116 381 130V488Q381 505 388 512Q395 518 412 518Z"],"â":[519,"M265 732Q284 732 293 728Q302 724 320 706L422 608Q432 598 428 590Q425 583 407 583H362Q329 583 313 600L256 657L195 600Q184 588 176 586Q168 583 148 583H107Q89 583 86 590Q82 598 92 608L194 706Q211 724 220 728Q230 732 253 732ZM49 429Q103 533 256 533Q470 533 470 327V68Q470 42 462 31Q455 20 434 11Q374 -15 254 -15Q127 -15 79 24Q31 64 31 147Q31 236 84 272Q136 308 258 308Q269 308 354 303V331Q354 380 331 405Q308 430 254 430Q180 430 149 382Q138 366 130 364Q123 361 106 367L66 384Q33 399 49 429ZM354 208Q249 213 245 213Q191 213 170 197Q149 181 149 148Q149 114 168 98Q188 81 243 81Q307 81 343 89Q354 93 354 103Z"],"é":[537,"M306 729Q343 750 362 727L388 695Q399 682 398 674Q398 667 383 661L209 588Q180 577 171 590L157 608Q139 630 158 640ZM40 317Q40 422 100 478Q159 533 272 533Q386 533 444 475Q503 417 503 326V265Q503 222 458 222H156V185Q156 136 186 110Q215 85 270 85Q354 85 388 138Q400 155 410 158Q421 160 439 150L474 131Q508 115 486 81Q427 -15 270 -15Q153 -15 96 43Q40 101 40 199ZM387 333Q387 382 358 408Q329 435 272 435Q216 435 186 408Q156 382 156 333V311H387Z"],"ó":[543,"M305 728Q342 750 362 727L387 695Q395 686 397 680Q399 674 396 669Q393 664 383 661L209 588Q181 576 170 589L156 608Q138 630 158 640ZM41 333Q41 427 101 480Q161 533 271 533Q382 533 442 480Q502 427 502 333V185Q502 91 442 38Q382 -15 271 -15Q161 -15 101 38Q41 91 41 185ZM386 333Q386 379 356 404Q326 428 271 428Q216 428 186 404Q157 379 157 333V185Q157 140 186 115Q216 90 271 90Q326 90 356 115Q386 140 386 185Z"],"đ":[542,"M539 667Q551 667 556 662Q560 658 560 646V617Q560 604 556 600Q551 595 539 595H486V72Q486 47 478 37Q471 27 447 17Q362 -15 259 -15Q150 -15 96 37Q42 89 42 187V324Q42 426 95 480Q148 533 251 533Q300 533 370 520V595H249Q237 595 233 600Q229 604 229 617V646Q229 667 249 667H370V709Q370 726 377 733Q384 740 401 740H455Q472 740 479 733Q486 726 486 709V667ZM370 414Q310 427 274 427Q158 427 158 321V191Q158 142 187 116Q216 91 270 91Q323 91 362 102Q370 105 370 113Z"],"ạ":[519,"M49 429Q103 533 256 533Q470 533 470 327V68Q470 42 462 31Q455 20 434 11Q374 -15 254 -15Q127 -15 79 24Q31 64 31 147Q31 236 84 272Q136 308 258 308Q269 308 354 303V331Q354 380 331 405Q308 430 254 430Q180 430 149 382Q138 366 130 364Q123 361 106 367L66 384Q33 399 49 429ZM354 208Q249 213 245 213Q191 213 170 197Q149 181 149 148Q149 114 168 98Q188 81 243 81Q307 81 343 89Q354 93 354 103ZM263 -92Q294 -92 306 -103Q317 -114 317 -145V-153Q317 -184 306 -196Q294 -207 263 -207H257Q226 -207 214 -196Q203 -184 203 -153V-145Q203 -114 214 -103Q226 -92 257 -92Z"],"ả":[519,"M49 429Q103 533 256 533Q470 533 470 327V68Q470 42 462 31Q455 20 434 11Q374 -15 254 -15Q127 -15 79 24Q31 64 31 147Q31 236 84 272Q136 308 258 308Q269 308 354 303V331Q354 380 331 405Q308 430 254 430Q180 430 149 382Q138 366 130 364Q123 361 106 367L66 384Q33 399 49 429ZM354 208Q249 213 245 213Q191 213 170 197Q149 181 149 148Q149 114 168 98Q188 81 243 81Q307 81 343 89Q354 93 354 103ZM199 572Q236 618 248 635Q259 652 253 671Q248 692 226 692Q211 692 200 682Q186 673 181 688L167 720Q160 733 168 741Q206 777 263 777Q340 777 352 717Q360 678 342 649Q325 620 274 572Z"],"ế":[537,"M281 728Q299 728 308 724Q317 720 335 702L434 606Q456 582 420 582H376Q356 582 346 584Q337 587 328 598L271 654L213 598Q201 587 193 584Q185 582 166 582H126Q89 582 111 606L211 702Q228 720 238 724Q247 728 269 728ZM40 317Q40 422 100 478Q159 533 272 533Q386 533 444 475Q503 417 503 326V265Q503 222 458 222H156V185Q156 136 186 110Q215 85 270 85Q354 85 388 138Q400 155 410 158Q421 160 439 150L474 131Q508 115 486 81Q427 -15 270 -15Q153 -15 96 43Q40 101 40 199ZM387 333Q387 382 358 408Q329 435 272 435Q216 435 186 408Q156 382 156 333V311H387ZM552 830Q590 851 609 828L634 797Q642 788 644 782Q646 776 643 771Q640 766 630 762L456 689Q427 678 417 691L403 709Q393 722 393 728Q393 735 405 742Z"],"ệ":[537,"M40 317Q40 422 100 478Q159 533 272 533Q386 533 444 475Q503 417 503 326V265Q503 222 458 222H156V185Q156 136 186 110Q215 85 270 85Q354 85 388 138Q400 155 410 158Q421 160 439 150L474 131Q508 115 486 81Q427 -15 270 -15Q153 -15 96 43Q40 101 40 199ZM387 333Q387 382 358 408Q329 435 272 435Q216 435 186 408Q156 382 156 333V311H387ZM272 -92Q303 -92 314 -103Q326 -114 326 -145V-153Q326 -184 314 -196Q303 -207 272 -207H266Q235 -207 224 -196Q212 -184 212 -153V-145Q212 -114 224 -103Q235 -92 266 -92ZM277 734Q295 734 304 730Q314 726 332 707L434 609Q444 600 440 592Q437 584 419 584H374Q341 584 325 602L267 659L207 602Q196 590 188 587Q180 584 160 584H118Q100 584 96 592Q93 600 104 609L205 707Q224 726 233 730Q242 734 265 734Z"],"ủ":[553,"M466 518Q483 518 490 512Q497 505 497 488V76Q497 52 490 41Q482 30 458 20Q370 -15 262 -15Q157 -15 105 37Q53 89 53 186V488Q53 505 60 512Q67 518 84 518H139Q156 518 162 512Q169 505 169 488V190Q169 91 278 91Q330 91 370 103Q381 107 381 120V488Q381 505 388 512Q395 518 412 518ZM216 572Q253 618 264 635Q276 652 270 671Q265 692 243 692Q228 692 217 682Q203 673 198 688L184 720Q177 733 185 741Q223 777 280 777Q357 777 369 717Q377 678 360 649Q342 620 291 572Z"]}};
 
@@ -131,33 +127,29 @@ const GLY={"XB":{" ":[202,""],"1":[442,"M332 710Q355 710 364 701Q373 692 373 669
    - Tụ xong: chữ hiện thành chữ sắc nét (lớp canvas 2D phía trên), hạt lặng xuống.
    - Tan: đường quét từ trái sang phải xoá chữ sắc nét tới đâu thì hạt bong ra, trôi như khói tới đó.
    Máy không có WebGL: vẫn chạy bằng canvas 2D với ít hạt hơn. */
-const DUST=(()=>{const cv=$("dust"),cx=$("dust2"),g2=cx.getContext("2d");let W=0,H=0,DPR=1,DPR_GL=1,run=false,t0=0;
+const DUST=(()=>{const cv=$("dust"),cx=$("dust2"),g2=cx.getContext("2d");let W=0,H=0,DPR=1,run=false,t0=0;
  const FONT='Panton,"Be Vietnam Pro",Inter,Arial,sans-serif',INK="#EEF2F4",ACC="#A9D3EE";
  const coarse=matchMedia("(pointer:coarse)").matches,RM=matchMedia("(prefers-reduced-motion: reduce)").matches,rnd=Math.random;
- const gl=cv.getContext("webgl",{antialias:false,alpha:true,premultipliedAlpha:true,powerPreference:"high-performance"});
- const NA=gl?(coarse?10000:22000):1400,MAX=gl?(coarse?95000:180000):24000;
+ const gl=cv.getContext("webgl",{antialias:false,alpha:true,premultipliedAlpha:true});
+ const NA=gl?(coarse?24000:38000):1800,MAX=gl?(coarse?230000:340000):30000;
  /* bộ nhớ hạt: A = (xuất phát x,y, đích x,y)  B = (bắt đầu tụ, thời gian tụ, lúc bong ra, pha)  C = (gió ngang, gió lên, tuổi khi tan, loại)  D = (cỡ, lúc thành chữ nét) */
  const A=new Float32Array(MAX*4),B=new Float32Array(MAX*4),C=new Float32Array(MAX*4),D=new Float32Array(MAX*2);let used=NA,cursor=NA;
- function size(){const dpr=devicePixelRatio||1;DPR=Math.min(2,dpr);DPR_GL=coarse?Math.min(1.5,dpr):DPR;W=innerWidth;H=innerHeight;
-  cv.width=Math.round(W*DPR_GL);cv.height=Math.round(H*DPR_GL);cv.style.width=W+"px";cv.style.height=H+"px";
-  cx.width=Math.round(W*DPR);cx.height=Math.round(H*DPR);cx.style.width=W+"px";cx.style.height=H+"px";
-  g2.setTransform(DPR,0,0,DPR,0,0);if(gl)gl.viewport(0,0,cv.width,cv.height)}
+ function size(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;[cv,cx].forEach(c=>{c.width=Math.round(W*DPR);c.height=Math.round(H*DPR);c.style.width=W+"px";c.style.height=H+"px"});g2.setTransform(DPR,0,0,DPR,0,0);if(gl)gl.viewport(0,0,cv.width,cv.height)}
  size();
  /* xoay máy / đổi cỡ giữa chừng: giữ nguyên bố cục đã tính, chỉ co giãn cả sân khấu cho vừa khung mới và canh giữa */
  const ST={s:1,ox:0,oy:0},stageEls=[cv,cx];
  function fitStage(){const s=Math.min(innerWidth/W,innerHeight/H);ST.s=s;ST.ox=(innerWidth-W*s)/2;ST.oy=(innerHeight-H*s)/2;
-  const tf=Math.abs(s-1)<.002&&Math.abs(ST.ox)<1&&Math.abs(ST.oy)<1?"none":"translate3d("+ST.ox+"px,"+ST.oy+"px,0) scale("+s+")";stageEls.forEach(e=>{e.style.transformOrigin="0 0";e.style.transform=tf})}
+  const tf=Math.abs(s-1)<.002&&Math.abs(ST.ox)<1&&Math.abs(ST.oy)<1?"none":"translate("+ST.ox+"px,"+ST.oy+"px) scale("+s+")";stageEls.forEach(e=>{e.style.transformOrigin="0 0";e.style.transform=tf})}
  addEventListener("resize",fitStage);
- for(let i=0;i<NA;i++){A[i*4]=rnd()*W;A[i*4+1]=rnd()*H;B[i*4+3]=rnd()*6.3;C[i*4]=1.2+rnd()*5;C[i*4+1]=.04+rnd()*.22;C[i*4+3]=2;D[i*2]=coarse?.58+rnd()*.75:.48+rnd()*.72}
+ for(let i=0;i<NA;i++){A[i*4]=rnd()*W;A[i*4+1]=rnd()*H;B[i*4+3]=rnd()*6.3;C[i*4]=1.2+rnd()*5;C[i*4+1]=.035+rnd()*.2;C[i*4+3]=2;D[i*2]=.45+rnd()*.7}
  let P=null;const bufs={},U={};
  if(gl){try{
   const VS=`attribute vec4 aA,aB,aC;attribute vec2 aD;uniform float uT,uDpr,uAmb;uniform vec2 uRes;varying float vA;varying vec3 vC;
 void main(){float kind=aC.w;vec2 p;float a;float s=aD.x;
  if(kind>1.5){p.x=mod(aA.x+uT*aC.x+sin(uT*.25+aB.w)*10.,uRes.x+20.)-10.;p.y=mod(aA.y+cos(uT*.2+aB.w)*9.-uT*aC.x*.3,uRes.y);a=aC.y*uAmb;}
  else{float t0=aB.x,dur=aB.y,rel=aB.z,ph=aB.w;
-  if(uT<t0-1.4){gl_Position=vec4(2.,2.,0.,1.);gl_PointSize=0.;vA=0.;vC=vec3(0.);return;}
   vec2 drift=vec2(sin(uT*.7+ph),cos(uT*.6+ph))*9.;
-  if(uT<t0){float pre=smoothstep(t0-1.4,t0,uT);p=aA.xy+drift;a=.16*uAmb*pre;s=.6;}
+  if(uT<t0){p=aA.xy+drift;a=.16*uAmb;s=.6;}
   else if(uT<rel){float k=min(1.,(uT-t0)/dur);float e=k*k*(3.-2.*k);e=e*e*(3.-2.*e);
    vec2 dv=aA.zw-aA.xy;vec2 perp=normalize(vec2(-dv.y,dv.x)+.0001)*length(dv)*.18*(fract(ph*.159)-.5);
    p=mix(aA.xy,aA.zw,e)+drift*(1.-e)+perp*sin(3.1416*e);a=.16+.84*e;s=mix(.6,s,e);
@@ -193,21 +185,10 @@ void main(){float kind=aC.w;vec2 p;float a;float s=aD.x;
  function wWidth(t,st,fs,tr){let w=0;for(const ch of t){const g=gp(st,ch);if(g)w+=g.a*fs/1000;else{mc.font=fs+"px "+FONT;w+=mc.measureText(ch).width}w+=tr*fs}return w-tr*fs}
  function wDraw(c,t,st,fs,x,y,tr){for(const ch of t){const g=gp(st,ch);if(g){if(g.p){c.save();c.translate(x,y);c.scale(fs/1000,-fs/1000);c.fill(g.p);c.restore()}x+=g.a*fs/1000}else{c.font=fs+"px "+FONT;c.fillText(ch,x,y);x+=c.measureText(ch).width}x+=tr*fs}}
  const gap=(st,fs)=>{const g=gp(st," ");return(g?g.a:280)*fs/1000};
- /* dựng sẵn ảnh chữ nét + ảnh hào quang 1 lần (tránh shadowBlur 60fps trên điện thoại) */
- function bakeWord(w){const f=w.fs,pad=Math.ceil(f*.72),topPad=Math.ceil(f*1.28),botPad=Math.ceil(f*.52);
-  const bw=Math.ceil(w.w+pad*2),bh=topPad+botPad,sc=DPR;
-  const b=document.createElement("canvas");b.width=Math.max(1,Math.round(bw*sc));b.height=Math.max(1,Math.round(bh*sc));
-  const bx=b.getContext("2d");bx.setTransform(sc,0,0,sc,0,0);bx.fillStyle=w.col;wDraw(bx,w.t,w.st,f,pad,topPad,w.tr);
-  const g=document.createElement("canvas");g.width=b.width;g.height=b.height;
-  const gx=g.getContext("2d");gx.setTransform(sc,0,0,sc,0,0);gx.fillStyle=w.col;
-  gx.shadowColor=w.col!==INK?"rgba(169,211,238,.9)":"rgba(238,242,244,.85)";gx.shadowBlur=f*.52;
-  wDraw(gx,w.t,w.st,f,pad,topPad,w.tr);
-  const chs=[];let cx0=0;for(const ch of w.t){const gl0=gp(w.st,ch),adv=gl0?gl0.a*f/1000:f*.5;chs.push({cx:cx0,adv});cx0+=adv+w.tr*f}
-  w.bmp=b;w.glow=g;w.ox=w.x-pad;w.oy=w.y-topPad;w.bw=bw;w.bh=bh;w.pad=pad;w.chs=chs}
- /* lấy mẫu từng chữ thành hạt: cân bằng mật độ mịn và số hạt tối ưu cho GPU điện thoại & PC */
+ /* lấy mẫu từng chữ thành hạt: bước rất nhỏ để hạt dày và mịn */
  function say(lines,opt){opt=opt||{};const fs=opt.fs||fit(lines,W*(opt.mw||.84),opt.mh),words=layout(lines,fs,opt.cy).filter(w=>!opt.only||opt.only.includes(w.li));
-  const stepOf=f=>GL?(coarse?Math.max(.85,Math.min(1.25,f/55)):Math.max(.62,Math.min(1.02,f/95))):Math.max(1.5,f/65);const start=cursor;let n=0,wrapped=false,startAt=1e9;
-  const K=opt.spd||SPD;words.forEach(w=>{w.k=K;if(w.at<startAt)startAt=w.at;bakeWord(w);const f=w.fs,pad=Math.ceil(f*.35),bw=Math.ceil(w.w+pad*2),bh=Math.ceil(f*1.5),bx=Math.floor(w.x-pad),by=Math.floor(w.y-f*1.18);
+  const step=GL?Math.max(.42,Math.min(.9,fs/200))*(coarse?1.08:1):Math.max(1.4,fs/70),stepOf=f=>GL?Math.max(.42,Math.min(.9,f/200))*(coarse?1.08:1):Math.max(1.4,f/70);const start=cursor;let n=0,wrapped=false;
+  const K=opt.spd||SPD;words.forEach(w=>{w.k=K;const f=w.fs,pad=Math.ceil(f*.35),bw=Math.ceil(w.w+pad*2),bh=Math.ceil(f*1.5),bx=Math.floor(w.x-pad),by=Math.floor(w.y-f*1.18);
    const o=document.createElement("canvas");o.width=bw;o.height=bh;const x=o.getContext("2d");x.fillStyle="#fff";wDraw(x,w.t,w.st,f,pad,w.y-by,w.tr);
    const d=x.getImageData(0,0,bw,bh).data,cA=w.at+2.3*K;
    const st=stepOf(f);for(let yy=0;yy<bh;yy+=st)for(let xx=0;xx<bw;xx+=st){const sx=Math.min(bw-1,(xx+rnd()*st)|0),sy=Math.min(bh-1,(yy+rnd()*st)|0);if(d[(sy*bw+sx)*4+3]<120)continue;
@@ -215,72 +196,62 @@ void main(){float kind=aC.w;vec2 p;float a;float s=aD.x;
     const tx=bx+sx+rnd()*.6,ty=by+sy+rnd()*.6,ang=rnd()*6.283,rad=(.15+rnd()*.85)*Math.max(W,H)*.3;
     A[i*4]=tx+Math.cos(ang)*rad;A[i*4+1]=ty+Math.sin(ang)*rad*.8;A[i*4+2]=tx;A[i*4+3]=ty;
     B[i*4]=w.at+rnd()*.5*K;B[i*4+1]=(1.9+rnd()*.9)*K;B[i*4+2]=1e9;B[i*4+3]=rnd()*6.3;
-    C[i*4]=0;C[i*4+1]=0;C[i*4+2]=1;C[i*4+3]=w.col===INK?0:1;D[i*2]=GL?(coarse?.75+rnd()*.65:.62+rnd()*.58):.95+rnd()*.5;D[i*2+1]=cA}});
+    C[i*4]=0;C[i*4+1]=0;C[i*4+2]=1;C[i*4+3]=w.col===INK?0:1;D[i*2]=GL?.55+rnd()*.55:.9+rnd()*.5;D[i*2+1]=cA}});
   used=Math.max(used,cursor);
   const ranges=wrapped?[[start,MAX-start],[NA,cursor-NA]]:[[start,n]];
   ranges.forEach(([f,c])=>["aA","aB","aC","aD"].forEach(k=>push(k,f,c)));
-  const grp={ranges,words,startAt,blowAt:1e9,sw:0,n};GS.push(grp);return grp}
+  const grp={ranges,words,blowAt:1e9,n};GS.push(grp);return grp}
  /* gió thổi tan một nhóm */
  function blow(grp,at,sweep){let a=1e9,b=-1e9;grp.ranges.forEach(([f,c])=>{for(let i=f;i<f+c;i++){const x=A[i*4+2];if(x<a)a=x;if(x>b)b=x}});
   grp.ranges.forEach(([f,c])=>{for(let i=f;i<f+c;i++){const tx=A[i*4+2],ty=A[i*4+3],fr=(tx-a)/(b-a+1);
    B[i*4+2]=at+fr*sweep+rnd()*.22+.07*Math.sin(ty*.05+tx*.01)+.05*Math.sin(ty*.21);C[i*4]=70+rnd()*150;C[i*4+1]=30+rnd()*90;C[i*4+2]=1.1+rnd()*.8}
    ["aB","aC"].forEach(k=>push(k,f,c))});
   grp.blowAt=at;grp.sw=sweep;grp.xa=a;grp.xb=b}
- /* tia sáng nhỏ dọc mép một ô (nhận trực tiếp toạ độ sân khấu để không ép reflow) */
- let SP=[];
- function sparkStage(left,top,width,height,n){if(RM)return;const t=now(),right=left+width,bottom=top+height;for(let i=0;i<n;i++){const side=rnd()*4|0,u=rnd();let x,y,vx,vy;
-  if(side===0){x=left+u*width;y=top;vx=(rnd()-.5)*40;vy=-20-rnd()*60}else if(side===1){x=right;y=top+u*height;vx=20+rnd()*60;vy=(rnd()-.5)*40}
-  else if(side===2){x=left+u*width;y=bottom;vx=(rnd()-.5)*40;vy=20+rnd()*60}else{x=left;y=top+u*height;vx=-20-rnd()*60;vy=(rnd()-.5)*40}
+ /* tia sáng nhỏ dọc mép một ô */
+ let SP=[];function spark(r0,n){if(RM)return;const t=now(),r={left:(r0.left-ST.ox)/ST.s,top:(r0.top-ST.oy)/ST.s,right:(r0.right-ST.ox)/ST.s,bottom:(r0.bottom-ST.oy)/ST.s};r.width=r.right-r.left;r.height=r.bottom-r.top;for(let i=0;i<n;i++){const side=rnd()*4|0,u=rnd();let x,y,vx,vy;
+  if(side===0){x=r.left+u*r.width;y=r.top;vx=(rnd()-.5)*40;vy=-20-rnd()*60}else if(side===1){x=r.right;y=r.top+u*r.height;vx=20+rnd()*60;vy=(rnd()-.5)*40}
+  else if(side===2){x=r.left+u*r.width;y=r.bottom;vx=(rnd()-.5)*40;vy=20+rnd()*60}else{x=r.left;y=r.top+u*r.height;vx=-20-rnd()*60;vy=(rnd()-.5)*40}
   SP.push({x,y,vx,vy,t0:t,life:.6+rnd()*.7,s:.7+rnd()*.9,c:rnd()<.35})}}
- function spark(r0,n){sparkStage((r0.left-ST.ox)/ST.s,(r0.top-ST.oy)/ST.s,(r0.right-r0.left)/ST.s,(r0.bottom-r0.top)/ST.s,n)}
  let SPD=1,FADE=1.1;const crisp=(w,t)=>{const k=w.k||SPD;return Math.min(1,Math.max(0,(t-(w.at+2.3*k))/(.9*k)))};
- let ambA=0,BOFF=.02,BEATS=.6,ambDraw=NA,slowF=0,sumF=0,lastT=0,g2Dirty=true;
- const ticks=[];function onTick(fn){ticks.push(fn);return()=>{const i=ticks.indexOf(fn);if(i>=0)ticks.splice(i,1)}}
+ let ambA=0,BOFF=.02,BEATS=.6,ambDraw=NA,slowF=0,sumF=0,lastT=0;
  /* vẽ bằng canvas 2D khi máy không có WebGL */
- function draw2D(t){g2.fillStyle="#cfd8de";for(let i=0;i<ambDraw;i++){const x=((A[i*4]+t*C[i*4]+Math.sin(t*.25+B[i*4+3])*10)%(W+20)+W+20)%(W+20)-10,y=((A[i*4+1]+Math.cos(t*.2+B[i*4+3])*9-t*C[i*4]*.3)%H+H)%H;g2.globalAlpha=C[i*4+1]*ambA;g2.fillRect(x,y,D[i*2],D[i*2])}
-  for(const G of GS){if(t<G.startAt-1.4||t>G.blowAt+G.sw+2.1)continue;for(const [from,cnt] of G.ranges){for(let i=from;i<from+cnt;i++){const t0=B[i*4],dur=B[i*4+1],rel=B[i*4+2],ph=B[i*4+3];let x,y,a,s=D[i*2];
-   if(t<t0-1.4)continue;
-   if(t<t0){x=A[i*4]+Math.sin(t*.7+ph)*9;y=A[i*4+1]+Math.cos(t*.6+ph)*9;a=.16*ambA*(t-(t0-1.4))/1.4;s=.7}
+ function draw2D(t){g2.fillStyle="#cfd8de";for(let i=0;i<NA;i++){const x=((A[i*4]+t*C[i*4]+Math.sin(t*.25+B[i*4+3])*10)%(W+20)+W+20)%(W+20)-10,y=((A[i*4+1]+Math.cos(t*.2+B[i*4+3])*9-t*C[i*4]*.3)%H+H)%H;g2.globalAlpha=C[i*4+1]*ambA;g2.fillRect(x,y,D[i*2],D[i*2])}
+  for(let i=NA;i<used;i++){const t0=B[i*4],dur=B[i*4+1],rel=B[i*4+2],ph=B[i*4+3];let x,y,a,s=D[i*2];
+   if(t<t0){x=A[i*4]+Math.sin(t*.7+ph)*9;y=A[i*4+1]+Math.cos(t*.6+ph)*9;a=.16*ambA;s=.7}
    else if(t<rel){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3),w=1-e,sw=w*w*22;x=A[i*4]+(A[i*4+2]-A[i*4])*e+Math.sin(t*1.3+ph)*sw;y=A[i*4+1]+(A[i*4+3]-A[i*4+1])*e+Math.cos(t*1.1+ph)*sw;a=.16+.84*e;
     if(k>=1){x=A[i*4+2];y=A[i*4+3];a=.95*(1-.86*Math.min(1,Math.max(0,(t-D[i*2+1])/.9)))}}
    else{const dt=t-rel,q=dt/C[i*4+2];if(q>1)continue;x=A[i*4+2]+C[i*4]*dt+7*dt*dt+Math.sin(dt*1.4+ph)*9*dt;y=A[i*4+3]-C[i*4+1]*dt-4*dt*dt+Math.cos(dt*1.2+ph)*7*dt;a=(1-q)*(1-q);s*=1-.5*q}
-   g2.fillStyle=C[i*4+3]?ACC:INK;g2.globalAlpha=a;g2.fillRect(x,y,s,s)}}}}
- function frame(){if(!run)return;requestAnimationFrame(frame);const t=now();ambA=Math.min(1,ambA+.012);
-  const fd=(t-lastT)*1000;lastT=t;if(fd>0&&fd<250){sumF+=fd;if(++slowF>=24){if(sumF/slowF>21&&ambDraw>NA*.3)ambDraw=Math.round(ambDraw*.72);sumF=slowF=0}}
-  for(let i=0;i<ticks.length;i++)ticks[i](t);
-  if(RM){}else if(GL){gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(U.uT,t);gl.uniform1f(U.uDpr,DPR_GL);gl.uniform1f(U.uAmb,ambA);gl.uniform2f(U.uRes,W,H);
-   gl.drawArrays(gl.POINTS,0,ambDraw);
-   for(const G of GS){if(t<G.startAt-1.5||t>G.blowAt+G.sw+2.2)continue;for(const [f,c] of G.ranges)if(c>0)gl.drawArrays(gl.POINTS,f,c)}}
-  let has2D=!GL&&!RM;
-  if(!has2D){if(SP.length)has2D=true;else{for(const G of GS){if(G.gone)continue;if(G.blowAt<1e8&&t>G.blowAt+G.sw+.6){G.gone=1;continue}if(t>=G.startAt+2.2*(G.words[0]?G.words[0].k||SPD:SPD)){has2D=true;break}}}}
-  if(has2D){g2.clearRect(0,0,W,H);g2Dirty=true;if(!GL&&!RM)draw2D(t);
-   /* chữ sắc nét dựng sẵn bằng drawImage (0 shadowBlur mỗi khung hình) */
-   for(const G of GS){if(G.gone)continue;if(G.blowAt<1e8&&t>G.blowAt+G.sw+.6){G.gone=1;continue}const bl=G.blowAt<1e8&&t>G.blowAt-.05;
-    for(const w of G.words){const c=crisp(w,t);if(c<=0)continue;
-     const since=t-(w.at+2.3*(w.k||SPD)),halo=Math.max(0,1-since/(1.1*(w.k||SPD)));
-     let ga=w.col!==INK?(.35+.55*halo):(.65*halo);
-     if(w.pulse&&since>0){const bar=4*BEATS,dt=((t-BOFF)%bar+bar)%bar,pk=Math.exp(-dt/.45)*Math.min(1,since/1.5);
-      if(pk>.01){ga=Math.max(ga,.6*pk);const cx0=w.x+w.w/2,cy0=w.y-w.fs*.36,sc=1+.022*pk;g2.save();g2.translate(cx0,cy0);g2.scale(sc,sc);g2.translate(-cx0,-cy0);
-       if(ga>.01){g2.globalAlpha=c*ga;g2.drawImage(w.glow,w.ox,w.oy,w.bw,w.bh)}g2.globalAlpha=c;g2.drawImage(w.bmp,w.ox,w.oy,w.bw,w.bh);g2.restore();continue}}
-     if(bl){const sc=DPR;for(let ci=0;ci<w.chs.length;ci++){const ch=w.chs[ci],x=w.x+ch.cx,fr=(x+ch.adv/2-G.xa)/(G.xb-G.xa+1),tc=G.blowAt+fr*G.sw,k=Math.min(1,Math.max(0,(t-tc+.04)/.2));
-       if(k<1){const padC=ci===0?w.pad:2,padR=ci===w.chs.length-1?w.pad:2;const lx=Math.max(0,w.pad+ch.cx-padC),rx=Math.min(w.bw,w.pad+ch.cx+ch.adv+padR),sw=rx-lx;if(sw<=0)continue;
-        if(k>0){g2.globalAlpha=c*(1-k)*Math.min(1,.35+.65*k);g2.drawImage(w.glow,lx*sc,0,sw*sc,w.glow.height,w.ox+lx,w.oy,sw,w.bh)}
-        g2.globalAlpha=c*(1-k);g2.drawImage(w.bmp,lx*sc,0,sw*sc,w.bmp.height,w.ox+lx,w.oy,sw,w.bh)}}continue}
-     if(ga>.01){g2.globalAlpha=c*ga;g2.drawImage(w.glow,w.ox,w.oy,w.bw,w.bh)}
-     g2.globalAlpha=c;g2.drawImage(w.bmp,w.ox,w.oy,w.bw,w.bh)}}
-   if(SP.length){let wr=0;for(let i=0;i<SP.length;i++){const p=SP[i],dt=t-p.t0;if(dt>=p.life)continue;SP[wr++]=p;const q=dt/p.life;g2.fillStyle=p.c?ACC:"#fff";g2.globalAlpha=(1-q)*(1-q);g2.fillRect(p.x+p.vx*dt,p.y+p.vy*dt+12*dt*dt,p.s,p.s)}SP.length=wr}
-   g2.globalAlpha=1}
-  else if(g2Dirty){g2.clearRect(0,0,W,H);g2Dirty=false}}
+   g2.fillStyle=C[i*4+3]?ACC:INK;g2.globalAlpha=a;g2.fillRect(x,y,s,s)}}
+ function frame(){if(!run)return;requestAnimationFrame(frame);const t=now();ambA=Math.min(1,ambA+.012);g2.clearRect(0,0,W,H);
+  const fd=(t-lastT)*1000;lastT=t;if(fd>0&&fd<250){sumF+=fd;if(++slowF>=45){if(sumF/slowF>22&&ambDraw>NA*.3)ambDraw=Math.round(ambDraw*.7);sumF=slowF=0}}
+  if(RM){}else if(GL){gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(U.uT,t);gl.uniform1f(U.uDpr,DPR);gl.uniform1f(U.uAmb,ambA);gl.uniform2f(U.uRes,W,H);gl.drawArrays(gl.POINTS,0,ambDraw);if(used>NA)gl.drawArrays(gl.POINTS,NA,used-NA)}else draw2D(t);
+  /* chữ sắc nét sau khi tụ xong; khi tan bị đường quét xoá dần */
+  for(const G of GS){if(G.gone)continue;if(G.blowAt<1e8&&t>G.blowAt+G.sw+.6){G.gone=1;continue}const ko=1,bl=G.blowAt<1e8&&t>G.blowAt-.05;
+   g2.save();g2.textBaseline="alphabetic";
+   for(const w of G.words){const c=crisp(w,t)*ko;if(c<=0)continue;g2.globalAlpha=c;g2.fillStyle=w.col;
+    const since=t-(w.at+2.3*(w.k||SPD)),halo=Math.max(0,1-since/(1.1*(w.k||SPD)));
+    if(w.col!==INK){g2.shadowColor="rgba(169,211,238,"+(.25+.45*halo).toFixed(3)+")";g2.shadowBlur=w.fs*(.25+.4*halo)}
+    else if(halo>0){g2.shadowColor="rgba(238,242,244,"+(.55*halo).toFixed(3)+")";g2.shadowBlur=w.fs*.5*halo}
+    else{g2.shadowBlur=0}
+    /* chữ có nhịp đập (số 15): mỗi đầu ô nhịp lóe sáng mờ và phình nhẹ 2% rồi lặng xuống */
+    if(w.pulse&&since>0){const bar=4*BEATS,dt=((t-BOFF)%bar+bar)%bar,pk=Math.exp(-dt/.45)*Math.min(1,since/1.5);
+     if(pk>.01){g2.shadowColor="rgba(238,242,244,"+(.5*pk).toFixed(3)+")";g2.shadowBlur=Math.max(g2.shadowBlur,w.fs*.45*pk);
+      const cx=w.x+w.w/2,cy=w.y-w.fs*.36,sc=1+.022*pk;g2.save();g2.translate(cx,cy);g2.scale(sc,sc);g2.translate(-cx,-cy);wDraw(g2,w.t,w.st,w.fs,w.x,w.y,w.tr);g2.restore();continue}}
+    if(bl){let x=w.x;for(const ch of w.t){const g=gp(w.st,ch),adv=g?g.a*w.fs/1000:w.fs*.5,fr=(x+adv/2-G.xa)/(G.xb-G.xa+1),tc=G.blowAt+fr*G.sw,k=Math.min(1,Math.max(0,(t-tc+.04)/.2));
+      if(k<1){g2.globalAlpha=c*(1-k);if(k>0){g2.shadowColor="rgba(238,242,244,.8)";g2.shadowBlur=w.fs*.3*k}wDraw(g2,ch,w.st,w.fs,x,w.y,0)}x+=adv+w.tr*w.fs}continue}
+    wDraw(g2,w.t,w.st,w.fs,w.x,w.y,w.tr)}g2.shadowBlur=0;g2.restore()}
+  if(SP.length){SP=SP.filter(p=>t-p.t0<p.life);for(const p of SP){const dt=t-p.t0,q=dt/p.life;g2.fillStyle=p.c?ACC:"#fff";g2.globalAlpha=(1-q)*(1-q);g2.fillRect(p.x+p.vx*dt,p.y+p.vy*dt+12*dt*dt,p.s,p.s)}}
+  g2.globalAlpha=1}
  function start(){if(run)return;run=true;t0=performance.now()/1000;["aA","aB","aC","aD"].forEach(k=>push(k,0,NA));requestAnimationFrame(frame)}
- function fade(){[cv,cx].forEach(c=>{c.style.transition="opacity 1.2s";c.style.opacity=0});setTimeout(()=>{run=false;ticks.length=0;cv.remove();cx.remove();if(gl){const e=gl.getExtension("WEBGL_lose_context");e&&e.loseContext()}},1300)}
+ function fade(){[cv,cx].forEach(c=>{c.style.transition="opacity 1.2s";c.style.opacity=0});setTimeout(()=>{run=false;cv.remove();cx.remove();if(gl){const e=gl.getExtension("WEBGL_lose_context");e&&e.loseContext()}},1300)}
  let held=null;const now=()=>(held!=null?held:performance.now()/1000)-t0;
  function hold(){if(held==null)held=performance.now()/1000}
  function resume(){if(held!=null){t0+=performance.now()/1000-held;held=null}}
  /* chữ BENKI và các chữ khác bằng nét font, dạng SVG cho phần HTML */
  function svgWord(t,st,h,tr){let x=0,p="";for(const ch of t){const g=typeof GLY!=="undefined"&&GLY[st]&&GLY[st][ch];if(!g)continue;p+='<path transform="translate('+x+' 0) scale(1 -1)" d="'+g[1]+'"/>';x+=g[0]+tr*1000}x-=tr*1000;const top=-720,hh=740;return '<svg viewBox="0 '+top+' '+x+' '+hh+'" height="'+h+'" fill="currentColor" aria-hidden="true">'+p+'</svg>'}
  /* xoay máy: đổi khung vẽ theo cỡ mới và xoá các cụm chữ cũ (giữ bụi nền) để dựng lại bố cục */
- function relayout(){size();fitStage();cursor=NA;used=NA;GS.length=0;SP=[];g2Dirty=true}
- return{start,say,blow,fade,now,spark,sparkStage,onTick,fit,svgWord,hold,resume,relayout,speed(s,f){SPD=s;FADE=f||FADE},nudge(d){t0-=d},fitStage,stage(){return{s:ST.s,ox:ST.ox,oy:ST.oy,W,H}},addStage(e){stageEls.push(e);fitStage()},setBeat(b,o){BEATS=b;if(o!=null)BOFF=o},get gl(){return GL},get count(){return used}}})();
+ function relayout(){size();fitStage();cursor=NA;used=NA;GS.length=0;SP=[]}
+ return{start,say,blow,fade,now,spark,fit,svgWord,hold,resume,relayout,speed(s,f){SPD=s;FADE=f||FADE},nudge(d){t0-=d},fitStage,stage(){return{s:ST.s,ox:ST.ox,oy:ST.oy,W,H}},addStage(e){stageEls.push(e);fitStage()},setBeat(b,o){BEATS=b;if(o!=null)BOFF=o},get gl(){return GL},get count(){return used}}})();
 
 /* ---------- 15 mảnh ảnh bìa ghép lại ----------
    Ảnh bìa vuông chia 3 cột x 5 hàng = 15 mảnh, mỗi mảnh là một bài (01 ở góc trên trái).
@@ -297,43 +268,39 @@ const EMB=window.parent!==window;if(EMB)document.documentElement.classList.add("
 addEventListener("message",e=>{if(e.data!=="go"||GOQ)return;GOQ=true;try{const F=$("pcFull"),g=window.PLATE,cs=getComputedStyle(F);if(g)parent.postMessage({t:"plate",IMG:g.IMG,Pw:g.Pw,Ph:g.Ph,px:g.px,py:g.py,W:innerWidth,H:innerHeight,m:cs.transform,o:cs.transformOrigin},"*")}catch(_){}document.documentElement.classList.add("go");try{bgmFade()}catch(_){};if(GO)GO()});
 const VIDP=matchMedia("(prefers-reduced-motion: reduce)").matches?Promise.resolve(""):fetch("bgv/mosaic.mp4").then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)).catch(()=>"bgv/mosaic.mp4");
 const PIECES=(()=>{const X=$("pcX"),GR=$("pcGrid"),SG=$("pcStage"),NN=TRACKS.length,COLS=3,ROWS=5,COVER=ALBUM.cover;
- const RMq=matchMedia("(prefers-reduced-motion: reduce)").matches,coarseP=matchMedia("(pointer:coarse)").matches;
- const VW=coarseP?128:192,VH=coarseP?76:115,VMS=coarseP?36:22;
- let tiles=[],t0=0,Q=[],ended=false,fin=null,G={},placed=0,tilt=1,tiltTo=1,lastTilt=-1,shake=0,full=false,revealing=false,unTick=null;
+ const RMq=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let tiles=[],t0=0,Q=[],ended=false,fin=null,G={},placed=0,tilt=1,tiltTo=1,shake=0,full=false,revealing=false;
  const at=(t,f)=>{Q.push([t,f]);Q.sort((a,b)=>a[0]-b[0])};
  const now=()=>DUST.now()-t0;
  function build(){const {W,H}=DUST.stage();SG.style.width=W+"px";SG.style.height=H+"px";DUST.addStage(SG);const cg=coverGeo(),C=cg.C;G={W,H,C,wide:cg.wide,x0:(W-C)/2,y0:cg.top,tw:C/COLS,th:C/ROWS};
   GR.style.left=G.x0+"px";GR.style.top=G.y0+"px";GR.style.width=G.C+"px";GR.style.height=G.C+"px";
   GR.querySelector(".pcs").innerHTML=Array.from({length:NN},(_,i)=>{const c=i%COLS,r=(i/COLS)|0;
-   return '<div class="pc" style="width:'+G.tw+'px;height:'+G.th+'px"><i class="f" style="background-image:url('+COVER+');background-size:'+G.C+'px '+G.C+'px;background-position:'+(-c*G.tw)+'px '+(-r*G.th)+'px"></i><i class="b"><canvas width="'+VW+'" height="'+VH+'"></canvas><em>'+pad(i+1)+'</em></i></div>'}).join("");
-  tiles=[...GR.querySelectorAll(".pc")].map((el,i)=>{const b=el.querySelector(".b"),cv=b.querySelector("canvas");return{el,i,c:i%COLS,r:(i/COLS)|0,go:-1,landed:false,x:0,y:0,z:0,s:1,ry:180,o:0,b,cv,cx:cv.getContext("2d",{alpha:false}),von:false}});
+   return '<div class="pc" style="width:'+G.tw+'px;height:'+G.th+'px"><i class="f" style="background-image:url('+COVER+');background-size:'+G.C+'px '+G.C+'px;background-position:'+(-c*G.tw)+'px '+(-r*G.th)+'px"></i><i class="b"><canvas width="200" height="120"></canvas><em>'+pad(i+1)+'</em></i></div>'}).join("");
+  tiles=[...GR.querySelectorAll(".pc")].map((el,i)=>{const b=el.querySelector(".b"),cv=b.querySelector("canvas");return{el,i,c:i%COLS,r:(i/COLS)|0,go:-1,landed:false,x:0,y:0,z:0,s:1,ry:0,b,cv,cx:cv.getContext("2d"),von:false}});
   if(!RMq&&!VID){VID=document.createElement("video");VID.muted=true;VID.defaultMuted=true;VID.loop=true;VID.playsInline=true;VID.setAttribute("playsinline","");VID.setAttribute("muted","");VID.preload="auto";const V=VID;VIDP.then(u=>{V.src=u;V.play().catch(()=>{})})}}
- /* mỗi mảnh mang video của bài tương ứng (1 video lưới 4x4 cho cả 15 bài); chỉ vẽ khi có khung video mới & mặt sau đang quay ra */
- let VID=null,lastVidT=-1,lastVidMs=0;
- function stopVid(){if(!VID)return;try{VID.pause();VID.removeAttribute("src");VID.load()}catch(_){}VID=null}
- function vidDraw(){if(!VID||VID.readyState<2||VID.paused)return;const ms=performance.now();if(ms-lastVidMs<VMS)return;const vt=VID.currentTime;if(vt===lastVidT)return;lastVidMs=ms;lastVidT=vt;
-  for(let i=0;i<tiles.length;i++){const p=tiles[i];if(p.landed||p.ry<86||p.o<.04)continue;try{p.cx.drawImage(VID,(p.i%4)*320,((p.i/4)|0)*192,320,192,0,0,VW,VH)}catch(_){return}if(!p.von){p.von=true;p.b.classList.add("vid")}}}
+ /* mỗi mảnh mang video của bài tương ứng (1 video lưới 4x4 cho cả 15 bài); mảnh đáp xuống thì hiện phần ảnh bìa */
+ let VID=null;function vidDraw(){if(!VID||VID.readyState<2||VID.paused)return;tiles.forEach(p=>{if(p.landed)return;try{p.cx.drawImage(VID,(p.i%4)*320,((p.i/4)|0)*192,320,192,0,0,200,120)}catch(_){return}if(!p.von){p.von=true;p.b.classList.add("vid")}})}
  let oA=0;
  function orbit(k,n,t){const Rx=G.wide?Math.min(G.W*.4,G.C*1.3):Math.min(G.W*.5,420),Ry=G.wide?Math.min(G.H*.2,G.C*.42):Math.min(G.H*.22,190),a=2*Math.PI*k/n+(t-oA)*.22,d=Math.cos(a);
   return{x:G.C/2+Rx*Math.sin(a)-G.tw/2,y:G.C/2+Ry*d*.8-G.th/2+12*Math.sin(a*2+t*.5),z:d*160,s:.62+.48*Math.pow((d+1)/2,1.4),ry:180-Math.sin(a)*50,o:.25+.75*Math.pow((d+1)/2,1.1)}}
  const io=k=>1-Math.pow(1-k,3);
  function draw(t){
-  tilt+=(tiltTo-tilt)*.02;
-  if(Math.abs(tilt-lastTilt)>.0004){lastTilt=tilt;GR.style.transform="translate3d(0,0,0) rotateX("+(16*tilt).toFixed(2)+"deg) rotateY("+(-12*tilt).toFixed(2)+"deg) rotateZ("+(2*tilt).toFixed(2)+"deg)"}
-  for(let i=0;i<tiles.length;i++){const p=tiles[i];if(p.landed)continue;let x,y,z,s,ry,o=1;
-   if(p.go<0){const q=orbit(p.i,NN,t),ap=Math.min(1,Math.max(0,(t-oA-p.i*.12)/1.8));x=q.x;y=q.y;z=q.z;s=q.s*(.4+.6*ap);ry=q.ry;o=q.o*ap;p.x=x;p.y=y;p.z=z;p.s=s;p.ry=ry;p.o=o}
+  tilt+=(tiltTo-tilt)*.02;shake=0;vidDraw();
+  const sx=(Math.random()-.5)*shake,sy=(Math.random()-.5)*shake;
+  GR.style.transform="translate3d("+sx.toFixed(2)+"px,"+sy.toFixed(2)+"px,0) rotateX("+(16*tilt).toFixed(2)+"deg) rotateY("+(-12*tilt).toFixed(2)+"deg) rotateZ("+(2*tilt).toFixed(2)+"deg)";
+  tiles.forEach(p=>{let x,y,z,s,ry,o=1;
+   if(p.go<0){const q=orbit(p.i,NN,t),ap=Math.min(1,Math.max(0,(t-oA-p.i*.12)/1.8));x=q.x;y=q.y;z=q.z;s=q.s*(.4+.6*ap);ry=q.ry;o=q.o*ap;Object.assign(p,{x,y,z,s,ry})}
    else{const u=Math.min(1,(t-p.go)/p.dur),e=io(u),tx=p.c*G.tw,ty=p.r*G.th;
-    x=p.x+(tx-p.x)*e;y=p.y+(ty-p.y)*e-Math.sin(Math.PI*e)*G.th*.25;z=p.z*(1-e)+Math.sin(Math.PI*e)*60;s=p.s+(1-p.s)*e;ry=p.ry*(1-e);p.ry=ry;p.o=1;
-    if(u>=1){x=tx;y=ty;z=0;s=1;ry=0;p.ry=0;p.landed=true;p.el.style.transform="translate3d("+tx.toFixed(1)+"px,"+ty.toFixed(1)+"px,0) rotateY(0deg) scale(1)";p.el.style.opacity="1";p.el.classList.add("landed");land(p);continue}}
+    x=p.x+(tx-p.x)*e;y=p.y+(ty-p.y)*e-Math.sin(Math.PI*e)*G.th*.25;z=p.z*(1-e)+Math.sin(Math.PI*e)*60;s=p.s+(1-p.s)*e;ry=p.ry*(1-e);
+    if(u>=1){x=tx;y=ty;z=0;s=1;ry=0;if(!p.landed){p.landed=true;land(p)}}}
    p.el.style.transform="translate3d("+x.toFixed(1)+"px,"+y.toFixed(1)+"px,"+z.toFixed(1)+"px) rotateY("+ry.toFixed(1)+"deg) scale("+s.toFixed(3)+")";
-   p.el.style.opacity=o.toFixed(3)}
-  vidDraw()}
- function land(p){placed++;if(placed>=NN)setTimeout(stopVid,220);tiltTo=Math.pow(1-placed/NN,1.2);p.el.classList.add("hit");DUST.sparkStage(G.x0+p.c*G.tw,G.y0+p.r*G.th,G.tw,G.th,6)}
+   p.el.style.opacity=o.toFixed(3)})}
+ function land(p){placed++;if(placed>=NN&&VID){setTimeout(()=>{try{VID.pause();VID.removeAttribute("src");VID.load()}catch(_){}},1500)}tiltTo=Math.pow(1-placed/NN,1.2);p.el.classList.add("hit");try{DUST.spark(p.el.querySelector(".f").getBoundingClientRect(),6)}catch(_){}}
  function cap(i,d){const n=$("pcN"),tt=$("pcT");[n,tt].forEach(e=>{e.style.setProperty("--d",d+"s");e.classList.remove("in")});
   setTimeout(()=>{n.innerHTML=pad(i+1)+" <span>/ "+NN+"</span>";tt.textContent=TRACKS[i].title;[n,tt].forEach(e=>{void e.offsetWidth;e.classList.add("in")})},d*300)}
  function launch(i,dur){const p=tiles[i];p.dur=dur;p.go=now();p.el.classList.add("fly")}
- let FAST=false;function whole(){tiltTo=0;stopVid();X.classList.add("seam");$("pcN").classList.remove("in");$("pcT").classList.remove("in");
-  setTimeout(()=>{X.classList.add("whole");DUST.sparkStage(G.x0,G.y0,G.C,G.C,40)},FAST?250:650);
+ let FAST=false;function whole(){tiltTo=0;X.classList.add("seam");$("pcN").classList.remove("in");$("pcT").classList.remove("in");
+  setTimeout(()=>{X.classList.add("whole");try{DUST.spark(GR.getBoundingClientRect(),40)}catch(_){}},FAST?250:650);
   if(!FAST)setTimeout(()=>$("pcS").classList.add("in"),1600)}
  /* chuyển cảnh: 15 mảnh bay ra phủ kín màn hình, lật giữa đường để mặt sau là ảnh bìa bản dọc (máy tính: bản ngang) */
  let FT=[],FG=null;
@@ -351,7 +318,7 @@ const PIECES=(()=>{const X=$("pcX"),GR=$("pcGrid"),SG=$("pcStage"),NN=TRACKS.len
  function place(t,g){const {e,f,k,c,r}=t;Object.assign(e.style,{left:(c*g.w)+"px",top:(r*g.h)+"px",width:(g.w+.6)+"px",height:(g.h+.6)+"px"});
   Object.assign(k.style,{backgroundImage:"url("+g.IMG+")",backgroundSize:g.Pw+"px "+g.Ph+"px",backgroundPosition:(g.px-c*g.w)+"px "+(g.py-r*g.h)+"px"})}
  function plate(on){const F=$("pcFull"),g=FG;Object.assign(F.style,on?{backgroundImage:"url("+g.IMG+")",backgroundRepeat:"no-repeat",backgroundSize:g.Pw+"px "+g.Ph+"px",backgroundPosition:g.px+"px "+g.py+"px"}:{backgroundImage:"none"})}
- function expand(){full=true;stopVid();const g=FG=geo(),{W,H,w,h}=g,r0=GR.getBoundingClientRect(),Co=r0.width,a=Co/COLS,b=Co/ROWS,cx=W/2,cy=H/2,sx=a/w,sy=b/h;
+ function expand(){full=true;const g=FG=geo(),{W,H,w,h}=g,r0=GR.getBoundingClientRect(),Co=r0.width,a=Co/COLS,b=Co/ROWS,cx=W/2,cy=H/2,sx=a/w,sy=b/h;
   window.PLATE=g;
   const F=$("pcFull");F.innerHTML="";FT=[];
   for(let i=0;i<NN;i++){const c=i%COLS,r=(i/COLS)|0,e=document.createElement("div");e.className="fp";
@@ -360,7 +327,7 @@ const PIECES=(()=>{const X=$("pcX"),GR=$("pcGrid"),SG=$("pcStage"),NN=TRACKS.len
    e.append(f,k);F.appendChild(e);const t={e,f,k,c,r};place(t,g);
    const tx=(c+.5)*w,ty=(r+.5)*h,dx=r0.left+(c+.5)*a-tx,dy=r0.top+(r+.5)*b-ty,ox=(tx-cx)*.12,oy=(ty-cy)*.12,
     dist=Math.hypot(tx-cx,ty-cy)/Math.hypot(cx,cy),rz=(Math.random()-.5)*8,mx=sx+(1-sx)*.5,my=sy+(1-sy)*.5,
-    T=(x,y,s1,s2,ry,z)=>"translate3d("+x+"px,"+y+"px,0) scale("+s1+","+s2+") rotateY("+ry+"deg) rotateZ("+z+"deg)";
+    T=(x,y,s1,s2,ry,z)=>"translate("+x+"px,"+y+"px) scale("+s1+","+s2+") rotateY("+ry+"deg) rotateZ("+z+"deg)";
    e.animate([{transform:T(dx,dy,sx,sy,0,0)},{transform:T(dx*.4+ox,dy*.4+oy,mx*1.08,my*1.08,90,rz),offset:.46},{transform:T(0,0,1,1,180,0)}],
     {duration:FAST?1100:1600,delay:dist*(FAST?300:450),easing:"cubic-bezier(.62,0,.22,1)",fill:"both"});FT.push(t)}
   GR.style.opacity=0;$("pcCap").style.opacity=0;
@@ -372,19 +339,19 @@ const PIECES=(()=>{const X=$("pcX"),GR=$("pcGrid"),SG=$("pcStage"),NN=TRACKS.len
  addEventListener("resize",()=>{if(!full||revealing||!FT.length)return;FG=geo();window.PLATE=FG;FT.forEach(t=>{t.e.getAnimations().forEach(a=>a.finish());place(t,FG)});if($("pcFull").style.backgroundImage!=="none"&&$("pcFull").style.backgroundImage)plate(true)});
  /* biến ảo vào bài đầu: các mảnh lật tiếp theo làn sóng chéo, lộ ra video phía sau */
  function reveal(){revealing=true;plate(false);FT.forEach(({e,c,r})=>{
-  const an=e.animate([{transform:"translate3d(0px,0px,0) scale(1,1) rotateY(180deg) rotateZ(0deg)"},{transform:"translate3d(0px,0px,0) scale(.9,.9) rotateY(270deg) rotateZ(0deg)"}],{duration:FAST?560:720,delay:(c+r)*(FAST?60:85),easing:"cubic-bezier(.55,0,.75,.2)",fill:"forwards"});
+  const an=e.animate([{transform:"translate(0px,0px) scale(1,1) rotateY(180deg) rotateZ(0deg)"},{transform:"translate(0px,0px) scale(.9,.9) rotateY(270deg) rotateZ(0deg)"}],{duration:FAST?560:720,delay:(c+r)*(FAST?60:85),easing:"cubic-bezier(.55,0,.75,.2)",fill:"forwards"});
   an.onfinish=()=>{e.style.visibility="hidden"}})}
  function burst(){revealing=true;plate(false);const g=FG||{w:120,h:120};FT.forEach(({e,c,r})=>{
   const dx=c-1,dy=r-2,d=Math.hypot(dx,dy*.75),tx=dx*g.w*1.1+(Math.random()-.5)*g.w*.4,ty=dy*g.h*.9+(Math.random()-.5)*g.h*.4,
    ry=(Math.random()<.5?-1:1)*(12+Math.random()*22),rz=(Math.random()-.5)*30;const ff=e.querySelector(".ff");if(ff)ff.style.visibility="hidden";
   const tm={duration:950,delay:d*85,easing:"cubic-bezier(.5,0,.85,.35)",fill:"forwards"},bk=e.querySelector(".fb");
   if(bk)bk.animate([{opacity:1,filter:"brightness(1)"},{opacity:1,filter:"brightness(1.5)",offset:.35},{opacity:0,filter:"brightness(2)"}],tm);
-  const an=e.animate([{transform:"translate3d(0px,0px,0) scale(1,1) rotateY(180deg) rotateZ(0deg)"},{transform:"translate3d("+tx+"px,"+ty+"px,0) scale(1.7,1.7) rotateY("+(180+ry)+"deg) rotateZ("+rz+"deg)"}],tm);an.onfinish=()=>{e.style.visibility="hidden"}})}
- function end(){if(ended)return;ended=true;Q=[];stopVid();if(unTick){unTick();unTick=null}fin&&fin();setTimeout(()=>X.classList.add("out"),RMq?0:1500);setTimeout(()=>{$("pcFull").innerHTML="";GR.querySelector(".pcs").innerHTML="";FT=[];X.style.display="none"},2600)}
- function tick(){if(ended)return;const t=now();while(Q.length&&Q[0][0]<=t)Q.shift()[1]();if(!full)draw(t)}
+  const an=e.animate([{transform:"translate(0px,0px) scale(1,1) rotateY(180deg) rotateZ(0deg)"},{transform:"translate("+tx+"px,"+ty+"px) scale(1.7,1.7) rotateY("+(180+ry)+"deg) rotateZ("+rz+"deg)"}],tm);an.onfinish=()=>{e.style.visibility="hidden"}})}
+ function end(){if(ended)return;ended=true;Q=[];fin&&fin();setTimeout(()=>X.classList.add("out"),RMq?0:1500);setTimeout(()=>{$("pcFull").innerHTML="";GR.querySelector(".pcs").innerHTML="";FT=[];X.style.display="none"},2600)}
+ function tick(){if(ended)return;const t=now();while(Q.length&&Q[0][0]<=t)Q.shift()[1]();if(!full)draw(t);requestAnimationFrame(tick)}
  /* cfg: orbit = giây bay vòng trước mảnh đầu; d0, decay = khoảng cách giữa hai mảnh và độ nhanh dần; hold = giây giữ ảnh bìa trọn vẹn */
  function run(done,cfg){if(window.SKIPPED)return;fin=done;t0=DUST.now();build();X.classList.add("on");cfg=Object.assign({orbit:2.2,d0:.62,decay:.9,hold:5},cfg||{});FAST=!!cfg.fast;
-  if(RMq){tiles.forEach(p=>{p.el.style.display="none"});tiltTo=tilt=0;draw(0);at(.3,whole);at((cfg.whole||3)+1.5,()=>{cfg.onReveal&&cfg.onReveal();end()});unTick=DUST.onTick(tick);return}
+  if(RMq){tiles.forEach(p=>{p.el.style.display="none"});tiltTo=tilt=0;draw(0);at(.3,whole);at((cfg.whole||3)+1.5,()=>{cfg.onReveal&&cfg.onReveal();end()});requestAnimationFrame(tick);return}
   oA=0;
   /* cfg.lands: giây (tính từ lúc bắt đầu) mà từng mảnh đáp xuống, đặt đúng phách nhạc; cfg.whole: lúc ảnh bìa liền một tấm */
   if(cfg.lands){const fd=cfg.fly||1.7;cfg.lands.forEach((L,i)=>{at(L-fd,()=>launch(i,fd))});
@@ -392,13 +359,13 @@ const PIECES=(()=>{const X=$("pcX"),GR=$("pcGrid"),SG=$("pcStage"),NN=TRACKS.len
   else{let tt=cfg.orbit,d=cfg.d0;
   for(let i=0;i<NN;i++){const dd=Math.max(.2,d);at(tt,()=>{launch(i,Math.min(.95,Math.max(.45,dd*1.5)));cap(i,Math.min(.3,dd*.5))});tt+=dd;d*=cfg.decay}
   const W1=tt+.5;at(W1,whole);at(W1+cfg.hold,end)}
-  unTick=DUST.onTick(tick)}
+  requestAnimationFrame(tick)}
  /* xoay máy khi các mảnh đang bay/ghép: tính lại vị trí ảnh bìa theo khung mới, mảnh đang bay thì co theo tỉ lệ */
  function relayout(){if(!tiles.length||full)return;const {W,H}=DUST.stage(),cg=coverGeo(),C=cg.C,k=C/G.C;
   G={W,H,C,wide:cg.wide,x0:(W-C)/2,y0:cg.top,tw:C/COLS,th:C/ROWS};SG.style.width=W+"px";SG.style.height=H+"px";DUST.fitStage();
   GR.style.left=G.x0+"px";GR.style.top=G.y0+"px";GR.style.width=C+"px";GR.style.height=C+"px";
-  tiles.forEach(p=>{p.el.style.width=G.tw+"px";p.el.style.height=G.th+"px";const f=p.el.querySelector(".f");f.style.backgroundSize=C+"px "+C+"px";f.style.backgroundPosition=(-p.c*G.tw)+"px "+(-p.r*G.th)+"px";p.x*=k;p.y*=k;if(p.landed)p.el.style.transform="translate3d("+(p.c*G.tw).toFixed(1)+"px,"+(p.r*G.th).toFixed(1)+"px,0) rotateY(0deg) scale(1)"})}
- $("iskip").addEventListener("click",e=>{e.stopPropagation();if(EMB){window.SKIPPED=true;ended=true;Q=[];stopVid();if(unTick){unTick();unTick=null}X.style.transition="opacity .5s";X.style.opacity=0;DUST.fade();bgmFade();try{SFX.stop()}catch(_){};$("iskip").classList.remove("on");$("ihint").classList.add("off");try{parent.postMessage("poster","*")}catch(_){};return}if(fin){end()}else{fin=()=>introDrop();end()}});
+  tiles.forEach(p=>{p.el.style.width=G.tw+"px";p.el.style.height=G.th+"px";const f=p.el.querySelector(".f");f.style.backgroundSize=C+"px "+C+"px";f.style.backgroundPosition=(-p.c*G.tw)+"px "+(-p.r*G.th)+"px";p.x*=k;p.y*=k})}
+ $("iskip").addEventListener("click",e=>{e.stopPropagation();if(EMB){window.SKIPPED=true;ended=true;Q=[];X.style.transition="opacity .5s";X.style.opacity=0;DUST.fade();bgmFade();try{SFX.stop()}catch(_){};$("iskip").classList.remove("on");$("ihint").classList.add("off");try{parent.postMessage("poster","*")}catch(_){};return}if(fin){end()}else{fin=()=>introDrop();end()}});
  return{run,relayout}})();
 
 /* ====== KỊCH BẢN 38 GIÂY, khớp nhạc nền ======
@@ -445,9 +412,7 @@ addEventListener("resize",()=>{clearTimeout(relay);relay=setTimeout(()=>{if(drop
 const P0=BAR(1.75),LANDS=[];
 for(let k=0;k<15;k++)LANDS.push(WHOLE-BT/2*(15-k));
 at(P0,()=>PIECES.run(()=>introDrop(),{lands:LANDS.map(x=>x-P0),whole:WHOLE-P0,hold:5.5,fly:.9,expandAt:.6,fast:true,gate:EMB?go=>{try{parent.postMessage("poster","*")}catch(_){};$("iskip").classList.remove("on");GO=go;if(GOQ)go()}:null,onReveal:()=>{try{parent.postMessage("reveal","*")}catch(_){};const v=$("vid");v.style.clipPath="none";v.style.zIndex=22;v.style.opacity=1}}));
-at(WHOLE-.6,()=>{if(EMB)try{parent.postMessage("ytWarm","*")}catch(_){}});
-function clock(t){if(dropped)return;while(Q.length&&Q[0][0]<=t)Q.shift()[1]()}
-DUST.onTick(clock);
+function clock(){if(dropped)return;const t=DUST.now();while(Q.length&&Q[0][0]<=t)Q.shift()[1]();requestAnimationFrame(clock)}
 /* âm thanh chữ: 2 tiếng thật (CC0, Freesound qua Openverse), làm mềm và để nhỏ hơn nhạc nền.
    Chỉ phát sau cú chạm đầu tiên (trình duyệt chặn tiếng trước đó); tiếng nào đã qua lúc chạm thì bỏ. */
 const SFX=(()=>{let ctx=null,out=null;const buf={},list=[],src=[];
@@ -495,5 +460,5 @@ function introDrop(){try{parent.postMessage("introDone","*")}catch(_){};if(dropp
 $("again").onclick=()=>location.reload();
 [ALBUM.cover,ALBUM.coverBig,posterFor()].forEach(preload);
 addEventListener("resize",()=>preload(posterFor()));
-DUST.start();$("iskip").classList.add("on");
+DUST.start();requestAnimationFrame(clock);$("iskip").classList.add("on");
 </script>
